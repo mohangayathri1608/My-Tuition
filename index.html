@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef3f9">
+<title>Gayatri Tuition Center</title>
+<style>
+:root{--bg:#eef3f9;--card:#fff;--tx:#0f2238;--mu:#64748b;--n:#12355b;--t:#0ea5a4;--g:#f2b134;--ok:#16a34a;--no:#dc2626;--lv:#d97706;--ln:#e2e8f0;--sh:0 3px 12px rgba(18,53,91,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1624;--card:#13243a;--tx:#e8f0fa;--mu:#8ea3bb;--ln:#223955;--sh:0 3px 12px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1624;--card:#13243a;--tx:#e8f0fa;--mu:#8ea3bb;--ln:#223955;--sh:0 3px 12px rgba(0,0,0,.4);color-scheme:dark}
+:root[data-theme="night"]{--bg:#000;--card:#0c0f14;--tx:#d9dee7;--mu:#7d8796;--ln:#1a2029;--sh:0 0 0 1px #1a2029;color-scheme:dark}
+:root[data-theme="night"] .bg{opacity:.35}:root[data-theme="night"] .hero{filter:brightness(.82)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{overflow-x:clip;padding-bottom:40px}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;opacity:.28;animation:fl 14s ease-in-out infinite}
+.bg i:nth-child(1){width:420px;height:420px;background:radial-gradient(circle,var(--t),transparent 68%);top:-100px;right:-80px}
+.bg i:nth-child(2){width:380px;height:380px;background:radial-gradient(circle,var(--n),transparent 68%);bottom:-60px;left:-80px;animation-delay:-6s}
+.bg i:nth-child(3){width:240px;height:240px;background:radial-gradient(circle,var(--g),transparent 68%);top:45%;left:60%;animation-delay:-3s;opacity:.18}
+@keyframes fl{50%{transform:translate(-50px,60px) scale(1.2)}}
+.app{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:0 16px}
+header{display:flex;align-items:center;gap:12px;position:sticky;top:env(safe-area-inset-top,0px);padding:10px 0;z-index:6;background:color-mix(in srgb,var(--bg) 94%,transparent);margin:0 -16px;padding-inline:16px}
+.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--n),var(--t));color:#fff;font:800 28px Georgia,serif;display:grid;place-items:center;flex:none;position:relative;animation:pu 2.6s infinite}
+.logo::after{content:"";position:absolute;inset:-4px;border-radius:20px;border:2px solid var(--g);opacity:.7;animation:rot 6s linear infinite;border-style:dashed}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes pu{70%{box-shadow:0 0 0 14px rgba(14,165,164,0)}0%{box-shadow:0 0 0 0 rgba(14,165,164,.5)}}
+h1{font-size:18px;margin:0;flex:1;line-height:1.1}h1 small{display:block;color:var(--mu);font-weight:500;font-size:12px;margin-top:3px;letter-spacing:.5px}
+.sr{display:flex;align-items:center;background:var(--card);border-radius:24px;box-shadow:var(--sh);width:44px;height:44px;overflow:hidden;transition:width .5s cubic-bezier(.7,0,.2,1)}
+.sr.open{width:130px}.sr button{flex:none;background:none;border:0;font-size:19px;width:44px;height:44px;cursor:pointer}
+.sr input{border:0;outline:0;background:none;color:var(--tx);width:100%;font-size:15px}
+.hero{border-radius:28px;padding:18px;color:#fff;background:linear-gradient(120deg,#0b2545,#12355b,#0e7c86,#0ea5a4);background-size:300% 300%;animation:gr 10s ease infinite,up .8s both;box-shadow:var(--sh);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:200px;height:200px;border-radius:50%;border:30px solid rgba(255,255,255,.07);right:-60px;top:-60px;animation:rot 20s linear infinite}
+@keyframes gr{50%{background-position:100% 50%}}
+.hero h2{margin:0 0 12px;font-size:13px;font-weight:600;opacity:.85;letter-spacing:1px;text-transform:uppercase}
+.rings{display:flex;gap:10px;justify-content:space-around;align-items:center}
+.rg{text-align:center;font-size:12px;opacity:.95}.rg div{position:relative;width:86px;height:86px;margin:0 auto 4px}
+.rg svg{transform:rotate(-90deg);width:86px;height:86px}.rg circle{fill:none;stroke-width:8;stroke-linecap:round}
+.rg .bk{stroke:rgba(255,255,255,.18)}.rg .fg{stroke:var(--g);stroke-dasharray:214;stroke-dashoffset:214;transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 0 6px rgba(242,177,52,.7))}
+.rg b{position:absolute;inset:0;display:grid;place-items:center;font-size:19px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.chips div{background:rgba(255,255,255,.13);border-radius:16px;padding:10px 12px;animation:up .7s .3s both}
+.chips b{display:block;font-size:22px}.chips span{font-size:11px;opacity:.85}
+.sec{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}
+.sec h3{margin:0;font-size:16px}
+.add{border:0;border-radius:14px;padding:9px 14px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--n),var(--t));cursor:pointer;transition:.3s;box-shadow:0 6px 16px rgba(14,165,164,.35)}
+.add:active{transform:scale(.9)}.add.x{transform:rotate(0);background:var(--no)}
+.fw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.3,1,.3,1)}.fw.open{grid-template-rows:1fr}
+.fw>div{overflow:hidden}
+.fm{background:var(--card);border-radius:22px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.fm input[type=text],.fm input[type=tel],.fm input[type=number]{width:100%;padding:12px;margin:5px 0;border:2px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:14px;font-size:16px;outline:0;transition:.25s}
+.fm input:focus{border-color:var(--t);box-shadow:0 0 0 4px rgba(14,165,164,.18)}
+.ph{width:88px;height:88px;margin:0 auto 8px;display:grid;place-items:center;font-size:30px;border-radius:50%;background:var(--bg);border:2px dashed var(--t);cursor:pointer;overflow:hidden;transition:.3s}.ph:active{transform:scale(.9)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.gn{display:flex;gap:8px;margin:5px 0}.gn button{flex:1;padding:10px;border:2px solid var(--ln);border-radius:14px;background:var(--bg);font-size:22px;cursor:pointer;transition:.3s}.gn .on{border-color:var(--t);transform:scale(1.05);background:rgba(14,165,164,.12)}
+.btns{display:flex;gap:8px;margin-top:10px}.btns button{flex:1;padding:13px;border:0;border-radius:15px;font-size:15px;font-weight:700;cursor:pointer;background:var(--bg);color:var(--tx);transition:.2s}
+.btns .go{background:#25d366;color:#fff}.btns .pr{background:linear-gradient(135deg,var(--n),var(--t));color:#fff}.btns .dl{background:var(--no);color:#fff;flex:.4}.btns button:active{transform:scale(.92)}
+.hint{display:flex;justify-content:space-between;gap:6px;font-size:12px;color:var(--mu);margin-bottom:10px;padding:0 4px}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:18px;padding:10px;margin-bottom:10px;box-shadow:var(--sh);position:relative;touch-action:pan-y;user-select:none;border-left:5px solid var(--ln);transition:border-color .4s,background .5s}
+.row.in{animation:up .6s both}.row{contain:layout style}
+@keyframes up{from{opacity:0;transform:translateY(26px) scale(.96)}}
+.row.p{border-left-color:var(--ok)}.row.a{border-left-color:var(--no)}.row.l{border-left-color:var(--lv)}
+.row.fp{animation:fp .7s}@keyframes fp{30%{background:rgba(22,163,74,.22);transform:scale(1.02)}}
+.row.fa{animation:fa .6s}@keyframes fa{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}30%{background:rgba(220,38,38,.2)}}
+.av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--n),var(--t));color:#fff;font-weight:700;display:grid;place-items:center;flex:none;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover}
+.nm{flex:1;min-width:0}.nm b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}.nm span{font-size:12px;color:var(--mu)}
+.badge{font-size:21px;width:26px;text-align:center}.badge.pop{animation:pop .5s cubic-bezier(.3,1.9,.5,1)}
+@keyframes pop{from{transform:scale(0) rotate(-120deg)}}
+.ib{border:0;background:var(--bg);width:36px;height:36px;border-radius:12px;font-size:16px;cursor:pointer;transition:.2s;flex:none}.ib:active{transform:scale(.8) rotate(-12deg)}
+.pay{border:0;border-radius:12px;padding:9px 11px;font-weight:700;font-size:13px;color:#fff;background:linear-gradient(135deg,var(--g),#e08e0b);cursor:pointer;flex:none;position:relative;overflow:hidden}
+.pay::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.55),transparent 60%);transform:translateX(-100%);animation:sh 3s infinite}
+@keyframes sh{50%,100%{transform:translateX(100%)}}
+.pay.ok{background:linear-gradient(135deg,#15803d,var(--ok))}.pay.ok::after{display:none}.pay:active{transform:scale(.88)}
+.mn{display:flex;align-items:center;gap:8px}.mn b{font-size:14px;min-width:120px;text-align:center}
+.rp{background:var(--card);border-radius:22px;padding:6px 14px;box-shadow:var(--sh)}
+.rr{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:13px;animation:up .5s both}.rr:last-child{border:0}
+.rr b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c{padding:3px 8px;border-radius:10px;font-weight:700;font-size:12px}.c.p{background:rgba(22,163,74,.15);color:var(--ok)}.c.a{background:rgba(220,38,38,.15);color:var(--no)}.c.l{background:rgba(217,119,6,.15);color:var(--lv)}
+.fs{font-weight:700;font-size:12px;min-width:74px;text-align:right}
+.em{text-align:center;color:var(--mu);padding:34px 0;animation:up .6s}.em div{font-size:46px;animation:bo 2s infinite}
+@keyframes bo{50%{transform:translateY(-8px)}}
+.md{position:fixed;inset:0;background:rgba(5,12,25,.65);display:flex;align-items:flex-end;justify-content:center;z-index:20;animation:fi .25s}
+@keyframes fi{from{opacity:0}}
+.sh2{background:var(--card);width:100%;max-width:600px;border-radius:28px 28px 0 0;padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));animation:sl .5s cubic-bezier(.2,1.2,.4,1);max-height:92vh;overflow:auto}
+@keyframes sl{from{transform:translateY(100%)}}
+.sh2 img.rc{width:100%;border-radius:16px;box-shadow:var(--sh)}
+.toast{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:20px;z-index:50;animation:up .3s}
+.cf{position:fixed;width:9px;height:9px;border-radius:2px;z-index:60;pointer-events:none;animation:cf .9s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
+.gw{background:var(--card);border-radius:22px;box-shadow:var(--sh);overflow-x:auto;padding:6px 0;margin-bottom:8px}
+.gw table{border-collapse:separate;border-spacing:0;font-size:12px;min-width:100%}
+.gw th,.gw td{padding:8px 0;min-width:30px;text-align:center;border-bottom:1px solid var(--ln);color:var(--mu)}
+.gw th small{display:block;font-weight:500;font-size:9px}
+.gw th.t{color:var(--t);background:rgba(14,165,164,.14)}
+.gw .nc{position:sticky;left:0;background:var(--card);min-width:100px;max-width:100px;text-align:left;padding-left:12px;font-weight:700;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:1;box-shadow:4px 0 8px -4px rgba(0,0,0,.2)}
+
+.gw td.p{color:var(--ok);background:rgba(22,163,74,.14);font-weight:700}
+.gw td.a{color:var(--no);background:rgba(220,38,38,.14);font-weight:700}
+.gw td.l{color:var(--lv);background:rgba(217,119,6,.14);font-weight:700}
+
+.nm b,.rr b,.gw .nc,#fn{text-transform:uppercase}
+.row.lf{opacity:.6;filter:grayscale(.7)}
+.ii{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--sh);color:var(--t);font-size:24px;cursor:pointer;transition:.5s cubic-bezier(.3,1.5,.5,1);flex:none;padding:0}
+.ii.off{background:var(--n);color:#fff;transform:rotate(180deg)}.ii:active{transform:scale(.85)}
+.hero{margin:0 0 18px}.chips div{position:relative}#p2{font-size:15px;letter-spacing:-.3px}
+.eye{position:absolute;top:6px;right:6px;border:0;background:rgba(255,255,255,.2);border-radius:10px;width:28px;height:28px;cursor:pointer;font-size:13px;color:#fff;padding:0;transition:.3s}.eye:active{transform:scale(.8)}
+.gw td.el{color:var(--mu);background:rgba(100,116,139,.18);font-weight:700;font-size:10px}
+.ch{position:fixed;top:-50px;z-index:70;pointer-events:none;animation:chf var(--d) ease-in var(--dl) forwards;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3))}
+@keyframes chf{50%{transform:translate(var(--sw),55vh) rotate(calc(var(--r)/2))}to{transform:translate(calc(var(--sw)*-1),112vh) rotate(var(--r))}}
+.row.pf{animation:pf .9s}@keyframes pf{0%{transform:scale(.97)}35%{transform:scale(1.04);background:rgba(242,177,52,.28);box-shadow:0 0 0 7px rgba(242,177,52,.45)}100%{transform:scale(1)}}
+.pay.pp{animation:pop .7s cubic-bezier(.3,1.9,.5,1)}
+.bn{position:fixed;top:-20px;width:20px;height:10px;border-radius:2px;z-index:70;pointer-events:none;scale:var(--s);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5),0 1px 2px rgba(0,0,0,.25);animation:bf var(--d) linear var(--dl) forwards,bt var(--f) ease-in-out var(--dl) infinite alternate}
+.bn::after{content:"";position:absolute;inset:2px 7px;border-radius:50%;background:rgba(255,255,255,.6)}
+@keyframes bf{from{translate:0 0}to{translate:var(--sw) 112vh}}
+@keyframes bt{from{transform:perspective(200px) rotateX(0) rotateZ(-25deg)}to{transform:perspective(200px) rotateX(300deg) rotateZ(25deg)}}
+.nt{width:58px;height:27px;border-radius:4px;display:grid;place-items:center;font:800 12px system-ui,sans-serif;color:#222;border:2px solid rgba(0,0,0,.25);box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
+.hero{display:flex;flex-direction:column}.hero h2{order:0}.chips{order:1;margin-top:0}.rings{order:2;margin-top:16px}.rg:nth-child(2){display:none}
+.hero{padding:12px 14px;border-radius:20px;margin-bottom:12px}.hero h2{margin:0 0 8px;font-size:10px}.hero::before{width:140px;height:140px;border-width:22px}
+.chips{gap:7px}.chips div{padding:7px 10px;border-radius:12px}.chips b{font-size:17px}.chips span{font-size:10px}
+.rings{margin-top:10px;justify-content:flex-start}.rg{display:flex;align-items:center;gap:10px;font-size:11px}.rg div{width:58px;height:58px;margin:0}.rg svg{width:58px;height:58px}.rg circle{stroke-width:7}.rg b{font-size:13px}
+.eye{width:22px;height:22px;font-size:10px;top:5px;right:5px}
+.hero{padding:9px 12px;border-radius:18px;margin-bottom:10px}.hero h2{margin:0 0 6px;font-size:9px}
+.chips{gap:6px}.chips div{padding:5px 9px;border-radius:10px}.chips b{font-size:15px}.chips span{font-size:9px}
+.rings{margin-top:7px}.rg{gap:8px;font-size:10px}.rg div,.rg svg{width:44px;height:44px}.rg circle{stroke-width:8}.rg b{font-size:11px}.eye{width:20px;height:20px;font-size:9px}
+.flt{display:flex;gap:8px;margin:0 0 10px}.flt button{flex:1;border:0;border-radius:14px;padding:9px 6px;background:var(--card);color:var(--tx);font-weight:700;font-size:13px;box-shadow:var(--sh);cursor:pointer;transition:.35s cubic-bezier(.3,1.5,.5,1)}
+.flt button.on{background:linear-gradient(135deg,var(--n),var(--t));color:#fff;transform:translateY(-2px) scale(1.04)}
+.row.unp{background:linear-gradient(90deg,rgba(220,38,38,.14),var(--card) 62%)}
+.row.unp::after{content:"";position:absolute;top:6px;left:6px;width:9px;height:9px;border-radius:50%;background:var(--no);animation:ping 1.6s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(220,38,38,.6)}100%{box-shadow:0 0 0 9px rgba(220,38,38,0)}}
+.pn{color:var(--no);font-style:normal;font-weight:700}
+.hero{animation:gr 10s ease infinite;transform:translateY(-16px);opacity:0;transition:transform .55s cubic-bezier(.3,1.4,.5,1),opacity .4s}#hw.open .hero{transform:none;opacity:1}
+.row.hd{opacity:.75}
+.hol{width:100%;border:2px dashed var(--g);background:rgba(242,177,52,.1);color:var(--tx);padding:10px;border-radius:14px;font-weight:700;font-size:13px;cursor:pointer;margin-bottom:10px;transition:.35s}.hol:active{transform:scale(.95)}
+.hol.on{background:linear-gradient(135deg,var(--g),#e08e0b);color:#fff;border-style:solid;animation:pop .5s}
+.gw th[data-hd]{cursor:pointer}.gw td.hl{background:rgba(242,177,52,.22);color:#b7791f;font-weight:700;font-size:10px}
+.gift{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:14px;text-align:center;margin-bottom:8px}
+.gb{font-size:56px;cursor:pointer;display:inline-block;animation:wg 2.2s infinite;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.gb.open{animation:none;transform:scale(1.25) rotate(-8deg);transition:.5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes wg{0%,50%,100%{transform:rotate(0)}10%{transform:rotate(-10deg) scale(1.08)}20%{transform:rotate(10deg) scale(1.08)}30%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}}
+.gt{font-size:12px;color:var(--mu)}.gt b{color:var(--tx);font-size:13px}
+.gn2{display:none;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}.gn2.open{display:flex}
+.gi{display:flex;align-items:center;gap:6px;background:var(--bg);padding:5px 12px 5px 5px;border-radius:20px;font-weight:700;font-size:12px;text-transform:uppercase;animation:pop .6s cubic-bezier(.3,1.9,.5,1) both}
+.gi .av{width:28px;height:28px;font-size:12px}
+.bg i,.hero,.hero::before,.logo,.logo::after,.pay::after,.st i,.em div,.row.pf,.pay.pp,.gb,.row.unp::after,.chips div,.hol.on{animation:none!important}
+.bk{position:fixed;top:-30px;z-index:70;pointer-events:none;animation:bf var(--d) linear var(--dl) forwards,bt2 var(--f) ease-in-out var(--dl) infinite alternate;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+@keyframes bt2{from{transform:perspective(200px) rotateY(0) rotateZ(-28deg)}to{transform:perspective(200px) rotateY(180deg) rotateZ(28deg)}}
+
+.lg{position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;padding:20px}
+.lg.hide{display:none}
+.lgc{width:100%;max-width:380px;background:var(--card);border-radius:26px;padding:26px 22px;box-shadow:var(--sh);text-align:center}
+.lgc .logo{margin:0 auto 12px}
+.lgc h2{margin:4px 0 2px;font-size:20px}.lgc p{margin:0 0 14px;color:var(--mu);font-size:13px}
+.lgc input{width:100%;padding:13px;margin:5px 0;border:2px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:14px;font-size:16px;outline:0}
+.lgc input:focus{border-color:var(--t)}
+.lgc button.lgb{width:100%;margin-top:10px;padding:13px;border:0;border-radius:15px;font-size:15px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--n),var(--t));cursor:pointer}
+.lgr{background:none;border:0;color:var(--t);font-size:13px;margin-top:10px;cursor:pointer}
+.lgm{min-height:18px;margin-top:10px;font-size:13px;color:var(--no)}.lgm.ok{color:var(--ok)}
+.cs{font-size:18px;flex:none;margin-right:-4px}
+</style></head><body>
+<div class="lg" id="lg"><div class="lgc"><div class="logo">G</div><h2>Gayatri Tuition Center</h2><p id="lgp"></p>
+<form id="lgf" style="display:none"><input type="email" id="lge" placeholder="Email" autocomplete="username" required><input type="password" id="lgw" placeholder="Password" autocomplete="current-password" required><button class="lgb" type="submit">Sign in</button><button class="lgr" type="button" id="lgr">Forgot password?</button></form>
+<div class="lgm ok" id="lgm">Loading…</div></div></div>
+<script>setTimeout(function(){if(!window.cloudOk){var m=document.getElementById('lgm');if(m){m.className='lgm';m.textContent='Could not load. Check your internet and reload.'}}},12000)</script>
+<div class="bg"><i></i><i></i><i></i></div>
+<div class="app">
+<header><div class="logo">G</div><h1>Gayatri<small>TUITION CENTER</small></h1><span class="cs" id="cs" title="Cloud sync">☁️</span><button class="ii" id="th" aria-label="Theme">🌓</button><button class="ii" id="inf">ⓘ</button>
+</header>
+
+<div class="fw" id="hw"><div><div class="hero"><h2 id="dt"></h2>
+<div class="rings"><div class="rg"><div><svg viewBox="0 0 80 80"><circle class="bk" cx="40" cy="40" r="34"/><circle class="fg" id="r1" cx="40" cy="40" r="34"/></svg><b id="p1">0%</b></div>Overall attendance (month)</div>
+<div class="rg"><div><svg viewBox="0 0 80 80"><circle class="bk" cx="40" cy="40" r="34"/><circle class="fg" id="r2" cx="40" cy="40" r="34"/></svg><b id="p2">₹0</b></div><span id="l2">Fees this month</span></div></div>
+<div class="chips"><div><button class="eye" id="e1">👁</button><b id="c1">0</b><span>👥 Total students</span></div><div><button class="eye" id="e2">👁</button><b id="c2">0</b><span>₹ Total fees</span></div><div><b id="c3">0</b><span>₹ Paid till date</span></div><div><b id="c4">0</b><span>₹ Pending</span></div></div></div></div></div>
+
+<div class="sec"><h3>👥 Students</h3><div style="display:flex;gap:8px;align-items:center"><div class="sr" id="sr"><button id="lens">🔍</button><input id="q" placeholder="Search"></div><button class="add" id="ad">＋ Add</button></div></div>
+<div class="mn" style="justify-content:center;margin:-2px 0 12px"><button class="ib" id="pm">◀</button><b id="mt"></b><button class="ib" id="nx">▶</button></div>
+<div class="fw" id="fw"><div><div class="fm">
+<label class="ph" id="pp">📷<input type="file" accept="image/*" id="pf" hidden></label>
+<input type="text" id="fn" placeholder="👤 Name"><input type="number" id="ff" placeholder="₹ Fees / month"><input type="tel" id="fp" placeholder="🟢 Parent WhatsApp no.">
+<div class="gn"><button data-g="m">👦</button><button data-g="f">👧</button></div>
+<div class="btns"><button class="dl" id="fm" style="display:none;background:var(--bg);color:var(--tx)">⋯ ▾</button><button class="pr" id="sv">💾 Save</button><button class="go" id="sn">💾📤</button></div>
+<div class="fw" id="fx"><div><div class="btns"><button class="dl" id="fL" style="background:var(--lv);color:#fff;flex:1">🚪 Mark as left</button><button class="dl" id="fd" style="flex:1">🗑️ Delete</button></div></div></div></div></div></div>
+<div class="flt" id="flt"><button data-f="all" class="on" id="ftA">All</button><button data-f="paid" id="ftP">✅ Paid</button><button data-f="pend" id="ftN">⏳ Pending</button></div>
+<div class="hint"><span>👆 Present</span><span>👉 Swipe = Absent</span><span>Tap again = Clear</span></div>
+<button class="hol" id="hol">🏖️</button>
+<div id="ls"></div>
+
+
+
+<div class="sec"><h3>🗓️ Daily Attendance</h3><span style="font-size:12px;color:var(--mu)">P present · A absent · H holiday (tap date)</span></div>
+<div class="gw" id="gw"></div>
+<div class="sec"><h3>🎁 Gift Box</h3><span style="font-size:12px;color:var(--mu)">No leave in the month</span></div><div class="gift" id="gf"></div>
+<div class="sec"><h3>💾 Backup</h3><span style="font-size:12px;color:var(--mu)">Move data to another phone</span></div>
+<div class="btns" style="margin-bottom:8px"><button class="pr" id="ex">📤 Share</button><button class="pr" id="dw">📥 Download</button><button class="pr" id="im">⬇️ Import</button></div>
+<div class="btns" style="margin-bottom:30px"><button class="pr" id="dh">🌐 Download app (HTML)</button><button class="pr" id="lo" style="background:var(--no)">🚪 Sign out</button></div><input type="file" id="imf" accept=".json,application/json" hidden>
+<div class="btns" style="margin-top:12px"><button class="pr" id="bj">🖼️ Save JPG</button><button class="pr" id="bp">📄 Save PDF</button></div>
+</div>
+<script>
+var SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+var p=n=>String(n).padStart(2,'0'),$=s=>document.querySelector(s);
+var TH=['auto','light','dark','night'],TI={auto:'🌓',light:'☀️',dark:'🌙',night:'🌑'},TN={auto:'Auto (follows phone)',light:'Light mode',dark:'Dark mode',night:'Night mode'},thm='auto';
+try{thm=localStorage.getItem('gt_theme')||'auto'}catch(e){}if(!TI[thm])thm='auto';
+function setT(t){thm=t;var r=document.documentElement;if(t=='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',t);$('#th').textContent=TI[t];try{localStorage.setItem('gt_theme',t)}catch(e){}
+ var m=document.querySelector('meta[name=theme-color]'),c=getComputedStyle(r).getPropertyValue('--bg').trim();if(m&&c)m.content=c}
+setT(thm);
+$('#th').onclick=()=>{setT(TH[(TH.indexOf(thm)+1)%TH.length]);toast(TN[thm])};
+if(window.matchMedia)matchMedia('(prefers-color-scheme:dark)').addEventListener&&matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(thm=='auto')setT('auto')});
+function ld(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
+var S=[],L=[],A={},H={},q='',mon=new Date(),ed=null,ph='',gd='m',first=true;mon.setDate(1);S.concat(L).forEach(s=>s.name=s.name.toUpperCase());
+function sv(){try{window.cloudPush&&window.cloudPush()}catch(e){}}
+function td(){var d=new Date();return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+var mk=d=>d.getFullYear()+'-'+p(d.getMonth()+1),nowM=()=>mk(new Date());
+var mname=d=>d.toLocaleString('en',{month:'long',year:'numeric'});
+var esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function av(s){return '<div class="av">'+(s.photo?'<img src="'+s.photo+'">':esc(s.name[0]||'?').toUpperCase())+'</div>'}
+function toast(t){var e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
+function confetti(el){return;var r=el.getBoundingClientRect(),cs=['#f2b134','#0ea5a4','#12355b','#16a34a','#fff'];for(var i=0;i<22;i++){var s=document.createElement('span');s.className='cf';s.style.cssText='left:'+(r.left+r.width/2)+'px;top:'+(r.top+r.height/2)+'px;background:'+cs[i%5]+';--dx:'+((Math.random()-.5)*260)+'px;--dy:'+((Math.random()-.8)*220)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),950)}}
+function count(el,to){var f0=+el.textContent.replace(/\D/g,'')||0,t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1000);el.textContent=Math.round(f0+(to-f0)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
+function stats(){var m=nowM(),pd=0,col=0,tot=0,P=0,Ab=0;Object.keys(A).forEach(k=>{if(k.slice(0,7)==m)S.forEach(s=>{var v=A[k][s.id];if(v=='p')P++;if(v=='a')Ab++})});AL().forEach(s=>{Object.keys(s.paid||{}).forEach(k=>tot+=s.paid[k].amount)});
+ S.forEach(s=>{if(s.paid&&s.paid[m]){pd++;col+=s.paid[m].amount}});
+ var a=P+Ab?P/(P+Ab):0,b=S.length?pd/S.length:0;
+ $('#r1').style.strokeDashoffset=214*(1-a);$('#r2').style.strokeDashoffset=214*(1-b);
+ $('#p1').textContent=Math.round(a*100)+'%';var fe=0;S.forEach(s=>fe+=+s.fee||0);$('#r2').style.strokeDashoffset=214*(1-(fe?Math.min(1,col/fe):0));$('#p2').textContent=HD.f?'••••':'₹'+col;$('#l2').textContent=HD.f?'Fees this month':'Paid of ₹'+fe;hv('c1',S.length,HD.s);hv('c2',fe,HD.f);hv('c3',col,HD.f);hv('c4',Math.max(0,fe-col),HD.f);$('#e1').textContent=HD.s?'🙈':'👁';$('#e2').textContent=HD.f?'🙈':'👁';$('#hw').classList.toggle('open',dOpen);$('#inf').classList.toggle('off',dOpen);
+ $('#dt').textContent=new Date().toLocaleDateString('en',{weekday:'long',day:'numeric',month:'short'})}
+function fl(){var m=nowM();return S.filter(s=>s.name.toLowerCase().includes(q.toLowerCase())&&(flt=='all'||(flt=='paid')==!!(s.paid&&s.paid[m])))}
+function lst(){var d=A[td()]||{},m=nowM(),i=0,h='';
+ fl().forEach(s=>{var st=d[s.id],pd=s.paid&&s.paid[m];
+  h+='<div class="row '+(first?'in ':'')+(st||'')+(pd?'':' unp')+(H[td()]?' hd':'')+'" data-id="'+s.id+'" style="animation-delay:'+(i++*.07)+'s">'+av(s)+'<div class="nm"><b>'+esc(s.name)+'</b><span>₹'+s.fee+' / month'+(pd?'':' · <em class="pn">⏳ Pending</em>')+'</span></div><span class="badge">'+(H[td()]?'🏖️':({p:'✅',a:'❌',l:'🌴'}[st]||''))+'</span>'+(pd?'<button class="pay ok" data-r="'+s.id+'">✔ Paid</button>':'<button class="pay" data-p="'+s.id+'">₹ Pay</button>')+'<button class="ib" data-e="'+s.id+'">✏️</button></div>'});
+ if(!h)h='<div class="em"><div>🎓</div>'+(S.length?'No match':'Tap ＋ Add to register your first student')+'</div>';
+ var lf=L.filter(s=>s.name.toLowerCase().includes(q.toLowerCase()));
+ if(lf.length){h+='<div class="sec" style="margin-top:18px"><h3>🚪 Left ('+lf.length+')</h3></div>';lf.forEach(s=>{h+='<div class="row lf">'+av(s)+'<div class="nm"><b>'+esc(s.name)+'</b><span>Left on '+(s.leftOn||'')+'</span></div><button class="pay ok" data-j="'+s.id+'">↩️ Rejoin</button></div>'})}
+ $('#ls').innerHTML=h;first=false;bind();var mm=nowM(),np=S.filter(s=>s.paid&&s.paid[mm]).length;$('#ftA').textContent='All '+S.length;$('#ftP').textContent='✅ Paid '+np;$('#ftN').textContent='⏳ Pending '+(S.length-np)}
+function cnt(id,m){var c={p:0,a:0,l:0};Object.keys(A).forEach(k=>{if(k.slice(0,7)==m&&A[k][id])c[A[k][id]]++});return c}
+function rep(){$('#mt').textContent=mname(mon);grid();gift()}
+function repOld(){var m=mk(mon),h='',i=0;
+ AL().forEach(s=>{if(el(s,m)){h+='<div class="rr" style="animation-delay:'+(i++*.05)+'s"><b>'+esc(s.name)+'</b><span class="c" style="background:rgba(100,116,139,.2);color:var(--mu)">EL</span></div>';return}var c=cnt(s.id,m),pd=s.paid&&s.paid[m];h+='<div class="rr" style="animation-delay:'+(i++*.05)+'s"><b>'+esc(s.name)+'</b><span class="c p">P '+c.p+'</span><span class="c a">A '+c.a+'</span><span class="c l">L '+c.l+'</span><span class="fs" style="color:var(--'+(pd?'ok':'no')+')">'+(pd?'✔ ₹'+pd.amount:'⏳ Pending')+'</span></div>'});
+ $('#rp').innerHTML=h||'<div class="em">No data yet</div>';grid();gift()}
+function AL(){return S.concat(L)}
+function el(s,m){return s.leftOn&&m>s.leftOn.slice(0,7)}
+function hv(id,v,h){var e=$('#'+id);if(h)e.textContent='••••';else count(e,v)}
+function grid(){var y=mon.getFullYear(),mo=mon.getMonth(),n=new Date(y,mo+1,0).getDate(),m=mk(mon),h='<table><tr><th class="nc">Student</th>',d;
+ for(d=1;d<=n;d++)h+='<th data-hd="'+m+'-'+p(d)+'"'+(m+'-'+p(d)==td()?' class="t"':'')+'>'+d+'<small>'+'SMTWTFS'[new Date(y,mo,d).getDay()]+'</small></th>';h+='</tr>';
+ AL().forEach((s,i)=>{h+='<tr style="animation-delay:'+(i*.07)+'s"><td class="nc">'+esc(s.name)+'</td>';for(d=1;d<=n;d++){var ds=m+'-'+p(d),v=(A[ds]||{})[s.id];if(s.leftOn&&ds>s.leftOn){h+='<td class="el">EL</td>';continue}if(H[ds]){h+='<td class="hl">H</td>';continue}h+='<td class="'+(v||'')+'" style="animation-delay:'+(d*.015)+'s">'+(v?v.toUpperCase():'·')+'</td>'}h+='</tr>'});
+ $('#gw').innerHTML=AL().length?h+'</table>':'<div class="em">No students yet</div>'}
+function all(){stats();lst();rep();holUI()}
+function bind(){document.querySelectorAll('.row[data-id]').forEach(r=>{
+ var x0=0,dx=0,dn=false,last=0,tm;
+ r.onpointerdown=e=>{if(e.target.closest('button'))return;dn=true;x0=e.clientX;dx=0;r.style.transition='none'};
+ r.onpointermove=e=>{if(!dn)return;dx=Math.max(0,e.clientX-x0);r.style.transform='translateX('+dx+'px)'};
+ var end=()=>{if(!dn)return;dn=false;r.style.transition='transform .5s cubic-bezier(.2,1.5,.4,1),border-color .4s';r.style.transform='';var id=r.dataset.id;
+  if(dx>60){mark(id,cur(id)=='a'?'':'a');return}
+  if(dx<15){var n=Date.now();if(n-last<350){clearTimeout(tm);last=0;mark(id,'')}else{last=n;tm=setTimeout(()=>{last=0;mark(id,cur(id)=='p'?'':'p')},350)}}};
+ r.onpointerup=end;r.onpointercancel=()=>{dn=false;r.style.transform=''};r.onpointerleave=()=>{if(dn&&dx>8)end()}})}
+function cur(id){return (A[td()]||{})[id]}
+function mark(id,v){var t=td();if(H[t]){toast('Today is marked as holiday');return}A[t]=A[t]||{};if(v)A[t][id]=v;else delete A[t][id];sv();var r=document.querySelector('.row[data-id="'+id+'"]');
+ r.classList.remove('p','a','l','fp','fa');void r.offsetWidth;if(v)r.classList.add(v);if(v=='p')r.classList.add('fp');if(v=='a')r.classList.add('fa');
+ var b=r.querySelector('.badge');b.textContent={p:'✅',a:'❌'}[v]||'';b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');stats();rep()}
+/* images */
+function wrap(c,t,x,y,w,lh){var ln='';t.split(' ').forEach(function(wd){var tt=ln+wd+' ';if(c.measureText(tt).width>w&&ln){c.fillText(ln.trim(),x,y);ln=wd+' ';y+=lh}else ln=tt});c.fillText(ln.trim(),x,y);return y+lh}
+function grad(c,x,y,w,h,r){var g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'#12355b');g.addColorStop(1,'#0ea5a4');c.fillStyle=g;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+function logo(c,x,y,s){grad(c,x,y,s,s,s*.3);c.fillStyle='#fff';c.font='800 '+(s*.72)+'px Georgia,serif';c.textAlign='center';c.fillText('G',x+s/2,y+s*.74)}
+function card(title){var cv=document.createElement('canvas');cv.width=800;cv.height=1000;var c=cv.getContext('2d');
+ grad(c,0,0,800,1000,0);c.fillStyle='#fff';c.beginPath();c.roundRect(50,50,700,900,40);c.fill();
+ logo(c,325,90,150);c.fillStyle='#0f2238';c.font='700 44px system-ui,sans-serif';c.fillText('Gayatri Tuition Center',400,310);
+ c.fillStyle='#0ea5a4';c.font='600 32px system-ui,sans-serif';c.fillText(title,400,365);return[cv,c]}
+function recImg(s,m,pd){var a=card('Fee Receipt'),c=a[1];
+ c.fillStyle='#0f2238';c.font='700 52px system-ui,sans-serif';c.fillText(s.name,400,510);
+ c.fillStyle='#16a34a';c.font='800 110px system-ui,sans-serif';c.fillText('₹'+pd.amount,400,650);
+ c.fillStyle='#64748b';c.font='500 36px system-ui,sans-serif';c.fillText('Date: '+dm(pd.date),400,730);
+ c.fillStyle='#12355b';c.font='700 42px system-ui,sans-serif';c.fillText('Thank you for paying the fee.',400,860);return a[0]}
+function recOld(s,m,pd){var a=card('Fee Receipt'),c=a[1];
+ c.fillStyle='#16a34a';c.font='700 90px system-ui,sans-serif';c.fillText('₹'+pd.amount,400,520);
+ c.fillStyle='#0f2238';c.font='500 34px system-ui,sans-serif';c.fillText('Student: '+s.name,400,590);c.fillText('Month: '+m,400,640);c.fillText('Date: '+pd.date,400,690);
+ c.fillStyle='#555';wrap(c,'Thanks for the tuition fee of '+m+', ₹'+pd.amount+', paid on '+pd.date+'.',400,770,600,46);
+ c.fillStyle='#12355b';c.font='700 42px system-ui,sans-serif';c.fillText('Thank you! 🙏',400,890);return a[0]}
+function enrImg(s){var a=card('🎉 Enrollment'),c=a[1],k=s.g=='f'?'daughter':'son';
+ c.fillStyle='#0f2238';c.font='500 38px system-ui,sans-serif';var y=wrap(c,'Your '+k+' '+s.name+' has enrolled in Gayatri Tuition Center.',400,470,600,52);
+ c.fillStyle='#12355b';c.font='700 56px system-ui,sans-serif';c.fillText('Fees: ₹'+s.fee+' / month',400,y+50);
+ c.fillStyle='#ffe44d';c.beginPath();c.roundRect(110,740,580,150,24);c.fill();c.fillStyle='#b42318';c.font='700 36px system-ui,sans-serif';wrap(c,'Note: Tuition fee should be paid within 10 days of the month.',400,800,520,48);return a[0]}
+function repImg(){var m=mk(mon),n=AL().length,H=330+n*64+90,cv=document.createElement('canvas');cv.width=900;cv.height=H;var c=cv.getContext('2d');
+ c.fillStyle='#f4f7fb';c.fillRect(0,0,900,H);grad(c,0,0,900,190,0);logo(c,40,40,110);
+ c.textAlign='left';c.fillStyle='#fff';c.font='700 42px system-ui,sans-serif';c.fillText('Gayatri Tuition Center',175,92);c.font='500 28px system-ui,sans-serif';c.fillText('Attendance & Fee Report · '+mname(mon),175,138);
+ var col=0,pn=0;AL().forEach(s=>{if(el(s,m))return;if(s.paid&&s.paid[m])col+=s.paid[m].amount;else pn++});
+ c.fillStyle='#0f2238';c.font='600 28px system-ui,sans-serif';c.fillText('Students: '+n+'    Collected: ₹'+col+'    Pending: '+pn,40,250);
+ c.fillStyle='#12355b';c.fillRect(30,278,840,50);c.fillStyle='#fff';c.font='700 24px system-ui,sans-serif';c.fillText('Name',50,311);c.textAlign='center';c.fillText('Present',470,311);c.fillText('Absent',580,311);c.fillText('Leave',680,311);c.fillText('Fee',790,311);
+ AL().forEach((s,i)=>{var y=328+i*64,k=cnt(s.id,m),pd=s.paid&&s.paid[m];c.fillStyle=i%2?'#eaf0f7':'#fff';c.fillRect(30,y,840,64);c.fillStyle='#0f2238';c.font='600 26px system-ui,sans-serif';c.textAlign='left';c.fillText(s.name.slice(0,22),50,y+41);c.textAlign='center';if(el(s,m)){c.fillStyle='#64748b';c.fillText('EL',630,y+41);return}
+  c.fillStyle='#16a34a';c.fillText(k.p,470,y+41);c.fillStyle='#dc2626';c.fillText(k.a,580,y+41);c.fillStyle='#d97706';c.fillText(k.l,680,y+41);c.font='700 24px system-ui,sans-serif';c.fillStyle=pd?'#16a34a':'#dc2626';c.fillText(pd?'Paid ₹'+pd.amount:'Pending',790,y+41)});
+ c.fillStyle='#64748b';c.font='500 22px system-ui,sans-serif';c.fillText('Generated on '+td(),450,H-34);return cv}
+function pdf(cv){var j=Uint8Array.from(atob(cv.toDataURL('image/jpeg',.92).split(',')[1]),x=>x.charCodeAt(0)),W=595,H=Math.round(595*cv.height/cv.width),parts=[],off=0,xr=[];
+ function add(x){var b=typeof x=='string'?new TextEncoder().encode(x):x;parts.push(b);off+=b.length}
+ function ob(n,s){xr[n]=off;add(n+' 0 obj\n'+s+'\nendobj\n')}
+ add('%PDF-1.4\n');ob(1,'<</Type/Catalog/Pages 2 0 R>>');ob(2,'<</Type/Pages/Kids[3 0 R]/Count 1>>');
+ ob(3,'<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+W+' '+H+']/Resources<</XObject<</I 4 0 R>>>>/Contents 5 0 R>>');
+ xr[4]=off;add('4 0 obj\n<</Type/XObject/Subtype/Image/Width '+cv.width+'/Height '+cv.height+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+j.length+'>>\nstream\n');add(j);add('\nendstream\nendobj\n');
+ var ct='q '+W+' 0 0 '+H+' 0 0 cm /I Do Q';ob(5,'<</Length '+ct.length+'>>\nstream\n'+ct+'\nendstream');
+ var xo=off,x='xref\n0 6\n0000000000 65535 f \n';for(var i=1;i<6;i++)x+=String(xr[i]).padStart(10,'0')+' 00000 n \n';add(x+'trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n'+xo+'\n%%EOF');
+ return new Blob(parts,{type:'application/pdf'})}
+function dl(b,n){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();toast('Saved ✔ '+n)}
+function phn(n){n=(n||'').replace(/\D/g,'');return n.length==10?'91'+n:n}
+function send(cv,txt,ph,name){cv.toBlob(function(b){var f=new File([b],name+'.jpg',{type:'image/jpeg'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:txt}).catch(()=>{});return}
+ dl(b,name+'.jpg');setTimeout(()=>window.open('https://wa.me/'+phn(ph)+'?text='+encodeURIComponent(txt),'_blank'),900)},'image/jpeg',.92)}
+function modal(h){close();var m=document.createElement('div');m.className='md';m.id='md';m.innerHTML='<div class="sh2">'+h+'</div>';m.onclick=e=>{if(e.target==m)close()};document.body.appendChild(m)}
+function close(){var m=$('#md');if(m)m.remove()}
+function preview(cv,txt,ph,name,undo){modal('<img class="rc" src="'+cv.toDataURL('image/jpeg',.9)+'"><div class="btns"><button id="cx">✖</button>'+(undo?'<button id="un">↩️ Undo</button>':'')+'<button class="go" id="sd">🟢 WhatsApp</button></div>');
+ $('#cx').onclick=close;$('#sd').onclick=()=>send(cv,txt,ph,name);if(undo)$('#un').onclick=()=>{undo();close()}}
+function recSend(id,undo){var s=S.find(x=>x.id==id),d=new Date(),pd=s.paid[nowM()],mn=mname(d);
+ preview(recImg(s,mn,pd),'Thank you for paying the fee of ₹'+pd.amount+' on '+dm(pd.date)+'. – Gayatri Tuition Center',s.phone,'receipt-'+s.name,undo?()=>{delete s.paid[nowM()];sv();all()}:null)}
+/* form */
+function openF(id){ed=id;var s=S.find(x=>x.id==id)||{name:'',fee:'',phone:'',g:'m',photo:''};ph=s.photo;gd=s.g;
+ $('#fn').value=s.name;$('#ff').value=s.fee;$('#fp').value=s.phone;$('#pp').innerHTML=(ph?'<img src="'+ph+'">':'📷')+'<input type="file" accept="image/*" id="pf" hidden>';
+ $('#pf').onchange=pick;gsel();$('#sn').style.display=id?'none':'';$('#fd').style.display=id?'':'none';$('#fL').style.display=id?'':'none';$('#fm').style.display=id?'':'none';$('#fx').classList.remove('open');$('#fw').classList.add('open');$('#ad').textContent='✖ Close';$('#ad').classList.add('x');
+ setTimeout(()=>$('#fw').scrollIntoView({behavior:'smooth',block:'center'}),150)}
+function closeF(){$('#fw').classList.remove('open');$('#ad').textContent='＋ Add';$('#ad').classList.remove('x');ed=null}
+function gsel(){document.querySelectorAll('.gn button').forEach(b=>b.classList.toggle('on',b.dataset.g==gd))}
+function pick(e){var f=e.target.files[0];if(!f)return;var im=new Image();im.onload=()=>{var c=document.createElement('canvas');c.width=c.height=200;var x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,200,200);ph=c.toDataURL('image/jpeg',.8);$('#pp').innerHTML='<img src="'+ph+'"><input type="file" accept="image/*" id="pf" hidden>';$('#pf').onchange=pick};im.src=URL.createObjectURL(f)}
+function saveS(snd){var n=$('#fn').value.trim().toUpperCase(),f=+$('#ff').value;if(!n||!f){toast('Enter name & fees');return}
+ var o=ed?S.find(x=>x.id==ed):{id:Date.now()+'',paid:{}};o.name=n;o.fee=f;o.phone=$('#fp').value;o.g=gd;o.photo=ph;if(!ed)S.push(o);sv();closeF();first=!ed;all();
+ if(snd){if(!o.phone){toast('Add WhatsApp number');return}preview(enrImg(o),'Your '+(gd=='f'?'daughter':'son')+' '+n+' has enrolled in Gayatri Tuition Center. Fees: ₹'+f+' per month. Note: Tuition fee should be paid within 10 days of the month.',o.phone,'enrolled-'+n)}}
+$('#ad').onclick=()=>$('#fw').classList.contains('open')?closeF():openF(null);
+$('#sv').onclick=()=>saveS(false);$('#sn').onclick=()=>saveS(true);
+$('#fL').onclick=()=>{if(confirm('Mark this student as left permanently?')){var s=S.find(x=>x.id==ed);s.leftOn=td();L.push(s);S=S.filter(x=>x.id!=ed);sv();closeF();all();toast('Marked as left')}};
+$('#fd').onclick=()=>{if(confirm('Delete student?')){S=S.filter(x=>x.id!=ed);sv();closeF();all()}};
+document.querySelectorAll('.gn button').forEach(b=>b.onclick=()=>{gd=b.dataset.g;gsel()});
+$('#pm').onclick=()=>{mon.setMonth(mon.getMonth()-1);rep()};$('#nx').onclick=()=>{mon.setMonth(mon.getMonth()+1);rep()};
+$('#bj').onclick=()=>repImg().toBlob(b=>dl(b,'report-'+mk(mon)+'.jpg'),'image/jpeg',.92);
+$('#bp').onclick=()=>dl(pdf(repImg()),'report-'+mk(mon)+'.pdf');
+$('#lens').onclick=()=>{var sr=$('#sr');sr.classList.toggle('open');if(sr.classList.contains('open'))$('#q').focus();else{q='';$('#q').value='';lst()}};
+$('#q').oninput=e=>{q=e.target.value;lst()};
+$('#ls').addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;var d=t.dataset;
+ if(d.e)openF(d.e);
+ if(d.j){var s3=L.find(x=>x.id==d.j);delete s3.leftOn;S.push(s3);L=L.filter(x=>x.id!=d.j);sv();all()}
+ if(d.p){var s=S.find(x=>x.id==d.p);s.paid=s.paid||{};s.paid[nowM()]={amount:s.fee,date:td()};sv();confetti(t);choc();all();payfx(d.p);setTimeout(()=>recSend(d.p,true),1200)}
+ if(d.r)recSend(d.r,true)});
+function choc(){return;var b=['📕','📗','📘','📙'];for(var i=0;i<20;i++){var s=document.createElement('span'),d=2.8+Math.random()*2.2,dl=Math.random()*1.3;s.className='bk';s.textContent=b[i%4];s.style.cssText='left:'+(Math.random()*95)+'vw;font-size:'+(18+Math.random()*10)+'px;--d:'+d+'s;--dl:'+dl+'s;--sw:'+((Math.random()-.5)*110)+'px;--f:'+(.6+Math.random()*.9)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),(d+dl)*1000+200)}}
+function chocOld2(){var c=['#2e8b57','#c9d84e','#5ec8e0','#b9a4e6','#f7b940','#b3b3a3','#c98a4b'];for(var i=0;i<110;i++){var s=document.createElement('i'),k=c[i%7],d=2.6+Math.random()*2.2,dl=Math.random()*1.2,sw=(Math.random()-.5)*120;s.className='bn';s.style.cssText='left:'+(Math.random()*98)+'vw;background:'+k+';--d:'+d+'s;--dl:'+dl+'s;--sw:'+sw+'px;--f:'+(.5+Math.random()*.9)+'s;--s:'+(.7+Math.random()*.6);document.body.appendChild(s);setTimeout(()=>s.remove(),(d+dl)*1000+200)}}
+function chocOld(){var e=[[10,'#c98a4b'],[20,'#c9d84e'],[50,'#5ec8e0'],[100,'#b9a4e6'],[200,'#f7b940'],[500,'#b3b3a3']];for(var i=0;i<42;i++){var s=document.createElement('span'),n=e[i%6];s.className='ch nt';s.textContent='₹'+n[0];s.style.cssText='background:linear-gradient(135deg,'+n[1]+',rgba(255,255,255,.55));left:'+(Math.random()*92)+'vw;--d:'+(1.8+Math.random()*1.6)+'s;--dl:'+(Math.random()*.9)+'s;--r:'+((Math.random()-.5)*720)+'deg;--sw:'+((Math.random()-.5)*80)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),4200)}}
+function payfx(id){var r=document.querySelector('.row[data-id="'+id+'"]');if(r){r.classList.add('pf');var b=r.querySelector('.pay');if(b)b.classList.add('pp')}}
+function holUI(){var b=$('#hol'),on=!!H[td()];b.textContent=on?'🏖️ Holiday today · tap to undo':'🏖️ Mark today as tuition holiday';b.classList.toggle('on',on)}
+function gift(){var m=mk(mon),w=AL().filter(s=>{if(el(s,m))return false;var c=cnt(s.id,m);return c.p>0&&!c.a&&!c.l});
+ $('#gf').innerHTML='<div class="gb" id="gb">🎁</div><div class="gt">'+(w.length?'Tap the gift box to open':'No student yet')+'<br><b>'+w.length+' student'+(w.length==1?'':'s')+' with no leave in '+mname(mon)+'</b></div><div class="gn2" id="gn2">'+w.map((s,i)=>'<div class="gi" style="animation-delay:'+(i*.12)+'s">'+av(s)+'<span>'+esc(s.name)+'</span></div>').join('')+'</div>'}
+function dm(d){return d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4)}
+var flt='all';
+function exp(o){var d={app:'gayatri-tuition',v:1,at:new Date().toISOString(),students:S,left:L,attendance:A,holidays:H},b=new Blob([JSON.stringify(d)],{type:'application/json'}),n='gayatri-backup-'+td()+'.json',f=new File([b],n,{type:'application/json'});
+ if(!o&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Gayatri Tuition backup'}).catch(e=>{if(e.name!='AbortError')dl(b,n)});else dl(b,n)}
+$('#ex').onclick=()=>exp();$('#fm').onclick=()=>$('#fx').classList.toggle('open');$('#dw').onclick=()=>exp(1);$('#dh').onclick=()=>dl(new Blob([SRC],{type:'text/html'}),'My_Tuition.html');$('#im').onclick=()=>$('#imf').click();
+$('#imf').onchange=e=>{var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=()=>{try{var d=JSON.parse(r.result);if(!d||!Array.isArray(d.students))throw 0;if(!confirm('Replace all data on this phone with this backup ('+d.students.length+' students)?'))return;S=d.students;L=d.left||[];A=d.attendance||{};H=d.holidays||{};S.concat(L).forEach(s=>{s.name=String(s.name||'').toUpperCase();s.paid=s.paid||{}});sv();first=true;all();toast('Data imported ✔')}catch(x){toast('Invalid backup file')}};r.readAsText(f);e.target.value=''};
+$('#hol').onclick=()=>{var t=td();if(H[t])delete H[t];else H[t]=1;sv();all()};
+$('#gf').onclick=e=>{var b=e.target.closest('#gb');if(!b)return;var g=$('#gn2'),o=!g.classList.contains('open');g.classList.toggle('open',o);b.classList.toggle('open',o);if(o)confetti(b)};
+$('#gw').onclick=e=>{var t=e.target.closest('th[data-hd]');if(!t)return;var k=t.dataset.hd;if(H[k])delete H[k];else H[k]=1;sv();toast(H[k]?'Holiday marked: '+k.slice(8)+'/'+k.slice(5,7):'Holiday removed');all()};
+$('#flt').onclick=e=>{var b=e.target.closest('button');if(!b)return;flt=b.dataset.f;document.querySelectorAll('#flt button').forEach(x=>x.classList.toggle('on',x==b));first=true;lst()};
+var HD=ld('gt_h',{});function svh(){try{localStorage.setItem('gt_h',JSON.stringify(HD))}catch(e){}}
+var dOpen=false;
+$('#inf').onclick=()=>{dOpen=!dOpen;stats()};
+$('#e1').onclick=()=>{HD.s=!HD.s;svh();stats()};$('#e2').onclick=()=>{HD.f=!HD.f;svh();stats()};
+setTimeout(all,100);
+</script>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{initializeFirestore,getFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,onSnapshot,writeBatch,terminate,clearIndexedDbPersistence}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+window.cloudOk=true;
+var cfg={apiKey:"AIzaSyCsTcRlW8usAcsldnxMVOgW75bibwqLTFQ",authDomain:"gayu-8260d.firebaseapp.com",projectId:"gayu-8260d",storageBucket:"gayu-8260d.firebasestorage.app",messagingSenderId:"801423864153",appId:"1:801423864153:web:97deed7f5bd4203c9a1c48"};
+var app=initializeApp(cfg),auth=getAuth(app),db;
+try{db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}catch(e){db=getFirestore(app)}
+var $=function(s){return document.querySelector(s)};
+var uid=null,unsubs=[],cache={},ready=false,pushT=null,sess=0;
+function sortK(o){if(Array.isArray(o))return o.map(sortK);if(o&&typeof o=='object'){var r={};Object.keys(o).sort().forEach(function(k){if(o[k]!==undefined)r[k]=sortK(o[k])});return r}return o}
+function stable(o){return JSON.stringify(sortK(o))}
+function clean(o){return JSON.parse(JSON.stringify(o))}
+/* ---- UI helpers ---- */
+function lgm(t,ok){var m=$('#lgm');m.textContent=t||'';m.className='lgm'+(ok?' ok':'')}
+function showLogin(){$('#lg').classList.remove('hide');$('#lgf').style.display='block';$('#lgp').textContent='Sign in to continue';lgm('')}
+function showLoad(t){$('#lg').classList.remove('hide');$('#lgf').style.display='none';$('#lgp').textContent='';lgm(t,true)}
+function hideLg(){$('#lg').classList.add('hide')}
+var ST={ok:['☁️','Synced'],sync:['🔄','Syncing…'],off:['📴','Offline – will sync later'],err:['⚠️','Sync problem']};
+function setStatus(k){var e=$('#cs');if(!e)return;e.textContent=ST[k][0];e.title=ST[k][1]}
+function aerr(e){var c=(e&&e.code)||'';if(c=='auth/network-request-failed')return'No internet. Please connect and try again.';if(c=='auth/too-many-requests')return'Too many attempts. Try again later.';if(c=='auth/invalid-email')return'Enter a valid email.';return'Wrong email or password.'}
+/* ---- data <-> documents ---- */
+function stuDoc(s,left){var x=clean(s);x.paid=x.paid||{};x.left=left;return x}
+function buildDocs(){var d={},S=window.S||[],L=window.L||[],A=window.A||{},H=window.H||{};
+ S.forEach(function(s){d['students/'+s.id]=stuDoc(s,false)});
+ L.forEach(function(s){d['students/'+s.id]=stuDoc(s,true)});
+ var mo={};Object.keys(A).forEach(function(k){var v=A[k];if(v&&Object.keys(v).length){var m=k.slice(0,7);(mo[m]=mo[m]||{})[k]=clean(v)}});
+ Object.keys(mo).forEach(function(m){d['att/'+m]={days:mo[m]}});
+ d['meta/holidays']={days:clean(H)};return d}
+function applyRemote(){
+ if(stable(buildDocs())===stable(cache))return false;
+ var nS=[],nL=[],nA={},nH={};
+ Object.keys(cache).forEach(function(p){var d=clean(cache[p]);
+  if(p.indexOf('students/')==0){var lf=d.left;delete d.left;d.paid=d.paid||{};(lf?nL:nS).push(d)}
+  else if(p.indexOf('att/')==0){Object.assign(nA,d.days||{})}
+  else if(p=='meta/holidays'){Object.assign(nH,d.days||{})}});
+ var by=function(a,b){return (+a.id)-(+b.id)};nS.sort(by);nL.sort(by);
+ window.S=nS;window.L=nL;window.A=nA;window.H=nH;return true}
+function dref(p){var a=p.split('/');return doc(db,'users',uid,a[0],a[1])}
+/* ---- push local changes to the cloud ---- */
+window.cloudPush=function(){clearTimeout(pushT);pushT=setTimeout(doPush,250)};
+async function doPush(){pushT=null;if(!uid||!ready)return;
+ var docs=buildDocs(),ops=[];
+ Object.keys(docs).forEach(function(p){if(stable(docs[p])!==stable(cache[p])){ops.push([p,docs[p]]);cache[p]=docs[p]}});
+ Object.keys(cache).forEach(function(p){if(!(p in docs)){ops.push([p,null]);delete cache[p]}});
+ if(!ops.length)return;
+ setStatus(navigator.onLine?'sync':'off');
+ try{for(var i=0;i<ops.length;i+=400){var b=writeBatch(db);ops.slice(i,i+400).forEach(function(o){if(o[1])b.set(dref(o[0]),o[1]);else b.delete(dref(o[0]))});await b.commit()}
+  setStatus('ok')}catch(e){console.error(e);setStatus('err')}}
+/* ---- listen for cloud changes (other phones too) ---- */
+function listen(){
+ unsubs.forEach(function(f){f()});unsubs=[];cache={};ready=false;var my=++sess,seen={},srv={};
+ function n(o){return Object.keys(o).length}
+ function check(force){if(my!=sess||ready)return;
+  if(!(n(srv)==3||((force||!navigator.onLine)&&n(seen)==3)))return;
+  ready=true;applyRemote();window.first=true;hideLg();window.all();setStatus(navigator.onLine?'ok':'off')}
+ ['students','att','meta'].forEach(function(col){
+  unsubs.push(onSnapshot(collection(db,'users',uid,col),function(snap){
+   if(my!=sess)return;
+   snap.docChanges().forEach(function(ch){var p=col+'/'+ch.doc.id;if(ch.type=='removed')delete cache[p];else cache[p]=ch.doc.data()});
+   seen[col]=1;if(!snap.metadata.fromCache)srv[col]=1;
+   if(!ready){check(false);return}
+   if(applyRemote())window.all();
+   if(!snap.metadata.hasPendingWrites)setStatus(navigator.onLine?'ok':'off')
+  },function(err){if(my!=sess)return;showLoad('');lgm(err.code=='permission-denied'?'No permission. Please check the Firestore rules.':'Sync error: '+(err.code||err.message))}))});
+ setTimeout(function(){check(true)},7000)}
+/* ---- login / logout ---- */
+onAuthStateChanged(auth,function(u){
+ if(u){uid=u.uid;showLoad('Loading your data…');listen()}
+ else{uid=null;sess++;unsubs.forEach(function(f){f()});unsubs=[];ready=false;cache={};window.S=[];window.L=[];window.A={};window.H={};showLogin()}});
+$('#lgf').onsubmit=async function(e){e.preventDefault();lgm('Signing in…',true);
+ try{await signInWithEmailAndPassword(auth,$('#lge').value.trim(),$('#lgw').value)}catch(err){lgm(aerr(err))}};
+$('#lgr').onclick=async function(){var m=$('#lge').value.trim();if(!m){lgm('Type your email first.');return}
+ try{await sendPasswordResetEmail(auth,m);lgm('Reset email sent. Check your inbox.',true)}catch(err){lgm(aerr(err))}};
+$('#lo').onclick=async function(){if(!confirm('Sign out? Your data stays safe in the cloud.'))return;
+ try{if(pushT){clearTimeout(pushT);await doPush()}}catch(e){}
+ try{await signOut(auth)}catch(e){}
+ try{await terminate(db);await clearIndexedDbPersistence(db)}catch(e){}
+ location.reload()};
+window.addEventListener('offline',function(){setStatus('off')});
+window.addEventListener('online',function(){if(ready)setStatus('ok')});
+</script>
+</body></html>
