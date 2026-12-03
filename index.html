@@ -167,9 +167,9 @@ h1{font-size:18px;margin:0;flex:1;line-height:1.1}h1 small{display:block;color:v
 .db label.old{background:rgba(242,177,52,.24);color:#b7791f}
 .db input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 .gw td.lt{font-size:12px;color:#475569;background:rgba(100,116,139,.3)}
-.bn{display:flex;gap:8px;margin:5px 0}
-.bn button{flex:1;padding:12px;border:2px solid var(--ln);border-radius:14px;background:var(--bg);color:var(--tx);font-size:15px;font-weight:700;cursor:pointer;transition:.3s}
-.bn .on{border-color:var(--t);background:rgba(14,165,164,.14);transform:scale(1.03)}
+.bsl{display:flex;gap:8px;margin:5px 0}
+.bsl button{flex:1;padding:12px;border:2px solid var(--ln);border-radius:14px;background:var(--bg);color:var(--tx);font-size:15px;font-weight:700;cursor:pointer;transition:.3s}
+.bsl .on{border-color:var(--t);background:rgba(14,165,164,.14);transform:scale(1.03)}
 .gw tr.bhr td{background:var(--bg);color:var(--t);font-weight:800;font-size:11px;text-align:left;padding:6px 12px}
 .sec.bh h3{font-size:15px}
 .sbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;display:none;align-items:center;gap:8px;background:var(--card);border-radius:20px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.3)}
@@ -212,7 +212,7 @@ body.selm{padding-bottom:120px}
 <label class="ph" id="pp">📷<input type="file" accept="image/*" id="pf" hidden></label>
 <input type="text" id="fn" placeholder="👤 Name"><input type="number" id="ff" placeholder="₹ Fees / month"><input type="tel" id="fp" placeholder="🟢 Parent WhatsApp no.">
 <div class="gn"><button data-g="m">👦</button><button data-g="f">👧</button></div>
-<div class="bn"><button data-b="1">📚 Batch 1</button><button data-b="2">📚 Batch 2</button></div>
+<div class="bsl"><button data-b="1">📚 Batch 1</button><button data-b="2">📚 Batch 2</button></div>
 <div class="btns"><button class="dl" id="fm" style="display:none;background:var(--bg);color:var(--tx)">⋯ ▾</button><button class="pr" id="sv">💾 Save</button><button class="go" id="sn">💾📤</button></div>
 <div class="fw" id="fx"><div><div class="btns" style="margin-bottom:8px"><button class="dl" id="fB" style="flex:1;background:var(--t);color:#fff">🔁 Move to Batch 2</button></div><div class="btns"><button class="dl" id="fL" style="background:var(--lv);color:#fff;flex:1">🚪 Mark as left</button><button class="dl" id="fd" style="flex:1">🗑️ Delete</button></div></div></div></div></div></div>
 <div class="flt" id="flt"><button data-f="all" class="on" id="ftA">All</button><button data-f="paid" id="ftP">✅ Paid</button><button data-f="pend" id="ftN">⏳ Pending</button></div>
@@ -251,7 +251,7 @@ function tsel(id){if(ss[id])delete ss[id];else ss[id]=1;lst()}
 function selUI(){var n=Object.keys(ss).length;$('#sbar').classList.toggle('open',sel);document.body.classList.toggle('selm',sel);$('#sl').classList.toggle('on',sel);$('#sc').textContent='✔ '+n+' selected';$('#m1').disabled=$('#m2').disabled=!n}
 function selMode(on){sel=on;ss={};if(on)closeF();lst()}
 function mvSel(b){var c=0;Object.keys(ss).forEach(function(id){var s=S.find(function(x){return x.id==id});if(s&&(s.batch||1)!=b){s.batch=b;c++}});if(c)sv();selMode(false);all();toast(c?c+' student'+(c>1?'s':'')+' moved to Batch '+b:'Already in Batch '+b)}
-function bsel(){document.querySelectorAll('.bn button').forEach(b=>b.classList.toggle('on',b.dataset.b==bt));var mv=$('#fB');if(mv)mv.textContent='🔁 Move to Batch '+(bt==1?2:1)}
+function bsel(){document.querySelectorAll('.bsl button').forEach(b=>b.classList.toggle('on',b.dataset.b==bt));var mv=$('#fB');if(mv)mv.textContent='🔁 Move to Batch '+(bt==1?2:1)}
 function ADt(){return adt||td()}
 function addD(s,n){var d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
 function setAD(s){if(!s||s>td())return;adt=(s==td())?'':s;var x=new Date(s+'T12:00:00');mon=new Date(x.getFullYear(),x.getMonth(),1);all()}
@@ -377,7 +377,7 @@ function saveS(snd){var n=$('#fn').value.trim().toUpperCase(),f=+$('#ff').value;
  if(snd){if(!o.phone){toast('Add WhatsApp number');return}preview(enrImg(o),'Your '+(gd=='f'?'daughter':'son')+' '+n+' has enrolled in Gayatri Tuition Center. Fees: ₹'+f+' per month. Note: Tuition fee should be paid within 10 days of the month.',o.phone,'enrolled-'+n)}}
 $('#ad').onclick=()=>$('#fw').classList.contains('open')?closeF():openF(null);
 $('#sv').onclick=()=>saveS(false);$('#sn').onclick=()=>saveS(true);
-document.querySelectorAll('.bn button').forEach(b=>b.onclick=()=>{bt=+b.dataset.b;bsel()});
+document.querySelectorAll('.bsl button').forEach(b=>b.onclick=()=>{bt=+b.dataset.b;bsel()});
 document.querySelector('.tabs').onclick=e=>{var b=e.target.closest('button');if(!b)return;var n=+b.dataset.b;ab=(ab==n)?0:n;svAb();lst()};
 $('#dah').onclick=()=>{da=!da;try{localStorage.setItem('gt_da',da?'1':'0')}catch(e){}daUI()};
 $('#sl').onclick=()=>selMode(!sel);$('#mx').onclick=()=>selMode(false);$('#m1').onclick=()=>mvSel(1);$('#m2').onclick=()=>mvSel(2);
