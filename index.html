@@ -167,12 +167,30 @@ h1{font-size:18px;margin:0;flex:1;line-height:1.1}h1 small{display:block;color:v
 .db label.old{background:rgba(242,177,52,.24);color:#b7791f}
 .db input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 .gw td.lt{font-size:12px;color:#475569;background:rgba(100,116,139,.3)}
+.bn{display:flex;gap:8px;margin:5px 0}
+.bn button{flex:1;padding:12px;border:2px solid var(--ln);border-radius:14px;background:var(--bg);color:var(--tx);font-size:15px;font-weight:700;cursor:pointer;transition:.3s}
+.bn .on{border-color:var(--t);background:rgba(14,165,164,.14);transform:scale(1.03)}
+.gw tr.bhr td{background:var(--bg);color:var(--t);font-weight:800;font-size:11px;text-align:left;padding:6px 12px}
+.sec.bh h3{font-size:15px}
+.sbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;display:none;align-items:center;gap:8px;background:var(--card);border-radius:20px;padding:10px 12px;box-shadow:0 8px 28px rgba(0,0,0,.3)}
+.sbar.open{display:flex}
+.sbar b{flex:1;font-size:13px;white-space:nowrap;color:var(--tx)}
+.sbar button{border:0;border-radius:14px;padding:12px 11px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--n),var(--t));cursor:pointer}
+.sbar button:disabled{opacity:.4}
+.sbar #mx{background:var(--bg);color:var(--tx)}
+.selm .pay,.selm .ib[data-e]{display:none}
+.ck{font-size:22px;flex:none}
+.row.picked{border-left-color:var(--t);background:rgba(14,165,164,.14)}
+.sa{font-size:12px;font-weight:700;color:var(--t);padding:6px 11px;border-radius:12px;background:var(--bg)}
+body.selm{padding-bottom:120px}
+#sl.on{background:linear-gradient(135deg,var(--n),var(--t));color:#fff}
 </style></head><body>
 <div class="lg" id="lg"><div class="lgc"><div class="logo">G</div><h2>Gayatri Tuition Center</h2><p id="lgp"></p>
 <form id="lgf" style="display:none"><input type="email" id="lge" placeholder="Email" autocomplete="username" required><input type="password" id="lgw" placeholder="Password" autocomplete="current-password" required><button class="lgb" type="submit">Sign in</button><button class="lgr" type="button" id="lgr">Forgot password?</button></form>
 <div class="lgm ok" id="lgm">Loading…</div></div></div>
 <script>setTimeout(function(){if(!window.cloudOk){var m=document.getElementById('lgm');if(m){m.className='lgm';m.textContent='Could not load. Check your internet and reload.'}}},12000)</script>
 <div class="bg"><i></i><i></i><i></i></div>
+<div class="sbar" id="sbar"><b id="sc">✔ 0 selected</b><button id="m1">→ Batch 1</button><button id="m2">→ Batch 2</button><button id="mx">✖</button></div>
 <div class="app">
 <header><div class="logo">G</div><h1>Gayatri<small>TUITION CENTER</small></h1><span class="cs" id="cs" title="Cloud sync">☁️</span><button class="ii" id="th" aria-label="Theme">🌓</button><button class="ii" id="inf">ⓘ</button>
 </header>
@@ -182,14 +200,15 @@ h1{font-size:18px;margin:0;flex:1;line-height:1.1}h1 small{display:block;color:v
 <div class="rg"><div><svg viewBox="0 0 80 80"><circle class="bk" cx="40" cy="40" r="34"/><circle class="fg" id="r2" cx="40" cy="40" r="34"/></svg><b id="p2">₹0</b></div><span id="l2">Fees this month</span></div></div>
 <div class="chips"><div><button class="eye" id="e1">👁</button><b id="c1">0</b><span>👥 Total students</span></div><div><button class="eye" id="e2">👁</button><b id="c2">0</b><span>₹ Total fees</span></div><div><b id="c3">0</b><span>₹ Paid till date</span></div><div><b id="c4">0</b><span>₹ Pending</span></div></div></div></div></div>
 
-<div class="sec"><h3>👥 Students</h3><div style="display:flex;gap:8px;align-items:center"><div class="sr" id="sr"><button id="lens">🔍</button><input id="q" placeholder="Search"></div><button class="add" id="ad">＋ Add</button></div></div>
+<div class="sec"><h3>👥 Students</h3><div style="display:flex;gap:8px;align-items:center"><div class="sr" id="sr"><button id="lens">🔍</button><input id="q" placeholder="Search"></div><button class="ib" id="sl" title="Select students">☑️</button><button class="add" id="ad">＋ Add</button></div></div>
 <div class="mn" style="justify-content:center;margin:-2px 0 12px"><button class="ib" id="pm">◀</button><b id="mt"></b><button class="ib" id="nx">▶</button></div>
 <div class="fw" id="fw"><div><div class="fm">
 <label class="ph" id="pp">📷<input type="file" accept="image/*" id="pf" hidden></label>
 <input type="text" id="fn" placeholder="👤 Name"><input type="number" id="ff" placeholder="₹ Fees / month"><input type="tel" id="fp" placeholder="🟢 Parent WhatsApp no.">
 <div class="gn"><button data-g="m">👦</button><button data-g="f">👧</button></div>
+<div class="bn"><button data-b="1">📚 Batch 1</button><button data-b="2">📚 Batch 2</button></div>
 <div class="btns"><button class="dl" id="fm" style="display:none;background:var(--bg);color:var(--tx)">⋯ ▾</button><button class="pr" id="sv">💾 Save</button><button class="go" id="sn">💾📤</button></div>
-<div class="fw" id="fx"><div><div class="btns"><button class="dl" id="fL" style="background:var(--lv);color:#fff;flex:1">🚪 Mark as left</button><button class="dl" id="fd" style="flex:1">🗑️ Delete</button></div></div></div></div></div></div>
+<div class="fw" id="fx"><div><div class="btns" style="margin-bottom:8px"><button class="dl" id="fB" style="flex:1;background:var(--t);color:#fff">🔁 Move to Batch 2</button></div><div class="btns"><button class="dl" id="fL" style="background:var(--lv);color:#fff;flex:1">🚪 Mark as left</button><button class="dl" id="fd" style="flex:1">🗑️ Delete</button></div></div></div></div></div></div>
 <div class="flt" id="flt"><button data-f="all" class="on" id="ftA">All</button><button data-f="paid" id="ftP">✅ Paid</button><button data-f="pend" id="ftN">⏳ Pending</button></div>
 <div class="db"><button id="dp" aria-label="Previous day">◀</button><label id="dlb"><span id="dl"></span><input type="date" id="dpk"></label><button id="dn" aria-label="Next day">▶</button></div>
 <div class="hint"><span>👆 Present</span><span>👉 Swipe = Absent</span><span>Tap again = Clear</span></div>
@@ -219,7 +238,15 @@ if(window.matchMedia)matchMedia('(prefers-color-scheme:dark)').addEventListener&
 function ld(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
 var S=[],L=[],A={},H={},q='',mon=new Date(),ed=null,ph='',gd='m',first=true;mon.setDate(1);S.concat(L).forEach(s=>s.name=s.name.toUpperCase());
 function sv(){try{window.cloudPush&&window.cloudPush()}catch(e){}}
-var adt='',showL=false;
+var adt='',showL=false,bt=1,bo={1:true,2:true};
+try{var _bo=JSON.parse(localStorage.getItem('gt_bo')||'null');if(_bo)bo=_bo}catch(e){}
+function svBo(){try{localStorage.setItem('gt_bo',JSON.stringify(bo))}catch(e){}}
+var sel=false,ss={};
+function tsel(id){if(ss[id])delete ss[id];else ss[id]=1;lst()}
+function selUI(){var n=Object.keys(ss).length;$('#sbar').classList.toggle('open',sel);document.body.classList.toggle('selm',sel);$('#sl').classList.toggle('on',sel);$('#sc').textContent='✔ '+n+' selected';$('#m1').disabled=$('#m2').disabled=!n}
+function selMode(on){sel=on;ss={};if(on)closeF();lst()}
+function mvSel(b){var c=0;Object.keys(ss).forEach(function(id){var s=S.find(function(x){return x.id==id});if(s&&(s.batch||1)!=b){s.batch=b;c++}});bo[b]=true;svBo();if(c)sv();selMode(false);all();toast(c?c+' student'+(c>1?'s':'')+' moved to Batch '+b:'Already in Batch '+b)}
+function bsel(){document.querySelectorAll('.bn button').forEach(b=>b.classList.toggle('on',b.dataset.b==bt));var mv=$('#fB');if(mv)mv.textContent='🔁 Move to Batch '+(bt==1?2:1)}
 function ADt(){return adt||td()}
 function addD(s,n){var d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
 function setAD(s){if(!s||s>td())return;adt=(s==td())?'':s;var x=new Date(s+'T12:00:00');mon=new Date(x.getFullYear(),x.getMonth(),1);all()}
@@ -240,35 +267,37 @@ function stats(){var m=nowM(),pd=0,col=0,tot=0,P=0,Ab=0;Object.keys(A).forEach(k
  $('#dt').textContent=new Date().toLocaleDateString('en',{weekday:'long',day:'numeric',month:'short'})}
 function fl(){var m=nowM();return S.filter(s=>s.name.toLowerCase().includes(q.toLowerCase())&&(flt=='all'||(flt=='paid')==!!(s.paid&&s.paid[m]))).sort(byN)}
 function lst(){var d=A[ADt()]||{},m=nowM(),i=0,h='';
- fl().forEach(s=>{var st=d[s.id],pd=s.paid&&s.paid[m];
-  h+='<div class="row '+(first?'in ':'')+(st||'')+(pd?'':' unp')+(H[ADt()]?' hd':'')+'" data-id="'+s.id+'" style="animation-delay:'+(i++*.07)+'s">'+av(s)+'<div class="nm"><b>'+esc(s.name)+'</b><span>₹'+s.fee+' / month'+(pd?'':' · <em class="pn">⏳ Pending</em>')+'</span></div><span class="badge">'+(H[ADt()]?'🏖️':({p:'✅',a:'❌',l:'🌴'}[st]||''))+'</span>'+(pd?'<button class="pay ok" data-r="'+s.id+'">✔ Paid</button>':'<button class="pay" data-p="'+s.id+'">₹ Pay</button>')+'<button class="ib" data-e="'+s.id+'">✏️</button></div>'});
- if(!h)h='<div class="em"><div>🎓</div>'+(S.length?'No match':'Tap ＋ Add to register your first student')+'</div>';
+ var fls=fl(),rowH=function(s){var st=d[s.id],pd=s.paid&&s.paid[m];
+  return '<div class="row '+(first?'in ':'')+(st||'')+(pd?'':' unp')+(H[ADt()]?' hd':'')+(sel&&ss[s.id]?' picked':'')+'" data-id="'+s.id+'" style="animation-delay:'+(i++*.07)+'s">'+(sel?'<span class="ck">'+(ss[s.id]?'☑️':'⬜')+'</span>':'')+av(s)+'<div class="nm"><b>'+esc(s.name)+'</b><span>₹'+s.fee+' / month'+(pd?'':' · <em class="pn">⏳ Pending</em>')+'</span></div><span class="badge">'+(H[ADt()]?'🏖️':({p:'✅',a:'❌',l:'🌴'}[st]||''))+'</span>'+(pd?'<button class="pay ok" data-r="'+s.id+'">✔ Paid</button>':'<button class="pay" data-p="'+s.id+'">₹ Pay</button>')+'<button class="ib" data-e="'+s.id+'">✏️</button></div>'};
+ [1,2].forEach(function(b){var g=fls.filter(function(s){return (s.batch||1)==b}),op=bo[b]||q||sel;h+='<div class="sec bh" data-b="'+b+'" style="margin:14px 0 8px;cursor:pointer"><h3>📚 Batch '+b+' ('+g.length+') '+(op?'▴':'▾')+'</h3>'+(sel?'<span class="sa" data-sa="'+b+'">Select all</span>':'')+'</div>';if(op)g.forEach(function(s){h+=rowH(s)})});
+ if(!fls.length)h='<div class="em"><div>🎓</div>'+(S.length?'No match':'Tap ＋ Add to register your first student')+'</div>';
  var lf=L.filter(s=>s.name.toLowerCase().includes(q.toLowerCase())).sort(byN);
  if(lf.length){h+='<div class="sec" id="lft" style="margin-top:18px;cursor:pointer"><h3>🚪 Left students ('+lf.length+') '+(showL?'▴':'▾')+'</h3></div>';if(showL)lf.forEach(s=>{h+='<div class="row lf">'+av(s)+'<div class="nm"><b>'+esc(s.name)+'</b><span>Left on '+(s.leftOn||'')+'</span></div><button class="pay ok" data-j="'+s.id+'">↩️ Rejoin</button></div>'})}
- $('#ls').innerHTML=h;first=false;bind();var lt=$('#lft');if(lt)lt.onclick=()=>{showL=!showL;lst()};var mm=nowM(),np=S.filter(s=>s.paid&&s.paid[mm]).length;$('#ftA').textContent='All '+S.length;$('#ftP').textContent='✅ Paid '+np;$('#ftN').textContent='⏳ Pending '+(S.length-np)}
+ $('#ls').innerHTML=h;first=false;bind();document.querySelectorAll('.bh').forEach(function(e){e.onclick=function(ev){var b=e.dataset.b;if(ev.target.dataset.sa){var g=fls.filter(function(s){return (s.batch||1)==b}),a1=g.length&&g.every(function(s){return ss[s.id]});g.forEach(function(s){if(a1)delete ss[s.id];else ss[s.id]=1});lst();return}bo[b]=!bo[b];svBo();lst()}});selUI();var lt=$('#lft');if(lt)lt.onclick=()=>{showL=!showL;lst()};var mm=nowM(),np=S.filter(s=>s.paid&&s.paid[mm]).length;$('#ftA').textContent='All '+S.length;$('#ftP').textContent='✅ Paid '+np;$('#ftN').textContent='⏳ Pending '+(S.length-np)}
 function cnt(id,m){var c={p:0,a:0,l:0},s=S.concat(L).find(x=>x.id==id),lo=s&&s.leftOn;Object.keys(A).forEach(k=>{if(lo&&k>=lo)return;if(k.slice(0,7)==m&&A[k][id])c[A[k][id]]++});return c}
 function rep(){$('#mt').textContent=mname(mon);grid();gift()}
 function repOld(){var m=mk(mon),h='',i=0;
  AL().forEach(s=>{if(el(s,m)){h+='<div class="rr" style="animation-delay:'+(i++*.05)+'s"><b>'+esc(s.name)+'</b><span class="c" style="background:rgba(100,116,139,.2);color:var(--mu)">EL</span></div>';return}var c=cnt(s.id,m),pd=s.paid&&s.paid[m];h+='<div class="rr" style="animation-delay:'+(i++*.05)+'s"><b>'+esc(s.name)+'</b><span class="c p">P '+c.p+'</span><span class="c a">A '+c.a+'</span><span class="c l">L '+c.l+'</span><span class="fs" style="color:var(--'+(pd?'ok':'no')+')">'+(pd?'✔ ₹'+pd.amount:'⏳ Pending')+'</span></div>'});
  $('#rp').innerHTML=h||'<div class="em">No data yet</div>';grid();gift()}
 function byN(a,b){return a.name.localeCompare(b.name,'en',{sensitivity:'base'})}
-function AL(){return S.concat(L).sort(byN)}
+function byB(a,b){return (a.batch||1)-(b.batch||1)||byN(a,b)}
+function AL(){return S.concat(L).sort(byB)}
 function GL(m){return AL().filter(s=>!el(s,m))}
 function el(s,m){return s.leftOn&&m>s.leftOn.slice(0,7)}
 function hv(id,v,h){var e=$('#'+id);if(h)e.textContent='••••';else count(e,v)}
 function grid(){var y=mon.getFullYear(),mo=mon.getMonth(),n=new Date(y,mo+1,0).getDate(),m=mk(mon),h='<table><tr><th class="nc">Student</th>',d;
  for(d=1;d<=n;d++)h+='<th data-hd="'+m+'-'+p(d)+'"'+(m+'-'+p(d)==td()?' class="t"':'')+'>'+d+'<small>'+'SMTWTFS'[new Date(y,mo,d).getDay()]+'</small></th>';h+='</tr>';
- GL(m).forEach((s,i)=>{h+='<tr style="animation-delay:'+(i*.07)+'s"><td class="nc">'+esc(s.name)+'</td>';for(d=1;d<=n;d++){var ds=m+'-'+p(d),v=(A[ds]||{})[s.id];if(s.leftOn&&ds==s.leftOn){h+='<td class="el lt">L</td>';continue}if(s.leftOn&&ds>s.leftOn){h+='<td class="el">EL</td>';continue}if(H[ds]){h+='<td class="hl">H</td>';continue}h+='<td class="'+(v||'')+'" style="animation-delay:'+(d*.015)+'s">'+(v?v.toUpperCase():'·')+'</td>'}h+='</tr>'});
+ var pb=0;GL(m).forEach((s,i)=>{var bb=s.batch||1;if(bb!=pb){pb=bb;h+='<tr class="bhr"><td class="nc">📚 Batch '+bb+'</td><td colspan="'+n+'"></td></tr>'}h+='<tr style="animation-delay:'+(i*.07)+'s"><td class="nc">'+esc(s.name)+'</td>';for(d=1;d<=n;d++){var ds=m+'-'+p(d),v=(A[ds]||{})[s.id];if(s.leftOn&&ds==s.leftOn){h+='<td class="el lt">L</td>';continue}if(s.leftOn&&ds>s.leftOn){h+='<td class="el">EL</td>';continue}if(H[ds]){h+='<td class="hl">H</td>';continue}h+='<td class="'+(v||'')+'" style="animation-delay:'+(d*.015)+'s">'+(v?v.toUpperCase():'·')+'</td>'}h+='</tr>'});
  $('#gw').innerHTML=GL(m).length?h+'</table>':'<div class="em">No students yet</div>'}
 function all(){stats();lst();rep();holUI();dbUI()}
 function bind(){document.querySelectorAll('.row[data-id]').forEach(r=>{
  var x0=0,dx=0,dn=false,last=0,tm;
- r.onpointerdown=e=>{if(e.target.closest('button'))return;dn=true;x0=e.clientX;dx=0;r.style.transition='none'};
+ r.onpointerdown=e=>{if(sel||e.target.closest('button'))return;dn=true;x0=e.clientX;dx=0;r.style.transition='none'};
  r.onpointermove=e=>{if(!dn)return;dx=Math.max(0,e.clientX-x0);r.style.transform='translateX('+dx+'px)'};
  var end=()=>{if(!dn)return;dn=false;r.style.transition='transform .5s cubic-bezier(.2,1.5,.4,1),border-color .4s';r.style.transform='';var id=r.dataset.id;
   if(dx>60){mark(id,cur(id)=='a'?'':'a');return}
   if(dx<15){var n=Date.now();if(n-last<350){clearTimeout(tm);last=0;mark(id,'')}else{last=n;tm=setTimeout(()=>{last=0;mark(id,cur(id)=='p'?'':'p')},350)}}};
- r.onpointerup=end;r.onpointercancel=()=>{dn=false;r.style.transform=''};r.onpointerleave=()=>{if(dn&&dx>8)end()}})}
+ r.onclick=()=>{if(sel)tsel(r.dataset.id)};r.onpointerup=end;r.onpointercancel=()=>{dn=false;r.style.transform=''};r.onpointerleave=()=>{if(dn&&dx>8)end()}})}
 function cur(id){return (A[ADt()]||{})[id]}
 function mark(id,v){var t=ADt();if(H[t]){toast('This day is marked as holiday');return}A[t]=A[t]||{};if(v)A[t][id]=v;else delete A[t][id];sv();var r=document.querySelector('.row[data-id="'+id+'"]');
  r.classList.remove('p','a','l','fp','fa');void r.offsetWidth;if(v)r.classList.add(v);if(v=='p')r.classList.add('fp');if(v=='a')r.classList.add('fa');
@@ -295,13 +324,13 @@ function enrImg(s){var a=card('🎉 Enrollment'),c=a[1],k=s.g=='f'?'daughter':'s
  c.fillStyle='#0f2238';c.font='500 38px system-ui,sans-serif';var y=wrap(c,'Your '+k+' '+s.name+' has enrolled in Gayatri Tuition Center.',400,470,600,52);
  c.fillStyle='#12355b';c.font='700 56px system-ui,sans-serif';c.fillText('Fees: ₹'+s.fee+' / month',400,y+50);
  c.fillStyle='#ffe44d';c.beginPath();c.roundRect(110,740,580,150,24);c.fill();c.fillStyle='#b42318';c.font='700 36px system-ui,sans-serif';wrap(c,'Note: Tuition fee should be paid within 10 days of the month.',400,800,520,48);return a[0]}
-function repImg(){var m=mk(mon),n=GL(m).length,H=330+n*64+90,cv=document.createElement('canvas');cv.width=900;cv.height=H;var c=cv.getContext('2d');
+function repImg(){var m=mk(mon),g=GL(m),n=g.length,rows=[],pb=0;g.forEach(function(s){var b=s.batch||1;if(b!=pb){pb=b;rows.push({b:b})}rows.push({s:s})});var H=330+rows.length*64+90,cv=document.createElement('canvas');cv.width=900;cv.height=H;var c=cv.getContext('2d');
  c.fillStyle='#f4f7fb';c.fillRect(0,0,900,H);grad(c,0,0,900,190,0);logo(c,40,40,110);
  c.textAlign='left';c.fillStyle='#fff';c.font='700 42px system-ui,sans-serif';c.fillText('Gayatri Tuition Center',175,92);c.font='500 28px system-ui,sans-serif';c.fillText('Attendance & Fee Report · '+mname(mon),175,138);
  var col=0,pn=0;GL(m).forEach(s=>{if(el(s,m))return;if(s.paid&&s.paid[m])col+=s.paid[m].amount;else pn++});
  c.fillStyle='#0f2238';c.font='600 28px system-ui,sans-serif';c.fillText('Students: '+n+'    Collected: ₹'+col+'    Pending: '+pn,40,250);
  c.fillStyle='#12355b';c.fillRect(30,278,840,50);c.fillStyle='#fff';c.font='700 24px system-ui,sans-serif';c.fillText('Name',50,311);c.textAlign='center';c.fillText('Present',470,311);c.fillText('Absent',580,311);c.fillText('Leave',680,311);c.fillText('Fee',790,311);
- GL(m).forEach((s,i)=>{var y=328+i*64,k=cnt(s.id,m),pd=s.paid&&s.paid[m];c.fillStyle=i%2?'#eaf0f7':'#fff';c.fillRect(30,y,840,64);c.fillStyle='#0f2238';c.font='600 26px system-ui,sans-serif';c.textAlign='left';c.fillText(s.name.slice(0,22),50,y+41);c.textAlign='center';if(el(s,m)){c.fillStyle='#64748b';c.fillText('EL',630,y+41);return}
+ rows.forEach((r,i)=>{var y=328+i*64;if(r.b){c.fillStyle='#d6e3f3';c.fillRect(30,y,840,64);c.fillStyle='#12355b';c.font='700 26px system-ui,sans-serif';c.textAlign='left';c.fillText('Batch '+r.b,50,y+41);return}var s=r.s,k=cnt(s.id,m),pd=s.paid&&s.paid[m];c.fillStyle=i%2?'#eaf0f7':'#fff';c.fillRect(30,y,840,64);c.fillStyle='#0f2238';c.font='600 26px system-ui,sans-serif';c.textAlign='left';c.fillText(s.name.slice(0,22),50,y+41);c.textAlign='center';if(el(s,m)){c.fillStyle='#64748b';c.fillText('EL',630,y+41);return}
   c.fillStyle='#16a34a';c.fillText(k.p,470,y+41);c.fillStyle='#dc2626';c.fillText(k.a,580,y+41);c.fillStyle='#d97706';c.fillText(k.l,680,y+41);c.font='700 24px system-ui,sans-serif';c.fillStyle=pd?'#16a34a':'#dc2626';c.fillText(pd?'Paid ₹'+pd.amount:'Pending',790,y+41)});
  c.fillStyle='#64748b';c.font='500 22px system-ui,sans-serif';c.fillText('Generated on '+td(),450,H-34);return cv}
 function pdf(cv){var j=Uint8Array.from(atob(cv.toDataURL('image/jpeg',.92).split(',')[1]),x=>x.charCodeAt(0)),W=595,H=Math.round(595*cv.height/cv.width),parts=[],off=0,xr=[];
@@ -325,18 +354,21 @@ function preview(cv,txt,ph,name,undo){modal('<img class="rc" src="'+cv.toDataURL
 function recSend(id,undo){var s=S.find(x=>x.id==id),d=new Date(),pd=s.paid[nowM()],mn=mname(d);
  preview(recImg(s,mn,pd),'Thank you for paying the fee of ₹'+pd.amount+' on '+dm(pd.date)+'. – Gayatri Tuition Center',s.phone,'receipt-'+s.name,undo?()=>{delete s.paid[nowM()];sv();all()}:null)}
 /* form */
-function openF(id){ed=id;var s=S.find(x=>x.id==id)||{name:'',fee:'',phone:'',g:'m',photo:''};ph=s.photo;gd=s.g;
+function openF(id){ed=id;var s=S.find(x=>x.id==id)||{name:'',fee:'',phone:'',g:'m',photo:''};ph=s.photo;gd=s.g;bt=s.batch||1;
  $('#fn').value=s.name;$('#ff').value=s.fee;$('#fp').value=s.phone;$('#pp').innerHTML=(ph?'<img src="'+ph+'">':'📷')+'<input type="file" accept="image/*" id="pf" hidden>';
- $('#pf').onchange=pick;gsel();$('#sn').style.display=id?'none':'';$('#fd').style.display=id?'':'none';$('#fL').style.display=id?'':'none';$('#fm').style.display=id?'':'none';$('#fx').classList.remove('open');$('#fw').classList.add('open');$('#ad').textContent='✖ Close';$('#ad').classList.add('x');
+ $('#pf').onchange=pick;gsel();bsel();$('#sn').style.display=id?'none':'';$('#fd').style.display=id?'':'none';$('#fL').style.display=id?'':'none';$('#fm').style.display=id?'':'none';$('#fx').classList.remove('open');$('#fw').classList.add('open');$('#ad').textContent='✖ Close';$('#ad').classList.add('x');
  setTimeout(()=>$('#fw').scrollIntoView({behavior:'smooth',block:'center'}),150)}
 function closeF(){$('#fw').classList.remove('open');$('#ad').textContent='＋ Add';$('#ad').classList.remove('x');ed=null}
 function gsel(){document.querySelectorAll('.gn button').forEach(b=>b.classList.toggle('on',b.dataset.g==gd))}
 function pick(e){var f=e.target.files[0];if(!f)return;var im=new Image();im.onload=()=>{var c=document.createElement('canvas');c.width=c.height=200;var x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,200,200);ph=c.toDataURL('image/jpeg',.8);$('#pp').innerHTML='<img src="'+ph+'"><input type="file" accept="image/*" id="pf" hidden>';$('#pf').onchange=pick};im.src=URL.createObjectURL(f)}
 function saveS(snd){var n=$('#fn').value.trim().toUpperCase(),f=+$('#ff').value;if(!n||!f){toast('Enter name & fees');return}
- var o=ed?S.find(x=>x.id==ed):{id:Date.now()+'',paid:{}};o.name=n;o.fee=f;o.phone=$('#fp').value;o.g=gd;o.photo=ph;if(!ed)S.push(o);sv();closeF();first=!ed;all();
+ var o=ed?S.find(x=>x.id==ed):{id:Date.now()+'',paid:{}};o.name=n;o.fee=f;o.phone=$('#fp').value;o.g=gd;o.batch=bt;o.photo=ph;if(!ed)S.push(o);sv();closeF();first=!ed;all();
  if(snd){if(!o.phone){toast('Add WhatsApp number');return}preview(enrImg(o),'Your '+(gd=='f'?'daughter':'son')+' '+n+' has enrolled in Gayatri Tuition Center. Fees: ₹'+f+' per month. Note: Tuition fee should be paid within 10 days of the month.',o.phone,'enrolled-'+n)}}
 $('#ad').onclick=()=>$('#fw').classList.contains('open')?closeF():openF(null);
 $('#sv').onclick=()=>saveS(false);$('#sn').onclick=()=>saveS(true);
+document.querySelectorAll('.bn button').forEach(b=>b.onclick=()=>{bt=+b.dataset.b;bsel()});
+$('#sl').onclick=()=>selMode(!sel);$('#mx').onclick=()=>selMode(false);$('#m1').onclick=()=>mvSel(1);$('#m2').onclick=()=>mvSel(2);
+$('#fB').onclick=()=>{var s=S.find(x=>x.id==ed);if(!s)return;var nb=(s.batch||1)==1?2:1;s.batch=nb;bo[nb]=true;svBo();sv();closeF();all();toast(s.name+' moved to Batch '+nb)};
 $('#fL').onclick=()=>{var lo=ADt();if(confirm('Mark this student as left on '+dm(lo)+'?')){var s=S.find(x=>x.id==ed);s.leftOn=lo;if(A[lo])delete A[lo][s.id];L.push(s);S=S.filter(x=>x.id!=ed);sv();closeF();all();toast('Marked as left')}};
 $('#fd').onclick=()=>{if(confirm('Delete student?')){S=S.filter(x=>x.id!=ed);sv();closeF();all()}};
 document.querySelectorAll('.gn button').forEach(b=>b.onclick=()=>{gd=b.dataset.g;gsel()});
