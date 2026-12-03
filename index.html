@@ -166,6 +166,7 @@ h1{font-size:18px;margin:0;flex:1;line-height:1.1}h1 small{display:block;color:v
 .db label{position:relative;flex:1;max-width:240px;text-align:center;padding:13px 8px;border-radius:14px;background:var(--card);box-shadow:var(--sh);font-weight:700;font-size:14px;color:var(--tx)}
 .db label.old{background:rgba(242,177,52,.24);color:#b7791f}
 .db input{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.gw td.lt{font-size:12px;color:#475569;background:rgba(100,116,139,.3)}
 </style></head><body>
 <div class="lg" id="lg"><div class="lgc"><div class="logo">G</div><h2>Gayatri Tuition Center</h2><p id="lgp"></p>
 <form id="lgf" style="display:none"><input type="email" id="lge" placeholder="Email" autocomplete="username" required><input type="password" id="lgw" placeholder="Password" autocomplete="current-password" required><button class="lgb" type="submit">Sign in</button><button class="lgr" type="button" id="lgr">Forgot password?</button></form>
@@ -237,26 +238,27 @@ function stats(){var m=nowM(),pd=0,col=0,tot=0,P=0,Ab=0;Object.keys(A).forEach(k
  $('#r1').style.strokeDashoffset=214*(1-a);$('#r2').style.strokeDashoffset=214*(1-b);
  $('#p1').textContent=Math.round(a*100)+'%';var fe=0;S.forEach(s=>fe+=+s.fee||0);$('#r2').style.strokeDashoffset=214*(1-(fe?Math.min(1,col/fe):0));$('#p2').textContent=HD.f?'••••':'₹'+col;$('#l2').textContent=HD.f?'Fees this month':'Paid of ₹'+fe;hv('c1',S.length,HD.s);hv('c2',fe,HD.f);hv('c3',col,HD.f);hv('c4',Math.max(0,fe-col),HD.f);$('#e1').textContent=HD.s?'🙈':'👁';$('#e2').textContent=HD.f?'🙈':'👁';$('#hw').classList.toggle('open',dOpen);$('#inf').classList.toggle('off',dOpen);
  $('#dt').textContent=new Date().toLocaleDateString('en',{weekday:'long',day:'numeric',month:'short'})}
-function fl(){var m=nowM();return S.filter(s=>s.name.toLowerCase().includes(q.toLowerCase())&&(flt=='all'||(flt=='paid')==!!(s.paid&&s.paid[m])))}
+function fl(){var m=nowM();return S.filter(s=>s.name.toLowerCase().includes(q.toLowerCase())&&(flt=='all'||(flt=='paid')==!!(s.paid&&s.paid[m]))).sort(byN)}
 function lst(){var d=A[ADt()]||{},m=nowM(),i=0,h='';
  fl().forEach(s=>{var st=d[s.id],pd=s.paid&&s.paid[m];
   h+='<div class="row '+(first?'in ':'')+(st||'')+(pd?'':' unp')+(H[ADt()]?' hd':'')+'" data-id="'+s.id+'" style="animation-delay:'+(i++*.07)+'s">'+av(s)+'<div class="nm"><b>'+esc(s.name)+'</b><span>₹'+s.fee+' / month'+(pd?'':' · <em class="pn">⏳ Pending</em>')+'</span></div><span class="badge">'+(H[ADt()]?'🏖️':({p:'✅',a:'❌',l:'🌴'}[st]||''))+'</span>'+(pd?'<button class="pay ok" data-r="'+s.id+'">✔ Paid</button>':'<button class="pay" data-p="'+s.id+'">₹ Pay</button>')+'<button class="ib" data-e="'+s.id+'">✏️</button></div>'});
  if(!h)h='<div class="em"><div>🎓</div>'+(S.length?'No match':'Tap ＋ Add to register your first student')+'</div>';
- var lf=L.filter(s=>s.name.toLowerCase().includes(q.toLowerCase()));
+ var lf=L.filter(s=>s.name.toLowerCase().includes(q.toLowerCase())).sort(byN);
  if(lf.length){h+='<div class="sec" id="lft" style="margin-top:18px;cursor:pointer"><h3>🚪 Left students ('+lf.length+') '+(showL?'▴':'▾')+'</h3></div>';if(showL)lf.forEach(s=>{h+='<div class="row lf">'+av(s)+'<div class="nm"><b>'+esc(s.name)+'</b><span>Left on '+(s.leftOn||'')+'</span></div><button class="pay ok" data-j="'+s.id+'">↩️ Rejoin</button></div>'})}
  $('#ls').innerHTML=h;first=false;bind();var lt=$('#lft');if(lt)lt.onclick=()=>{showL=!showL;lst()};var mm=nowM(),np=S.filter(s=>s.paid&&s.paid[mm]).length;$('#ftA').textContent='All '+S.length;$('#ftP').textContent='✅ Paid '+np;$('#ftN').textContent='⏳ Pending '+(S.length-np)}
-function cnt(id,m){var c={p:0,a:0,l:0};Object.keys(A).forEach(k=>{if(k.slice(0,7)==m&&A[k][id])c[A[k][id]]++});return c}
+function cnt(id,m){var c={p:0,a:0,l:0},s=S.concat(L).find(x=>x.id==id),lo=s&&s.leftOn;Object.keys(A).forEach(k=>{if(lo&&k>=lo)return;if(k.slice(0,7)==m&&A[k][id])c[A[k][id]]++});return c}
 function rep(){$('#mt').textContent=mname(mon);grid();gift()}
 function repOld(){var m=mk(mon),h='',i=0;
  AL().forEach(s=>{if(el(s,m)){h+='<div class="rr" style="animation-delay:'+(i++*.05)+'s"><b>'+esc(s.name)+'</b><span class="c" style="background:rgba(100,116,139,.2);color:var(--mu)">EL</span></div>';return}var c=cnt(s.id,m),pd=s.paid&&s.paid[m];h+='<div class="rr" style="animation-delay:'+(i++*.05)+'s"><b>'+esc(s.name)+'</b><span class="c p">P '+c.p+'</span><span class="c a">A '+c.a+'</span><span class="c l">L '+c.l+'</span><span class="fs" style="color:var(--'+(pd?'ok':'no')+')">'+(pd?'✔ ₹'+pd.amount:'⏳ Pending')+'</span></div>'});
  $('#rp').innerHTML=h||'<div class="em">No data yet</div>';grid();gift()}
-function AL(){return S.concat(L)}
+function byN(a,b){return a.name.localeCompare(b.name,'en',{sensitivity:'base'})}
+function AL(){return S.concat(L).sort(byN)}
 function GL(m){return AL().filter(s=>!el(s,m))}
 function el(s,m){return s.leftOn&&m>s.leftOn.slice(0,7)}
 function hv(id,v,h){var e=$('#'+id);if(h)e.textContent='••••';else count(e,v)}
 function grid(){var y=mon.getFullYear(),mo=mon.getMonth(),n=new Date(y,mo+1,0).getDate(),m=mk(mon),h='<table><tr><th class="nc">Student</th>',d;
  for(d=1;d<=n;d++)h+='<th data-hd="'+m+'-'+p(d)+'"'+(m+'-'+p(d)==td()?' class="t"':'')+'>'+d+'<small>'+'SMTWTFS'[new Date(y,mo,d).getDay()]+'</small></th>';h+='</tr>';
- GL(m).forEach((s,i)=>{h+='<tr style="animation-delay:'+(i*.07)+'s"><td class="nc">'+esc(s.name)+'</td>';for(d=1;d<=n;d++){var ds=m+'-'+p(d),v=(A[ds]||{})[s.id];if(s.leftOn&&ds>s.leftOn){h+='<td class="el">EL</td>';continue}if(H[ds]){h+='<td class="hl">H</td>';continue}h+='<td class="'+(v||'')+'" style="animation-delay:'+(d*.015)+'s">'+(v?v.toUpperCase():'·')+'</td>'}h+='</tr>'});
+ GL(m).forEach((s,i)=>{h+='<tr style="animation-delay:'+(i*.07)+'s"><td class="nc">'+esc(s.name)+'</td>';for(d=1;d<=n;d++){var ds=m+'-'+p(d),v=(A[ds]||{})[s.id];if(s.leftOn&&ds==s.leftOn){h+='<td class="el lt">L</td>';continue}if(s.leftOn&&ds>s.leftOn){h+='<td class="el">EL</td>';continue}if(H[ds]){h+='<td class="hl">H</td>';continue}h+='<td class="'+(v||'')+'" style="animation-delay:'+(d*.015)+'s">'+(v?v.toUpperCase():'·')+'</td>'}h+='</tr>'});
  $('#gw').innerHTML=GL(m).length?h+'</table>':'<div class="em">No students yet</div>'}
 function all(){stats();lst();rep();holUI();dbUI()}
 function bind(){document.querySelectorAll('.row[data-id]').forEach(r=>{
@@ -335,7 +337,7 @@ function saveS(snd){var n=$('#fn').value.trim().toUpperCase(),f=+$('#ff').value;
  if(snd){if(!o.phone){toast('Add WhatsApp number');return}preview(enrImg(o),'Your '+(gd=='f'?'daughter':'son')+' '+n+' has enrolled in Gayatri Tuition Center. Fees: ₹'+f+' per month. Note: Tuition fee should be paid within 10 days of the month.',o.phone,'enrolled-'+n)}}
 $('#ad').onclick=()=>$('#fw').classList.contains('open')?closeF():openF(null);
 $('#sv').onclick=()=>saveS(false);$('#sn').onclick=()=>saveS(true);
-$('#fL').onclick=()=>{if(confirm('Mark this student as left permanently?')){var s=S.find(x=>x.id==ed);s.leftOn=td();L.push(s);S=S.filter(x=>x.id!=ed);sv();closeF();all();toast('Marked as left')}};
+$('#fL').onclick=()=>{var lo=ADt();if(confirm('Mark this student as left on '+dm(lo)+'?')){var s=S.find(x=>x.id==ed);s.leftOn=lo;if(A[lo])delete A[lo][s.id];L.push(s);S=S.filter(x=>x.id!=ed);sv();closeF();all();toast('Marked as left')}};
 $('#fd').onclick=()=>{if(confirm('Delete student?')){S=S.filter(x=>x.id!=ed);sv();closeF();all()}};
 document.querySelectorAll('.gn button').forEach(b=>b.onclick=()=>{gd=b.dataset.g;gsel()});
 $('#pm').onclick=()=>{mon.setMonth(mon.getMonth()-1);rep()};$('#nx').onclick=()=>{mon.setMonth(mon.getMonth()+1);rep()};
