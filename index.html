@@ -316,16 +316,21 @@ header h1{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;t
 .phsb{position:fixed;left:0;right:0;bottom:0;z-index:5;display:none;gap:8px;align-items:center;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--card);box-shadow:0 -4px 16px rgba(0,0,0,.18)}
 .phsb.open{display:flex}.phsb span{flex:1;font-weight:700;font-size:14px}
 .phsb button{border:0;border-radius:14px;padding:12px 16px;font-weight:700;font-size:14px;cursor:pointer;background:var(--bg);color:var(--tx)}.phsb .go{background:#25d366;color:#fff}
+#blv{position:fixed;inset:0;z-index:9998;display:none;background:rgba(120,120,130,.35);-webkit-backdrop-filter:blur(26px) saturate(.6);backdrop-filter:blur(26px) saturate(.6)}
+#blv.on{display:block}
+#blv button{position:fixed;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.55);color:#222;display:grid;place-items:center;cursor:pointer;padding:0}
+#blv button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#md{z-index:55}.gi{cursor:pointer}.gi:active{transform:scale(.95)}.gh{font-size:11px;color:var(--mu);text-align:center;width:100%;margin:-2px 0 2px}
 </style></head><body>
 <div class="lg" id="lg"><div class="lgc"><div class="logo">G</div><h2>Gayatri Tuition Center</h2><p id="lgp"></p>
 <form id="lgf" style="display:none"><input type="email" id="lge" placeholder="Email" autocomplete="username" required><input type="password" id="lgw" placeholder="Password" autocomplete="current-password" required><button class="lgb" type="submit">Sign in</button><button class="lgr" type="button" id="lgr">Forgot password?</button></form>
 <div class="lgm ok" id="lgm">Loading…</div></div></div>
 <script>setTimeout(function(){if(!window.cloudOk){var m=document.getElementById('lgm');if(m){m.className='lgm';m.textContent='Could not load. Check your internet and reload.'}}},12000)</script>
 <div class="bg"><i></i><i></i><i></i></div>
-<div class="gm" id="gm"><div class="gsh"><div class="ghd"><span class="gb">🎁</span><div class="gt"><b>Gift Box</b><span id="gtt"></span></div><button class="ib" id="gx">✕</button></div><div class="gn2 open" id="gn2"></div></div></div>
+<div class="gm" id="gm"><div class="gsh"><div class="ghd"><span class="gb">🎁</span><div class="gt"><b>Gift Box</b><span id="gtt"></span></div><button class="ib" id="gsa" aria-label="Share all reports"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button><button class="ib" id="gx">✕</button></div><div class="gn2 open" id="gn2"></div></div></div>
 <div class="sbar" id="sbar"><b id="sc">✔ 0 selected</b><button id="m1">→ Batch 1</button><button id="m2">→ Batch 2</button><button id="mx">✖</button></div>
 <div class="app">
-<header><div class="logo">G</div><h1>Gayatri<small>TUITION CENTER</small></h1><div class="hbar"><span class="cs" id="cs" title="Cloud sync">☁️</span><button class="ii" id="th" aria-label="Theme">🌓</button><button class="ii" id="hlk" aria-label="Lock dashboard"></button><button class="ii" id="inf" aria-label="Overview"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button></div>
+<header><div class="logo">G</div><h1>Gayatri<small>TUITION CENTER</small></h1><div class="hbar"><span class="cs" id="cs" title="Cloud sync">☁️</span><button class="ii blk" id="bl0" aria-label="Hide screen (blur)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button class="ii" id="th" aria-label="Theme">🌓</button><button class="ii" id="hlk" aria-label="Lock dashboard"></button><button class="ii" id="inf" aria-label="Overview"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button></div>
 </header>
 
 <div class="fw" id="hw"><div><div class="dash"><div class="dh"><span id="dt"></span><div style="display:flex;gap:8px;align-items:center"><em>Overview</em></div></div><div class="dr"><div class="dm"><div class="ring"><svg viewBox="0 0 80 80"><circle class="bk" cx="40" cy="40" r="34"/><circle class="fg" id="r1" cx="40" cy="40" r="34"/></svg><b id="p1">0%</b></div><span>Attendance<small>this month</small></span></div><div class="dm"><div class="ring"><svg viewBox="0 0 80 80"><circle class="bk" cx="40" cy="40" r="34"/><circle class="fg" id="r2" cx="40" cy="40" r="34"/></svg><b id="p2">0%</b></div><span id="l2">Fees this month</span></div></div><div class="dt4"><div class="tl"><i style="background:rgba(94,234,212,.28)">👥</i><div><b id="c1">0</b><span>Students</span></div></div><div class="tl"><i style="background:rgba(248,113,113,.3)">⏳</i><div><b id="c4">0</b><span>Pending</span></div></div></div></div></div></div>
@@ -520,7 +525,22 @@ function holUI(){var b=$('#hol'),t=ADt(),on=!!H[t],ty=t==td();b.innerHTML=ic('su
 function gift(){var m=mk(mon),w=AL().filter(s=>{if(el(s,m))return false;var c=cnt(s.id,m);return c.p>0&&!c.a&&!c.l});
  var rm=$('#rm');if(rm)rm.textContent=mname(mon);
  $('#gtt').textContent=(w.length?w.length+' student'+(w.length==1?'':'s')+' with no leave in ':'No student yet in ')+mname(mon);
- $('#gn2').innerHTML=w.map((s,i)=>'<div class="gi" style="animation-delay:'+(i*.08)+'s">'+av(s)+'<span>'+esc(s.name)+'</span></div>').join('')}
+ $('#gn2').innerHTML=(w.length?'<div class="gh">Tap a name to share the attendance report (JPG)</div>':'')+w.map((s,i)=>'<div class="gi" data-id="'+s.id+'" style="animation-delay:'+(i*.08)+'s">'+av(s)+'<span>'+esc(s.name)+'</span></div>').join('')}
+function gws(){var m=mk(mon);return AL().filter(s=>{if(el(s,m))return false;var c=cnt(s.id,m);return c.p>0&&!c.a&&!c.l})}
+function attImg(s){var m=mk(mon),n=cnt(s.id,m).p,a=card('Attendance Report'),c=a[1];
+ c.fillStyle='#0f2238';c.font='700 52px system-ui,sans-serif';c.fillText(s.name,400,480);
+ c.fillStyle='#64748b';c.font='500 34px system-ui,sans-serif';c.fillText(mname(mon),400,535);
+ c.fillStyle='#16a34a';c.font='800 190px system-ui,sans-serif';c.fillText(String(n),400,720);
+ c.fillStyle='#0f2238';c.font='600 40px system-ui,sans-serif';c.fillText('day'+(n==1?'':'s')+' present',400,780);
+ c.fillStyle='#dcfce7';c.beginPath();c.roundRect(120,820,560,76,38);c.fill();c.fillStyle='#15803d';c.font='700 34px system-ui,sans-serif';c.fillText('✔ No leave · Full attendance',400,871);
+ c.fillStyle='#12355b';c.font='600 30px system-ui,sans-serif';c.fillText('Well done! Keep it up 👏',400,935);return a[0]}
+function attTxt(s){return 'Attendance report of '+s.name+' for '+mname(mon)+': full attendance, no leave. – Gayatri Tuition Center'}
+$('#gn2').addEventListener('click',function(e){var d=e.target.closest('.gi');if(!d)return;var s=AL().find(x=>x.id==d.dataset.id);if(s)preview(attImg(s),attTxt(s),s.phone,'attendance-'+s.name)});
+$('#gsa').onclick=function(){var w=gws().slice(0,30);if(!w.length){toast('No student with full attendance yet');return}
+ if(!navigator.share){toast('Sharing is not supported on this device');return}
+ Promise.all(w.map(function(s,i){return new Promise(function(r){attImg(s).toBlob(function(b){r(new File([b],'attendance-'+(s.name||i).replace(/[^A-Za-z0-9]+/g,'-')+'.jpg',{type:'image/jpeg'}))},'image/jpeg',.92)})})).then(function(fs){
+  if(navigator.canShare&&!navigator.canShare({files:fs})){toast('Sharing is not supported on this device');return}
+  return navigator.share({files:fs,text:'Attendance reports (full attendance) – '+mname(mon)+' – Gayatri Tuition Center'})}).catch(function(e){if(!e||e.name!='AbortError')toast('Could not share')})};
 function dm(d){return d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4)}
 var flt='all';
 function exp(o){var d={app:'gayatri-tuition',v:1,at:new Date().toISOString(),students:S,left:L,attendance:A,holidays:H},b=new Blob([JSON.stringify(d)],{type:'application/json'}),n='gayatri-backup-'+td()+'.json',f=new File([b],n,{type:'application/json'});
@@ -737,7 +757,7 @@ window.addEventListener('online',function(){if(ready)setStatus('ok')});
  var R=document.documentElement,on=false,n=0,last=0,K='gt_frz',H=null,dx0=0,dy0=0;
  function pt(e){return (e.changedTouches&&e.changedTouches[0])||(e.touches&&e.touches[0])||e}
  function inH(t){return !!(t&&t.closest&&t.closest('header h1'))}
- function inL(t){return !!(t&&t.closest&&t.closest('#lg'))}
+ function inL(t){return !!(t&&t.closest&&t.closest('#lg,.blk'))}
  function inHead(t){return !!(t&&t.closest&&t.closest('header'))}
  function inRect(e){H=H||document.querySelector('header h1');if(!H)return false;var p=pt(e);if(p.clientX==null)return false;var r=H.getBoundingClientRect();return r.width>0&&p.clientX>=r.left&&p.clientX<=r.right&&p.clientY>=r.top&&p.clientY<=r.bottom}
  function hit(e){return inH(e.target)||inRect(e)}
@@ -759,6 +779,17 @@ window.addEventListener('online',function(){if(ready)setStatus('ok')});
  ['click','dblclick','mousedown','mouseup','pointerdown','pointerup','touchstart','touchend','touchmove','wheel','keydown','keyup','keypress','input','change','submit','contextmenu','dragstart','focusin','paste','cut'].forEach(function(t){
   document.addEventListener(t,block,{capture:true,passive:false})});
  try{if(localStorage.getItem(K)=='1')set(true)}catch(e){}
+})();
+</script>
+<div id="blv" class="blk"><button id="bl1" class="blk" aria-label="Show screen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<script>
+/* Quick privacy blur: tap the eye in the top bar to blur everything; tap the eye again to show. */
+(function(){
+ var v=document.getElementById('blv'),b0=document.getElementById('bl0'),b1=document.getElementById('bl1');
+ function show(){var r=b0.getBoundingClientRect();b1.style.left=r.left+'px';b1.style.top=r.top+'px';v.classList.add('on');try{var a=document.activeElement;if(a&&a.blur)a.blur()}catch(e){}}
+ function hide(){v.classList.remove('on')}
+ b0.onclick=show;b1.onclick=hide;
+ document.addEventListener('visibilitychange',function(){});
 })();
 </script>
 </body></html>
