@@ -352,7 +352,7 @@ header h1{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;t
 <div id="ls"></div>
 <div class="mini" id="dah"><span>🗓️ Daily attendance</span><b id="dar">▾</b></div>
 <div class="fw" id="da"><div><div>
-<div class="mn" style="justify-content:center;margin:6px 0 12px"><button class="ib" id="pm">◀</button><b id="mt"></b><button class="ib" id="nx">▶</button><button class="ib" id="gfl" aria-label="Filter" style="margin-left:6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg></button></div>
+<div class="mn" style="justify-content:center;margin:6px 0 12px"><button class="ib" id="pm">◀</button><b id="mt"></b><button class="ib" id="nx">▶</button><button class="ib" id="gfl" aria-label="Filter" style="margin-left:6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg></button><button class="ib" id="gdl" aria-label="Download report" style="margin-left:6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></button></div>
 <div class="flt gfm" id="gfm"><button data-f="all" class="on">All</button><button data-f="zero">0 leave</button><button data-f="leave">Only leave</button></div><div id="gfc" style="text-align:center;font-size:12px;color:var(--mu);margin:-4px 0 8px"></div>
 <div class="gw" id="gw"></div>
 </div></div></div>
@@ -547,10 +547,10 @@ function attImg(s){var m=mk(mon),Y=mon.getFullYear(),M=mon.getMonth(),D=new Date
  c.fillStyle='#12355b';c.font='600 30px system-ui,sans-serif';c.fillText('Well done! Keep it up 👏',400,1095);return cv}
 function attTxt(s){return 'Attendance report of '+s.name+' for '+mname(mon)+': full attendance, no leave. – Gayatri Tuition Center'}
 $('#gn2').addEventListener('click',function(e){var d=e.target.closest('.gi');if(!d)return;var s=AL().find(x=>x.id==d.dataset.id);if(s)preview(attImg(s),attTxt(s),s.phone,'attendance-'+s.name)});
-function monImg(){var m=mk(mon),w=gws(),Y=mon.getFullYear(),M=mon.getMonth(),D=new Date(Y,M+1,0).getDate(),NW=250,CW=36,TW=120,PD=30,W=PD*2+NW+D*CW+TW,RH=52,T=290,Hh=T+(w.length+1)*RH+120,cv=document.createElement('canvas');cv.width=W;cv.height=Hh;var c=cv.getContext('2d');
+function monImg(w,lab){w=w||gws();lab=lab||'No leave';var m=mk(mon),Y=mon.getFullYear(),M=mon.getMonth(),D=new Date(Y,M+1,0).getDate(),NW=250,CW=36,TW=120,PD=30,W=PD*2+NW+D*CW+TW,RH=52,T=290,Hh=T+(w.length+1)*RH+120,cv=document.createElement('canvas');cv.width=W;cv.height=Hh;var c=cv.getContext('2d');
  c.fillStyle='#f4f7fb';c.fillRect(0,0,W,Hh);grad(c,0,0,W,190,0);logo(c,40,40,110);
- c.textAlign='left';c.fillStyle='#fff';c.font='700 42px system-ui,sans-serif';c.fillText('Gayatri Tuition Center',175,92);c.font='500 28px system-ui,sans-serif';c.fillText('Daily Attendance · '+mname(mon)+' · No leave',175,138);
- c.fillStyle='#0f2238';c.font='600 28px system-ui,sans-serif';c.fillText('Students with full attendance: '+w.length,PD,250);
+ c.textAlign='left';c.fillStyle='#fff';c.font='700 42px system-ui,sans-serif';c.fillText('Gayatri Tuition Center',175,92);c.font='500 28px system-ui,sans-serif';c.fillText('Daily Attendance · '+mname(mon)+' · '+lab,175,138);
+ c.fillStyle='#0f2238';c.font='600 28px system-ui,sans-serif';c.fillText((lab=='No leave'?'Students with full attendance: ':'Students: ')+w.length,PD,250);
  c.fillStyle='#12355b';c.fillRect(PD,T,W-PD*2,RH);c.fillStyle='#fff';c.font='700 22px system-ui,sans-serif';c.textAlign='left';c.fillText('Name',PD+14,T+34);c.textAlign='center';
  for(var d=1;d<=D;d++){var x=PD+NW+(d-.5)*CW;c.fillStyle=new Date(Y,M,d).getDay()==0?'#fca5a5':'#fff';c.fillText(String(d),x,T+34)}
  c.fillStyle='#fff';c.fillText('P',PD+NW+D*CW+TW*.25,T+34);c.fillText('A',PD+NW+D*CW+TW*.75,T+34);
@@ -574,6 +574,9 @@ function shareModal(fs,txt,pv){var P=10,np=Math.ceil(fs.length/P),pi=0;
  modal((pv?'<img class="rc" src="'+pv+'">':'<div style="text-align:center;font-size:46px">📨</div><div style="text-align:center;font-weight:800;font-size:18px;margin:6px 0">'+fs.length+' reports ready</div><div class="hint" style="justify-content:center">Next screen: choose your WhatsApp group</div>')+'<div class="btns"><button id="cx">✖</button><button class="go" id="sdl">🟢 Send'+(fs.length>1?' all ('+fs.length+')':'')+'</button></div>'+(fs.length>P?'<div class="btns"><button id="sdp">Send in parts of '+P+' (1/'+np+')</button></div>':''));
  $('#cx').onclick=close;$('#sdl').onclick=function(){doShare(fs,txt)};
  if(fs.length>P)$('#sdp').onclick=function(){doShare(fs.slice(pi*P,pi*P+P),txt);pi=(pi+1)%np;$('#sdp').textContent='Send part '+(pi+1)+' of '+np+' (next)'}}
+$('#gdl').onclick=function(){var m=mk(mon),w=GF(m);if(!w.length){toast('No students to download');return}
+ var lb=gfl=='zero'?'0 leave':gfl=='leave'?'Only leave':'All students';
+ monImg(w,lb).toBlob(function(b){dl(b,'attendance-'+m+'-'+(gfl=='all'?'all':gfl=='zero'?'0-leave':'only-leave')+'.jpg')},'image/jpeg',.92)};
 $('#gfl').onclick=function(){$('#gfm').classList.toggle('open')};
 $('#gfm').onclick=function(e){var b=e.target.closest('button');if(!b)return;gfl=b.dataset.f;document.querySelectorAll('#gfm button').forEach(function(x){x.classList.toggle('on',x==b)});$('#gfl').classList.toggle('on',gfl!='all');$('#gfm').classList.remove('open');grid()};
 $('#gsa').onclick=function(){if(!gws().length){toast('No student with full attendance yet');return}
