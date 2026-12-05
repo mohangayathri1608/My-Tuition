@@ -496,7 +496,14 @@ function card(title){var cv=document.createElement('canvas');cv.width=800;cv.hei
  grad(c,0,0,800,1000,0);c.fillStyle='#fff';c.beginPath();c.roundRect(50,50,700,900,40);c.fill();
  logo(c,325,90,150);c.fillStyle='#0f2238';c.font='700 44px system-ui,sans-serif';c.fillText('Gayatri Tuition Center',400,310);
  c.fillStyle='#0ea5a4';c.font='600 32px system-ui,sans-serif';c.fillText(title,400,365);return[cv,c]}
-function recImg(s,m,pd){var W=800,H=900,cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d'),mn=pd.mode=='upi'?'📲 UPI':pd.mode=='cash'?'💵 Cash':'—',no='R'+String(pd.date||'').replace(/-/g,'')+String(s.id).slice(-3);
+function rcNo(k,s){var pd=s.paid&&s.paid[k];if(!pd)return '';if(pd.no)return pd.no;
+ var mn=new Date(+k.slice(0,4),+k.slice(5,7)-1,1).toLocaleDateString('en',{month:'short'}),mx=0,un=[];
+ S.concat(L).forEach(function(x){var q=x.paid&&x.paid[k];if(!q)return;if(q.no){var n=+String(q.no).split('-').pop();if(n>mx)mx=n}else un.push({x:x,q:q})});
+ un.sort(function(a,b){var da=a.q.date||'',db=b.q.date||'';return da<db?-1:da>db?1:(String(a.x.id)<String(b.x.id)?-1:1)});
+ un.forEach(function(o){o.q.no='MG-'+mn+'-'+(++mx)});sv();return pd.no}
+function recShow(id,k){var s=S.concat(L).find(function(x){return x.id==id}),pd=s&&s.paid&&s.paid[k];if(!pd)return;var no=rcNo(k,s);
+ preview(recImg(s,shMo(k),pd),'Fee receipt '+no+' – ₹'+pd.amount+' for '+shMo(k)+(pd.date?', paid on '+dm(pd.date):'')+'. Thank you! – Gayatri Tuition Center',s.phone,'receipt-'+no+'-'+s.name.replace(/[^A-Za-z0-9]+/g,'-'))}
+function recImg(s,m,pd){var W=800,H=900,cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d'),mn=pd.mode=='upi'?'📲 UPI':pd.mode=='cash'?'💵 Cash':'—',no=(function(){var kk=Object.keys(s.paid||{}).filter(function(k){return s.paid[k]===pd})[0];return kk?rcNo(kk,s):'—'})();
  c.fillStyle='#fff';c.fillRect(0,0,W,H);grad(c,0,0,W,190,0);logo(c,40,40,110);
  c.textAlign='left';c.fillStyle='#fff';c.font='700 40px system-ui,sans-serif';c.fillText('Gayatri Tuition Center',172,92);c.font='500 26px system-ui,sans-serif';c.fillText('FEE RECEIPT',172,138);
  c.fillStyle='#16a34a';c.beginPath();c.roundRect(600,108,160,50,25);c.fill();c.fillStyle='#fff';c.textAlign='center';c.font='800 26px system-ui,sans-serif';c.fillText('✔ PAID',680,144);
@@ -532,10 +539,10 @@ function send(cv,txt,ph,name){cv.toBlob(function(b){var f=new File([b],name+'.jp
  dl(b,name+'.jpg');setTimeout(()=>window.open('https://wa.me/'+phn(ph)+'?text='+encodeURIComponent(txt),'_blank'),900)},'image/jpeg',.92)}
 function modal(h){close();var m=document.createElement('div');m.className='md';m.id='md';m.innerHTML='<div class="sh2">'+h+'</div>';m.onclick=e=>{if(e.target==m)close()};document.body.appendChild(m)}
 function close(){var m=$('#md');if(m)m.remove()}
-function preview(cv,txt,ph,name,undo){modal('<img class="rc" src="'+cv.toDataURL('image/jpeg',.9)+'"><div class="btns"><button id="cx">✖</button>'+(undo?'<button id="un">↩️ Undo</button>':'')+'<button class="go" id="sd">🟢 WhatsApp</button></div>');
- $('#cx').onclick=close;$('#sd').onclick=()=>send(cv,txt,ph,name);if(undo)$('#un').onclick=()=>{undo();close()}}
+function preview(cv,txt,ph,name,undo){modal('<img class="rc" src="'+cv.toDataURL('image/jpeg',.9)+'"><div class="btns"><button id="cx">✖</button>'+(undo?'<button id="un">↩️ Undo</button>':'')+'<button id="dw">⬇ Save</button><button class="go" id="sd" aria-label="Share on WhatsApp" style="display:flex;align-items:center;justify-content:center;gap:7px"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Share</button></div>');
+ $('#cx').onclick=close;$('#dw').onclick=()=>cv.toBlob(function(b){dl(b,name+'.jpg')},'image/jpeg',.92);$('#sd').onclick=()=>send(cv,txt,ph,name);if(undo)$('#un').onclick=()=>{undo();close()}}
 function recSend(id,undo){var s=S.find(x=>x.id==id),d=new Date(),pd=s.paid[nowM()],mn=mname(d);
- preview(recImg(s,mn,pd),'Thank you for paying the fee of ₹'+pd.amount+' on '+dm(pd.date)+'. – Gayatri Tuition Center',s.phone,'receipt-'+s.name,undo?()=>{delete s.paid[nowM()];sv();all()}:null)}
+ preview(recImg(s,mn,pd),'Thank you for paying the fee of ₹'+pd.amount+' on '+dm(pd.date)+'. – Gayatri Tuition Center',s.phone,'receipt-'+rcNo(nowM(),s)+'-'+s.name.replace(/[^A-Za-z0-9]+/g,'-'),undo?()=>{delete s.paid[nowM()];sv();all()}:null)}
 /* form */
 function openF(id){ed=id;var s=S.find(x=>x.id==id)||{name:'',fee:'',phone:'',g:'m',photo:''};ph=s.photo;gd=s.g;bt=s.batch||1;
  $('#fn').value=s.name;$('#ff').value=s.fee;var pd0=String(s.phone||'').replace(/\D/g,'');if(pd0.length>10&&pd0.slice(0,2)=='91')pd0=pd0.slice(2);$('#fp').value=pd0;$('#fpe').textContent='';$('#fht').textContent=id?'✏️ Edit student':'➕ New student';$('#pp').innerHTML=(ph?'<img src="'+ph+'">':'📷')+'<input type="file" accept="image/*" id="pf" hidden>';
@@ -580,7 +587,7 @@ function chocOld(){var e=[[10,'#c98a4b'],[20,'#c9d84e'],[50,'#5ec8e0'],[100,'#b9
 function payAsk(id,btn){var s=S.find(x=>x.id==id);if(!s)return;
  modal('<div class="fh" style="font-size:16px">💰 '+esc(s.name)+'</div><div style="text-align:center;font-size:26px;font-weight:800;margin:4px 0 12px">'+(HD.f?'₹•••':'₹'+s.fee)+'</div><div class="pmr"><button id="pcs">💵<b>Cash</b></button><button id="pup">📲<b>UPI</b></button></div><div class="btns" style="margin-top:10px"><button id="cx">✖ Cancel</button></div>');
  $('#cx').onclick=close;
- var go=function(md){close();s.paid=s.paid||{};s.paid[nowM()]={amount:s.fee,date:td(),mode:md};sv();if(btn&&btn.isConnected)confetti(btn);choc();all();payfx(id);setTimeout(()=>recSend(id,true),1200)};
+ var go=function(md){close();s.paid=s.paid||{};s.paid[nowM()]={amount:s.fee,date:td(),mode:md};rcNo(nowM(),s);if(btn&&btn.isConnected)confetti(btn);choc();all();payfx(id);setTimeout(()=>recSend(id,true),1200)};
  $('#pcs').onclick=function(){go('cash')};$('#pup').onclick=function(){go('upi')}}
 function pmTag(pd){return '<button class="pm '+(pd.mode||'x')+'" data-m="@">'+(pd.mode=='upi'?'📲 UPI':pd.mode=='cash'?'💵 Cash':'❔ Mode')+'</button>'}
 function payfx(id){var r=document.querySelector('.row[data-id="'+id+'"]');if(r){r.classList.add('pf');var b=r.querySelector('.pay');if(b)b.classList.add('pp')}}
@@ -783,7 +790,7 @@ function shOpen(id,keep){var s=S.concat(L).find(function(x){return x.id==id});if
  else if(shP=='m'){var f0=(s2d(rm[0]).getDay()+6)%7,nD=s2d(rm[1]).getDate();det='<div class="dcg m">'+'MTWTFSS'.split('').map(function(w){return '<div class="dhd">'+w+'</div>'}).join('');for(var i=0;i<f0;i++)det+='<div></div>';for(var d=1;d<=nD;d++){var k=y+'-'+shD.slice(5,7)+'-'+p(d),q=st(k);det+='<div class="dc m1 '+q+'">'+d+'</div>'}det+='</div>'}
  else{det='<div class="dcg y">';for(var i=1;i<=12;i++){var k0=y+'-'+p(i),c2=shR(s,k0+'-01',k0+'-31',j),t2=c2.p+c2.a+c2.l;det+='<div class="dc '+(t2?(shPct(c2)>=75?'p':shPct(c2)>=50?'l':'a'):'x')+'">'+new Date(+y,i-1,1).toLocaleDateString('en',{month:'short'})+'<b>'+(t2?shPct(c2)+'%':'–')+'</b></div>'}det+='</div>'}
  $('#sha').innerHTML=av(s);$('#shn').textContent=s.name;$('#shs').textContent='Batch '+(s.batch||1)+(s.leftOn?' · Left on '+dm(s.leftOn):'')+' · '+mk2(s.fee)+' / month';
- $('#shb').innerHTML='<div class="chs">'+(due?(curPaid?'<span class="chp ok">✔ Fee paid · '+shMo(cur)+'</span>':'<span class="chp no">⏳ Fee pending · '+shMo(cur)+'</span>'):'')+'<span class="chp">📊 Overall '+shPct(ov)+'%</span></div>'
+ $('#shb').innerHTML='<div class="chs">'+(due?(curPaid?'<span class="chp ok" id="shrc" style="cursor:pointer">✔ Fee paid · '+shMo(cur)+' · 🧾</span>':'<span class="chp no">⏳ Fee pending · '+shMo(cur)+'</span>'):'')+'<span class="chp">📊 Overall '+shPct(ov)+'%</span></div>'
  +'<div class="shj"><span>Joined on</span><input type="date" id="shj" value="'+j+'" max="'+T+'"></div>'
  +'<div class="shc"><div class="seg"><button data-p="w"'+(shP=='w'?' class="on"':'')+'>Week</button><button data-p="m"'+(shP=='m'?' class="on"':'')+'>Month</button><button data-p="y"'+(shP=='y'?' class="on"':'')+'>Year</button></div>'
  +'<div class="dn"><button class="ib" id="shpv" aria-label="Previous"'+(rc[0]<=j?' disabled':'')+'>◀</button><input type="date" id="shdt" value="'+shD+'" min="'+j+'" max="'+T+'" aria-label="Change date"><button class="ib" id="shnx" aria-label="Next"'+(rc[1]>=T?' disabled':'')+'>▶</button></div>'
@@ -795,6 +802,7 @@ function shOpen(id,keep){var s=S.concat(L).find(function(x){return x.id==id});if
  +'<button class="shdl" id="shd">⬇ Download report (JPG)</button>'
  +'<div class="shh"><span>Comments</span></div><textarea class="shta" id="shi" placeholder="Add a note about this student"></textarea><button class="shad" id="shk">Add comment</button>'
  +cm.map(function(o){return '<div class="shr" style="align-items:flex-start"><span>'+esc(o.x.t).replace(/\n/g,'<br>')+'<br><em>'+dm(o.x.d)+'</em></span><button class="shx" data-ci="'+o.i+'" aria-label="Delete comment">✕</button></div>'}).join('');
+ var rc0=$('#shrc');if(rc0)rc0.onclick=function(){recShow(id,cur)};
  $('#shj').onchange=function(e){if(!e.target.value)return;s.jd=e.target.value;sv();shOpen(id,1)};
  var go=function(x){if(!x)return;shD=x<j?j:x>T?T:x;shOpen(id,1)},step=function(n){var d=s2d(shD);go(d2s(shP=='w'?new Date(d.getFullYear(),d.getMonth(),d.getDate()+7*n):shP=='m'?new Date(d.getFullYear(),d.getMonth()+n,1):new Date(d.getFullYear()+n,d.getMonth(),1)))};
  $('#shpv').onclick=function(){if(rc[0]>j)step(-1)};$('#shnx').onclick=function(){if(rc[1]<T)step(1)};$('#shdt').onchange=function(e){go(e.target.value)};
