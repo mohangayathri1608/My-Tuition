@@ -496,11 +496,13 @@ function card(title){var cv=document.createElement('canvas');cv.width=800;cv.hei
  grad(c,0,0,800,1000,0);c.fillStyle='#fff';c.beginPath();c.roundRect(50,50,700,900,40);c.fill();
  logo(c,325,90,150);c.fillStyle='#0f2238';c.font='700 44px system-ui,sans-serif';c.fillText('Gayatri Tuition Center',400,310);
  c.fillStyle='#0ea5a4';c.font='600 32px system-ui,sans-serif';c.fillText(title,400,365);return[cv,c]}
-function rcNo(k,s){var pd=s.paid&&s.paid[k];if(!pd)return '';if(pd.no)return pd.no;
- var mn=new Date(+k.slice(0,4),+k.slice(5,7)-1,1).toLocaleDateString('en',{month:'short'}),mx=0,un=[];
- S.concat(L).forEach(function(x){var q=x.paid&&x.paid[k];if(!q)return;if(q.no){var n=+String(q.no).split('-').pop();if(n>mx)mx=n}else un.push({x:x,q:q})});
+function rcNo(k,s){var pd=s.paid&&s.paid[k];if(!pd)return '';
+ var mn=new Date(+k.slice(0,4),+k.slice(5,7)-1,1).toLocaleDateString('en',{month:'short'}).toUpperCase(),mx=0,un=[],sq=function(q){var m=String(q.no||'').match(/(\d+)[CU]?$/);return m?+m[1]:0},
+  fin=function(q){return 'MG-'+mn+'~'+sq(q)+(q.mode=='upi'?'U':q.mode=='cash'?'C':'')};
+ if(pd.no)return fin(pd);
+ S.concat(L).forEach(function(x){var q=x.paid&&x.paid[k];if(!q)return;if(q.no){var n=sq(q);if(n>mx)mx=n}else un.push({x:x,q:q})});
  un.sort(function(a,b){var da=a.q.date||'',db=b.q.date||'';return da<db?-1:da>db?1:(String(a.x.id)<String(b.x.id)?-1:1)});
- un.forEach(function(o){o.q.no='MG-'+mn+'-'+(++mx)});sv();return pd.no}
+ un.forEach(function(o){o.q.no='MG-'+mn+'~'+(++mx)});sv();return fin(pd)}
 function recShow(id,k){var s=S.concat(L).find(function(x){return x.id==id}),pd=s&&s.paid&&s.paid[k];if(!pd)return;var no=rcNo(k,s);
  preview(recImg(s,shMo(k),pd),'Fee receipt '+no+' – ₹'+pd.amount+' for '+shMo(k)+(pd.date?', paid on '+dm(pd.date):'')+'. Thank you! – Gayatri Tuition Center',s.phone,'receipt-'+no+'-'+s.name.replace(/[^A-Za-z0-9]+/g,'-'))}
 function recImg(s,m,pd){var W=800,H=900,cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d'),mn=pd.mode=='upi'?'📲 UPI':pd.mode=='cash'?'💵 Cash':'—',no=(function(){var kk=Object.keys(s.paid||{}).filter(function(k){return s.paid[k]===pd})[0];return kk?rcNo(kk,s):'—'})();
