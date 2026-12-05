@@ -471,6 +471,7 @@ button.avb{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px rgba(14,165,164,.35)}
 .lite .bg{display:none}.lite .row,.lite .row.in{animation:none!important;box-shadow:none}.lite .hero::before{display:none}
 .lite *{text-shadow:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.lgm.so::after{display:none!important}
 </style></head><body>
 <div class="lg" id="lg"><div class="lgc"><div class="logo">G</div><h2>Gayatri Tuition Center</h2><p id="lgp"></p>
 <form id="lgf" style="display:none"><input type="email" id="lge" placeholder="Email" autocomplete="username" required><input type="password" id="lgw" placeholder="Password" autocomplete="current-password" required><button class="lgb" type="submit">Sign in</button><button class="lgr" type="button" id="lgr">Forgot password?</button></form>
@@ -1034,25 +1035,51 @@ addEventListener('resize',fitNm);
 
 </script>
 <script>
-/* Preview build: Firebase login/sync replaced with in-browser demo data (localStorage). */
+/* Local build: data is saved in this browser only. No demo data. Sign out locks the app but never touches your data. */
 (function(){
  window.cloudOk=true;
- var K='gt_preview_data',lg=document.getElementById('lg');
- function seed(){
-  var names=[['AARAV SHARMA',1,800,'m'],['ANANYA VERMA',1,800,'f'],['ISHAAN GUPTA',1,700,'m'],['KAVYA REDDY',1,900,'f'],['ROHAN MEHTA',2,1000,'m'],['SANVI PATEL',2,1000,'f'],['VIHAAN SINGH',2,1200,'m'],['DIYA NAIR',2,1200,'f']];
-  var S=names.map(function(n,i){return {id:String(1700000000000+i),name:n[0],batch:n[1],fee:n[2],g:n[3],phone:'98765432'+(10+i),photo:'',paid:{}}});
-  var m='2026-12',A={};
-  S.forEach(function(s,i){if(i%3!=2)s.paid[m]={amount:s.fee,date:'2026-12-0'+(2+i%3),mode:i%2?'upi':'cash'}});
-  for(var d=1;d<=5;d++){var k=m+'-0'+d;A[k]={};S.forEach(function(s,i){A[k][s.id]=(d==3&&i==1)||(d==4&&i==4)?'a':'p'})}
-  return {S:S,L:[],A:A,H:{}}}
- var D;try{D=JSON.parse(localStorage.getItem(K))}catch(e){}
- if(!D||!D.S)D=seed();
+ var K='gt_data',OLD='gt_preview_data',SK='gt_signed_out',lg=document.getElementById('lg');
+ var DEMO=['AARAV SHARMA','ANANYA VERMA','ISHAAN GUPTA','KAVYA REDDY','ROHAN MEHTA','SANVI PATEL','VIHAAN SINGH','DIYA NAIR'];
+ function isDemo(s){return s&&/^17000000000\d\d$/.test(String(s.id))&&DEMO.indexOf(String(s.name).toUpperCase())>-1}
+ function rd(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+ var D=rd(K);
+ if(!D||!D.S){
+  /* one-time migration from the old preview key: keep everything except the demo students */
+  var o=rd(OLD);
+  if(o&&o.S){
+   var ids={};o.S.forEach(function(s){if(isDemo(s))ids[s.id]=1});
+   D={S:o.S.filter(function(s){return !ids[s.id]}),L:(o.L||[]).filter(function(s){return !isDemo(s)}),A:{},H:o.H||{}};
+   Object.keys(o.A||{}).forEach(function(d){var r={};Object.keys(o.A[d]).forEach(function(id){if(!ids[id])r[id]=o.A[d][id]});if(Object.keys(r).length)D.A[d]=r});
+   try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}
+  }else D={S:[],L:[],A:{},H:{}};
+ }
+ try{localStorage.removeItem(OLD)}catch(e){}
  window.S=D.S;window.L=D.L||[];window.A=D.A||{};window.H=D.H||{};
  var t=null;
- window.cloudPush=function(){clearTimeout(t);t=setTimeout(function(){try{localStorage.setItem(K,JSON.stringify({S:window.S,L:window.L,A:window.A,H:window.H}))}catch(e){}},250)};
- function go(){window.first=true;lg.classList.add('hide');var c=document.getElementById('cs');if(c){c.textContent='💾';c.title='Preview – saved in this browser only'}try{window.all()}catch(e){console.error(e)}}
+ function save(){try{localStorage.setItem(K,JSON.stringify({S:window.S,L:window.L,A:window.A,H:window.H}))}catch(e){}}
+ window.cloudPush=function(){clearTimeout(t);t=setTimeout(save,250)};
+ window.addEventListener('pagehide',function(){clearTimeout(t);if(!window.__locked)save()});
+ function lock(){
+  clearTimeout(t);save();window.__locked=true;
+  try{sessionStorage.setItem(SK,'1')}catch(e){}
+  var m=document.getElementById('lgm');
+  if(m){m.className='lgm ok so';m.style.cssText='';m.innerHTML='Signed out<br><button type="button" id="lgin" class="lgb" style="margin-top:14px">Sign in</button>';
+   var b=document.getElementById('lgin');if(b)b.onclick=function(){unlock()}}
+  lg.classList.remove('hide');
+ }
+ function unlock(){
+  window.__locked=false;try{sessionStorage.removeItem(SK)}catch(e){}
+  lg.classList.add('hide');
+ }
+ function go(){
+  window.first=true;
+  var c=document.getElementById('cs');if(c){c.textContent='💾';c.title='Saved in this browser only'}
+  try{window.all()}catch(e){console.error(e)}
+  var so=false;try{so=sessionStorage.getItem(SK)=='1'}catch(e){}
+  if(so)lock();else lg.classList.add('hide');
+ }
  if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',go);else setTimeout(go,0);
- document.getElementById('lo').onclick=function(){try{localStorage.removeItem(K)}catch(e){}location.reload()};
+ document.getElementById('lo').onclick=function(){lock()};
 })();
 </script>
 <script>
