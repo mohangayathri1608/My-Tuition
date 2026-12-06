@@ -471,7 +471,6 @@ button.avb{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px rgba(14,165,164,.35)}
 .lite .bg{display:none}.lite .row,.lite .row.in{animation:none!important;box-shadow:none}.lite .hero::before{display:none}
 .lite *{text-shadow:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-.lgm.so::after{display:none!important}
 </style></head><body>
 <div class="lg" id="lg"><div class="lgc"><div class="logo">G</div><h2>Gayatri Tuition Center</h2><p id="lgp"></p>
 <form id="lgf" style="display:none"><input type="email" id="lge" placeholder="Email" autocomplete="username" required><input type="password" id="lgw" placeholder="Password" autocomplete="current-password" required><button class="lgb" type="submit">Sign in</button><button class="lgr" type="button" id="lgr">Forgot password?</button></form>
@@ -1034,53 +1033,87 @@ addEventListener('resize',fitNm);
  $('#lrn').onclick=function(){draw();o.classList.add('open')}})();
 
 </script>
-<script>
-/* Local build: data is saved in this browser only. No demo data. Sign out locks the app but never touches your data. */
-(function(){
- window.cloudOk=true;
- var K='gt_data',OLD='gt_preview_data',SK='gt_signed_out',lg=document.getElementById('lg');
- var DEMO=['AARAV SHARMA','ANANYA VERMA','ISHAAN GUPTA','KAVYA REDDY','ROHAN MEHTA','SANVI PATEL','VIHAAN SINGH','DIYA NAIR'];
- function isDemo(s){return s&&/^17000000000\d\d$/.test(String(s.id))&&DEMO.indexOf(String(s.name).toUpperCase())>-1}
- function rd(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
- var D=rd(K);
- if(!D||!D.S){
-  /* one-time migration from the old preview key: keep everything except the demo students */
-  var o=rd(OLD);
-  if(o&&o.S){
-   var ids={};o.S.forEach(function(s){if(isDemo(s))ids[s.id]=1});
-   D={S:o.S.filter(function(s){return !ids[s.id]}),L:(o.L||[]).filter(function(s){return !isDemo(s)}),A:{},H:o.H||{}};
-   Object.keys(o.A||{}).forEach(function(d){var r={};Object.keys(o.A[d]).forEach(function(id){if(!ids[id])r[id]=o.A[d][id]});if(Object.keys(r).length)D.A[d]=r});
-   try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}
-  }else D={S:[],L:[],A:{},H:{}};
- }
- try{localStorage.removeItem(OLD)}catch(e){}
- window.S=D.S;window.L=D.L||[];window.A=D.A||{};window.H=D.H||{};
- var t=null;
- function save(){try{localStorage.setItem(K,JSON.stringify({S:window.S,L:window.L,A:window.A,H:window.H}))}catch(e){}}
- window.cloudPush=function(){clearTimeout(t);t=setTimeout(save,250)};
- window.addEventListener('pagehide',function(){clearTimeout(t);if(!window.__locked)save()});
- function lock(){
-  clearTimeout(t);save();window.__locked=true;
-  try{sessionStorage.setItem(SK,'1')}catch(e){}
-  var m=document.getElementById('lgm');
-  if(m){m.className='lgm ok so';m.style.cssText='';m.innerHTML='Signed out<br><button type="button" id="lgin" class="lgb" style="margin-top:14px">Sign in</button>';
-   var b=document.getElementById('lgin');if(b)b.onclick=function(){unlock()}}
-  lg.classList.remove('hide');
- }
- function unlock(){
-  window.__locked=false;try{sessionStorage.removeItem(SK)}catch(e){}
-  lg.classList.add('hide');
- }
- function go(){
-  window.first=true;
-  var c=document.getElementById('cs');if(c){c.textContent='💾';c.title='Saved in this browser only'}
-  try{window.all()}catch(e){console.error(e)}
-  var so=false;try{so=sessionStorage.getItem(SK)=='1'}catch(e){}
-  if(so)lock();else lg.classList.add('hide');
- }
- if(document.readyState=='loading')document.addEventListener('DOMContentLoaded',go);else setTimeout(go,0);
- document.getElementById('lo').onclick=function(){lock()};
-})();
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{initializeFirestore,getFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,onSnapshot,writeBatch,terminate,clearIndexedDbPersistence}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+window.cloudOk=true;
+var cfg={apiKey:"AIzaSyCsTcRlW8usAcsldnxMVOgW75bibwqLTFQ",authDomain:"gayu-8260d.firebaseapp.com",projectId:"gayu-8260d",storageBucket:"gayu-8260d.firebasestorage.app",messagingSenderId:"801423864153",appId:"1:801423864153:web:97deed7f5bd4203c9a1c48"};
+var app=initializeApp(cfg),auth=getAuth(app),db;
+try{db=initializeFirestore(app,{localCache:persistentLocalCache({tabManager:persistentMultipleTabManager()})})}catch(e){db=getFirestore(app)}
+var $=function(s){return document.querySelector(s)};
+var uid=null,unsubs=[],cache={},ready=false,pushT=null,sess=0;
+function sortK(o){if(Array.isArray(o))return o.map(sortK);if(o&&typeof o=='object'){var r={};Object.keys(o).sort().forEach(function(k){if(o[k]!==undefined)r[k]=sortK(o[k])});return r}return o}
+function stable(o){return JSON.stringify(sortK(o))}
+function clean(o){return JSON.parse(JSON.stringify(o))}
+/* ---- UI helpers ---- */
+function lgm(t,ok){var m=$('#lgm');m.textContent=t||'';m.className='lgm'+(ok?' ok':'')}
+function showLogin(){$('#lg').classList.remove('hide');$('#lgf').style.display='block';$('#lgp').textContent='Sign in to continue';lgm('')}
+function showLoad(t){$('#lg').classList.remove('hide');$('#lgf').style.display='none';$('#lgp').textContent='';lgm(t,true)}
+function hideLg(){$('#lg').classList.add('hide')}
+var ST={ok:['☁️','Synced'],sync:['🔄','Syncing…'],off:['📴','Offline – will sync later'],err:['⚠️','Sync problem']};
+function setStatus(k){var e=$('#cs');if(!e)return;e.textContent=ST[k][0];e.title=ST[k][1]}
+function aerr(e){var c=(e&&e.code)||'';if(c=='auth/network-request-failed')return'No internet. Please connect and try again.';if(c=='auth/too-many-requests')return'Too many attempts. Try again later.';if(c=='auth/invalid-email')return'Enter a valid email.';return'Wrong email or password.'}
+/* ---- data <-> documents ---- */
+function stuDoc(s,left){var x=clean(s);x.paid=x.paid||{};x.left=left;return x}
+function buildDocs(){var d={},S=window.S||[],L=window.L||[],A=window.A||{},H=window.H||{};
+ S.forEach(function(s){d['students/'+s.id]=stuDoc(s,false)});
+ L.forEach(function(s){d['students/'+s.id]=stuDoc(s,true)});
+ var mo={};Object.keys(A).forEach(function(k){var v=A[k];if(v&&Object.keys(v).length){var m=k.slice(0,7);(mo[m]=mo[m]||{})[k]=clean(v)}});
+ Object.keys(mo).forEach(function(m){d['att/'+m]={days:mo[m]}});
+ d['meta/holidays']={days:clean(H)};if(window.LOGO)d['meta/profile']={logo:window.LOGO};return d}
+function applyRemote(){
+ if(stable(buildDocs())===stable(cache))return false;
+ var nS=[],nL=[],nA={},nH={},nG='';
+ Object.keys(cache).forEach(function(p){var d=clean(cache[p]);
+  if(p.indexOf('students/')==0){var lf=d.left;delete d.left;d.paid=d.paid||{};(lf?nL:nS).push(d)}
+  else if(p.indexOf('att/')==0){Object.assign(nA,d.days||{})}
+  else if(p=='meta/holidays'){Object.assign(nH,d.days||{})}else if(p=='meta/profile'){nG=d.logo||''}});
+ var by=function(a,b){return (+a.id)-(+b.id)};nS.sort(by);nL.sort(by);
+ window.S=nS;window.L=nL;window.A=nA;window.H=nH;window.LOGO=nG;return true}
+function dref(p){var a=p.split('/');return doc(db,'users',uid,a[0],a[1])}
+/* ---- push local changes to the cloud ---- */
+window.cloudPush=function(){clearTimeout(pushT);pushT=setTimeout(doPush,250)};
+async function doPush(){pushT=null;if(!uid||!ready)return;
+ var docs=buildDocs(),ops=[];
+ Object.keys(docs).forEach(function(p){if(stable(docs[p])!==stable(cache[p])){ops.push([p,docs[p]]);cache[p]=docs[p]}});
+ Object.keys(cache).forEach(function(p){if(!(p in docs)){ops.push([p,null]);delete cache[p]}});
+ if(!ops.length)return;
+ setStatus(navigator.onLine?'sync':'off');
+ try{for(var i=0;i<ops.length;i+=400){var b=writeBatch(db);ops.slice(i,i+400).forEach(function(o){if(o[1])b.set(dref(o[0]),o[1]);else b.delete(dref(o[0]))});await b.commit()}
+  setStatus('ok')}catch(e){console.error(e);setStatus('err')}}
+/* ---- listen for cloud changes (other phones too) ---- */
+function listen(){
+ unsubs.forEach(function(f){f()});unsubs=[];cache={};ready=false;var my=++sess,seen={},srv={};
+ function n(o){return Object.keys(o).length}
+ function check(force){if(my!=sess||ready)return;
+  if(!(n(srv)==3||((force||!navigator.onLine)&&n(seen)==3)))return;
+  ready=true;applyRemote();window.first=true;hideLg();window.all();setStatus(navigator.onLine?'ok':'off')}
+ ['students','att','meta'].forEach(function(col){
+  unsubs.push(onSnapshot(collection(db,'users',uid,col),function(snap){
+   if(my!=sess)return;
+   snap.docChanges().forEach(function(ch){var p=col+'/'+ch.doc.id;if(ch.type=='removed')delete cache[p];else cache[p]=ch.doc.data()});
+   seen[col]=1;if(!snap.metadata.fromCache)srv[col]=1;
+   if(!ready){check(false);return}
+   if(applyRemote())window.all();
+   if(!snap.metadata.hasPendingWrites)setStatus(navigator.onLine?'ok':'off')
+  },function(err){if(my!=sess)return;showLoad('');lgm(err.code=='permission-denied'?'No permission. Please check the Firestore rules.':'Sync error: '+(err.code||err.message))}))});
+ setTimeout(function(){check(true)},7000)}
+/* ---- login / logout ---- */
+onAuthStateChanged(auth,function(u){
+ if(u){uid=u.uid;showLoad('Loading your data…');listen()}
+ else{uid=null;sess++;unsubs.forEach(function(f){f()});unsubs=[];ready=false;cache={};window.S=[];window.L=[];window.A={};window.H={};showLogin()}});
+$('#lgf').onsubmit=async function(e){e.preventDefault();lgm('Signing in…',true);
+ try{await signInWithEmailAndPassword(auth,$('#lge').value.trim(),$('#lgw').value)}catch(err){lgm(aerr(err))}};
+$('#lgr').onclick=async function(){var m=$('#lge').value.trim();if(!m){lgm('Type your email first.');return}
+ try{await sendPasswordResetEmail(auth,m);lgm('Reset email sent. Check your inbox.',true)}catch(err){lgm(aerr(err))}};
+$('#lo').onclick=async function(){if(!confirm('Sign out? Your data stays safe in the cloud.'))return;
+ try{if(pushT){clearTimeout(pushT);await doPush()}}catch(e){}
+ try{await signOut(auth)}catch(e){}
+ try{await terminate(db);await clearIndexedDbPersistence(db)}catch(e){}
+ try{localStorage.removeItem('gt_logo')}catch(e){}location.reload()};
+window.addEventListener('offline',function(){setStatus('off')});
+window.addEventListener('online',function(){if(ready)setStatus('ok')});
 </script>
 <script>
 /* Hidden freeze: triple-tap the tuition name to freeze/unfreeze. No visible control.
