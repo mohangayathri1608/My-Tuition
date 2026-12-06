@@ -140,7 +140,7 @@ h1{font-size:18px;margin:0;flex:1;line-height:1.1}h1 small{display:block;color:v
 .row.hd{opacity:.75}
 .hol{width:100%;border:2px dashed var(--g);background:rgba(242,177,52,.1);color:var(--tx);padding:10px;border-radius:14px;font-weight:700;font-size:13px;cursor:pointer;margin-bottom:10px;transition:.35s}.hol:active{transform:scale(.95)}
 .hol.on{background:linear-gradient(135deg,var(--g),#e08e0b);color:#fff;border-style:solid;animation:pop .5s}
-.gw th[data-hd]{cursor:pointer}.gw td.hl{background:rgba(242,177,52,.22);color:#b7791f;font-weight:700;font-size:10px}
+.gw th[data-hd]{cursor:pointer}.gw td.hl{background:rgba(242,177,52,.22);color:#b7791f;font-weight:700;font-size:13px}
 .gift{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:10px 14px;margin:18px 0 6px}
 .gh{display:flex;align-items:center;gap:10px;cursor:pointer}
 .gc{background:var(--bg);color:var(--t);font-weight:800;font-size:13px;padding:4px 11px;border-radius:12px}
@@ -1013,8 +1013,10 @@ addEventListener('resize',fitNm);
  TT='<div class="lx-f"><span>Trigonometric ratios table</span><table class="lx-t"><tr><th>θ</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr><tr><th>sin</th><td>0</td><td>½</td><td>1/√2</td><td>√3/2</td><td>1</td></tr><tr><th>cos</th><td>1</td><td>√3/2</td><td>1/√2</td><td>½</td><td>0</td></tr><tr><th>tan</th><td>0</td><td>1/√3</td><td>1</td><td>√3</td><td>∞</td></tr></table></div>',
  T=[['t','🔢','Tables'],['m','📐','Maths'],['ta','அ','தமிழ்'],['e','Aa','English'],['hi','अ','हिन्दी']],cur='t',tn=1,mt='al',
  BIG='<div class="lx-big" id="lxb"><b>👆</b><div><span>Tap any letter</span><em>to hear how it sounds</em></div></div>';
- var o=document.createElement('div');o.className='pho';o.id='lrnv';o.innerHTML='<div class="lx-top"><button class="ib" id="lrx" aria-label="Back">'+ic('cl')+'</button><b>🎓 Learn</b></div><div class="lx-tabs" id="lrs"></div><div class="lx-body" id="lrb"></div>';document.body.appendChild(o);
- function sp(t,l,q){if(!window.speechSynthesis){toast('Voice not supported on this device');return}try{if(!q)speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+ var o=document.createElement('div');o.className='pho';o.id='lrnv';o.innerHTML='<div class="lx-top"><button class="ib" id="lrx" aria-label="Back">'+ic('cl')+'</button><b style=\"flex:1\">🎓 Learn</b><button class=\"ib\" id=\"lsnd\" aria-label=\"Sound on/off\"></button></div><div class="lx-tabs" id="lrs"></div><div class="lx-body" id="lrb"></div>';document.body.appendChild(o);
+ var snd=true;try{snd=localStorage.getItem('gt_snd')!='0'}catch(e){}
+ function sndUI(){var b=$('#lsnd');b.textContent=snd?'🔊':'🔇';b.style.opacity=snd?'1':'.6';b.setAttribute('aria-pressed',snd?'true':'false')}
+ function sp(t,l,q){if(!snd){return}if(!window.speechSynthesis){toast('Voice not supported on this device');return}try{if(!q)speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
  function grid(h,s,l){return '<div class="lx-h">'+h+'</div><div class="lx-grid">'+s.split('|').map(function(x){var i=x.indexOf(' '),g=x.slice(0,i),r=x.slice(i+1);return '<div class="lx-card" data-s="'+g+'" data-l="'+l+'" data-g="'+g+'" data-r="'+r+'"><b>'+g+'</b><span>'+r+'</span></div>'}).join('')+'</div>'}
  function eg(h,s,c){return '<div class="lx-h">'+h+'</div><div class="lx-grid '+c+'">'+s.split('|').map(function(x){var a=x.split('¦');return '<div class="lx-card s" data-s="'+a[0]+'" data-l="en-IN" data-g="'+a[0]+'" data-r="'+(a[1]||'')+'"><b>'+a[0]+'</b>'+(a[1]?'<span>'+a[1]+'</span>':'')+'</div>'}).join('')+'</div>'}
  function el(s){return s.split('|').map(function(x){var a=x.split(' ');return '<div class="lx-card" data-s="'+a[0]+' for '+a[2]+'" data-l="en-IN" data-g="'+a[0]+a[0].toLowerCase()+'" data-r="'+a[1]+' · '+a[2]+' '+a[3]+'"><b>'+a[0]+a[0].toLowerCase()+'</b><span>'+a[1]+'</span><span>'+a[2]+' '+a[3]+'</span></div>'}).join('')}
@@ -1028,6 +1030,7 @@ addEventListener('resize',fitNm);
   if(d.t){cur=d.t;draw()}else if(d.n){tn=+d.n;draw()}else if(d.mt){mt=d.mt;draw()}
   else if(d.play){var n=+d.play;for(var i=1;i<=12;i++)sp(n+' times '+i+' is '+n*i,'en-IN',i>1)}
   else if(d.s){sp(d.s,d.l);var b=$('#lxb');if(d.g&&b){b.dataset.s=d.s;b.dataset.l=d.l;b.innerHTML='<b style="font-size:'+(d.g.length>4?'22px':'56px')+'">'+d.g+'</b><div><span>'+d.r+'</span><em>🔊 Tap to hear again</em></div>'}}};
+ sndUI();$('#lsnd').onclick=function(){snd=!snd;try{localStorage.setItem('gt_snd',snd?'1':'0')}catch(e){}if(!snd){try{speechSynthesis.cancel()}catch(e){}}sndUI();toast(snd?'Sound on':'Sound off')};
  $('#lrx').onclick=function(){o.classList.remove('open');try{speechSynthesis.cancel()}catch(e){}};
  $('#lrn').onclick=function(){draw();o.classList.add('open')}})();
 
