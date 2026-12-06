@@ -389,6 +389,7 @@ header h1 small::before{content:"";width:16px;height:2px;border-radius:2px;backg
 .pop button::after{content:attr(data-l);font-size:14px;font-weight:700}.pop button:active{background:var(--bg)}.pop button svg{width:20px;height:20px;color:var(--t)}
 .pop button.on,.pop #hlk.on,.pop #sl.on,.pop #lfb.on{background:rgba(14,165,164,.16);color:var(--tx)}.pop .bdg{position:absolute;top:50%;right:12px;transform:translateY(-50%)}
 .lrb,.lrg,.lh,.lc,.lrh,.lfr,.lnn,.ltr{all:unset}
+.lfrz #lrx,.lfrz #lfz{display:none!important}.lfrz #lrnv{overscroll-behavior:none}
 #lrnv{overflow:hidden}.lx-top{display:flex;align-items:center;gap:10px;padding:12px 14px 6px}.lx-top b{font-size:18px}
 .lx-top .ib{width:40px;height:40px;background:var(--card);box-shadow:var(--sh);color:var(--t);display:grid;place-items:center;border-radius:13px}
 .lx-tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 14px 10px;scrollbar-width:none;flex:none}.lx-tabs::-webkit-scrollbar{display:none}
@@ -519,6 +520,30 @@ button.avb{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px rgba(14,165,164,.35)}
 .mpw .rl{pointer-events:none;text-anchor:middle}.mpw .pt text{text-anchor:start}
 .mpw .rl{fill:var(--tx);paint-order:stroke;stroke:var(--land);stroke-width:1.6px}
 .mp-note{font-size:12px;color:var(--mu)}
+.mqw{position:fixed;inset:0;z-index:99999;background:#0b1624;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#mqmap{position:absolute;inset:0;background:#0f2a44}
+.mq-top{position:absolute;z-index:1200;top:calc(env(safe-area-inset-top,0px) + 8px);left:8px;right:8px;display:flex;gap:8px;align-items:center}
+.mq-fab{flex:none;width:46px;height:46px;border-radius:15px;border:1px solid rgba(255,255,255,.2);background:rgba(10,20,34,.86);color:#fff;font-size:19px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 3px 12px rgba(0,0,0,.4)}
+.mq-seg{flex:1;display:flex;gap:3px;padding:3px;border-radius:15px;background:rgba(10,20,34,.86);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 3px 12px rgba(0,0,0,.4)}
+.mq-seg button,.mq-seg2 button{flex:1;padding:11px 6px;border:0;border-radius:12px;background:transparent;color:#d8e4f2;font-weight:700;font-size:14px}
+.mq-seg button.on,.mq-seg2 button.on{background:var(--t,#0ea5a4);color:#fff}
+.mq-panel{position:absolute;z-index:1300;top:calc(env(safe-area-inset-top,0px) + 62px);left:8px;right:8px;padding:12px;border-radius:18px;background:rgba(10,20,34,.95);border:1px solid rgba(255,255,255,.2);box-shadow:0 10px 30px rgba(0,0,0,.5);max-height:60vh;overflow:auto}
+.mq-panel[hidden]{display:none}
+.mq-panel input[type=search]{width:100%;padding:13px 14px;border-radius:13px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:16px}
+#mqr button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 8px;border:0;border-bottom:1px solid rgba(255,255,255,.1);background:transparent;color:#fff;font-size:15px;text-align:left}
+#mqr small{color:#9db2c9;font-size:12px}.mq-no{padding:12px 8px;color:#9db2c9}
+.mq-lyp h4{margin:2px 0 8px;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:#9db2c9}
+.mq-seg2{display:flex;gap:6px;margin-bottom:12px}.mq-seg2 button{border:1px solid rgba(255,255,255,.2);padding:10px 4px;font-size:13px}
+.mq-lyp label{display:flex;align-items:center;gap:10px;padding:10px 2px;font-size:15px}.mq-lyp input{width:20px;height:20px;accent-color:#0ea5a4}
+.mq-bot{position:absolute;z-index:1200;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 6px);display:flex;flex-direction:column;gap:8px}
+.mq-row{display:flex;gap:8px}.mq-row .mq-seg{flex:1}
+.mq-next{flex:none;padding:0 20px;border:0;border-radius:15px;background:linear-gradient(135deg,#12355b,#0ea5a4);color:#fff;font-weight:800;font-size:15px;box-shadow:0 3px 12px rgba(0,0,0,.4)}.mq-next[hidden]{display:none}
+.mq-cr{font-size:10px;color:rgba(255,255,255,.75);text-shadow:0 0 3px #000;text-align:center}
+.mqw .mp-card{margin:0;background:rgba(10,20,34,.9);color:#fff;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}.mqw .mp-card span{color:#c3d3e6}.mqw .mp-card.q{background:linear-gradient(135deg,#12355b,#0b7f7e)}
+.mqw .leaflet-top.leaflet-right{margin-top:calc(env(safe-area-inset-top,0px) + 62px)}.mqw .leaflet-control-zoom{border:0!important;box-shadow:0 3px 12px rgba(0,0,0,.4)!important;border-radius:14px;overflow:hidden}
+.mqw .leaflet-control-zoom a{width:40px;height:40px;line-height:40px;background:rgba(10,20,34,.86);color:#fff;border-bottom:1px solid rgba(255,255,255,.15);font-size:20px}
+.mq-tip{background:rgba(0,0,0,.6)!important;color:#fff!important;border:0!important;box-shadow:none!important;font:700 11px system-ui;padding:2px 6px!important}.mq-tip:before{display:none!important}
+.mq-rl span{display:inline-block;transform:translate(-50%,-50%);color:#fff;font:700 11px system-ui;text-shadow:0 0 3px #000,0 0 3px #000;white-space:nowrap;pointer-events:none}
 .mpw{position:relative}.mp-top{position:relative;z-index:6}.mp-bar{display:flex;gap:8px;margin:6px 0}.mp-bar button{padding:11px 14px;border:2px solid var(--ln);border-radius:14px;background:var(--card);color:var(--tx);font-weight:700;font-size:15px}.mp-bar #mpm{flex:1;text-align:left;border-color:var(--t)}.mp-drop{position:absolute;left:0;right:0;top:100%;background:var(--card);border:2px solid var(--ln);border-radius:16px;padding:4px 10px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-height:70vh;overflow:auto}.mp-drop[hidden]{display:none}
 .mpw.full{position:fixed;inset:0;z-index:99999;background:var(--bg);padding:calc(8px + env(safe-area-inset-top,0px)) 10px calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;overflow:auto}
 .mpw.full .mp-wrap{flex:1;max-height:none;min-height:240px}.mpw.full .mp-note{display:none}
@@ -606,7 +631,7 @@ function stats(){logoUI();var m=nowM(),pd=0,col=0,tot=0,P=0,Ab=0;Object.keys(A).
  $('#r1').style.strokeDashoffset=214*(1-a);$('#r2').style.strokeDashoffset=214*(1-b);
  $('#p1').textContent=Math.round(a*100)+'%';var fe=0;S.forEach(s=>fe+=+s.fee||0);$('#r2').style.strokeDashoffset=214*(1-(fe?Math.min(1,col/fe):0));$('#p2').textContent=HD.f?'••••':'₹'+col;$('#l2').textContent=HD.f?'Fees this month':'Paid of ₹'+fe;$('#cuw').innerHTML=HD.f?'':'<span>Cash ₹'+cc+'</span><span>UPI ₹'+uu+'</span>'+(oo?'<span class="nm0">Not set ₹'+oo+'</span>':'');hv('c1',S.length,0);hv('c2',fe,HD.f);hv('c3',col,HD.f);hv('c4',Math.max(0,fe-col),HD.f);typeof hlkUI=='function'&&hlkUI();var dO=dOpen&&(!HD.f||pinOK);$('#hw').classList.toggle('open',dO);$('#inf').classList.toggle('off',dO);
  $('#dt').textContent=new Date().toLocaleDateString('en',{weekday:'long',day:'numeric',month:'short'})}
-function tabsUI(){var fls=fl();[1,2].forEach(function(b){var n=fls.filter(function(s){return (s.batch||1)==b}).length,t=$('#tb'+b),dd=A[ADt()]||{},P=0,X=0,Y=0;S.forEach(function(s){if((s.batch||1)!=b)return;if(dd[s.id]=='p')P++;else if(dd[s.id]=='a')X++;else if(dd[s.id]=='h')Y++});t.innerHTML='<span class="ts"><span class="st a"><b>'+X+'</b></span><span class="bb">B'+b+'</span><span class="st p"><b>'+P+'</b></span></span><span class="tf">'+(H[ADt()]?ic('sun')+' Holiday':n+(n==1?' student':' students')+(Y?' · '+ic('sun')+Y:''))+'</span>';t.classList.toggle('on',ab==b)});}
+function tabsUI(){var fls=fl();[1,2].forEach(function(b){var n=fls.filter(function(s){return (s.batch||1)==b}).length,t=$('#tb'+b),dd=A[ADt()]||{},P=0,X=0,Y=0;S.forEach(function(s){if((s.batch||1)!=b)return;if(dd[s.id]=='p')P++;else if(dd[s.id]=='a')X++;else if(dd[s.id]=='h')Y++});t.innerHTML='<span class="ts"><span class="st p"><b>'+P+'</b></span><span class="bb">B'+b+'</span><span class="st a"><b>'+X+'</b></span></span><span class="tf">'+(H[ADt()]?ic('sun')+' Holiday':n+(n==1?' student':' students')+(Y?' · '+ic('sun')+Y:''))+'</span>';t.classList.toggle('on',ab==b)});}
 function fl(){var m=nowM();return S.filter(s=>s.name.toLowerCase().includes(q.toLowerCase())&&(flt=='all'||(flt=='paid')==!!(s.paid&&s.paid[m]))).sort(byN)}
 function lst(){var d=A[ADt()]||{},m=nowM(),i=0,h='';
  var fls=fl(),rowH=function(s){var st=d[s.id],pd=s.paid&&s.paid[m];
@@ -855,8 +880,8 @@ var PDB=null,pm='m',pc=null,pn=false,pl=[],pS={},psel=false;
 function pdb(){return PDB||(PDB=new Promise(function(res,rej){var r=indexedDB.open('gt_media',1);r.onupgradeneeded=function(){r.result.createObjectStore('p',{keyPath:'id'})};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}}))}
 function pTx(mode,fn){return pdb().then(function(d){return new Promise(function(res,rej){var tx=d.transaction('p',mode),rq=fn(tx.objectStore('p'));tx.oncomplete=function(){res(rq&&rq.result)};tx.onerror=function(){rej(tx.error)}})})}
 function pAll(){return pTx('readonly',function(s){return s.getAll()})}
-function pPut(o){return pTx('readwrite',function(s){return s.put(o)})}
-function pDel(id){return pTx('readwrite',function(s){return s.delete(id)})}
+function pPut(o){return pTx('readwrite',function(s){return s.put(o)}).then(function(r){if(window.cloudPhoto)window.cloudPhoto(o);return r})}
+function pDel(id){return pTx('readwrite',function(s){return s.delete(id)}).then(function(r){if(window.cloudPhotoDel)window.cloudPhotoDel(id);return r})}
 function pImg(f,max,q){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',q))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(f)})}
 function phCards(){setTimeout(phRefresh,0);return '<div class="phc"><button class="a" data-ph="m"><i class="lt">M</i>Memories<small id="phn_m">Photo gallery</small></button><button class="b" data-ph="s"><i class="lt">G</i>Mark sheets<small id="phn_s">Scan and store</small></button></div>'}
 function phRefresh(){pAll().then(function(a){['m','s'].forEach(function(k){var n=a.filter(function(x){return x.type==k}).length,e=document.getElementById('phn_'+k);if(e)e.textContent=n?n+(n>1?' photos':' photo'):(k=='m'?'Photo gallery':'Scan and store')})}).catch(function(){})}
@@ -1100,7 +1125,7 @@ addEventListener('resize',fitNm);
  GKC=[["ld", "👤 Leaders"], ["cn", "📜 Constitution"], ["tg", "🏛️ TN Govt"], ["th", "👑 History"], ["tc", "🌆 TN Places"], ["ig", "🇮🇳 India"]],GKD={"ld": [["Who is the President of India?", "Droupadi Murmu"], ["Who is the Vice President of India?", "C. P. Radhakrishnan (from Tamil Nadu)"], ["Who is the Prime Minister of India?", "Narendra Modi"], ["Who is the Union Home Minister?", "Amit Shah"], ["Who is the Union Finance Minister?", "Nirmala Sitharaman"], ["Who is the Union Defence Minister?", "Rajnath Singh"], ["Who is the Union External Affairs Minister?", "S. Jaishankar"], ["Who is the Chief Justice of India?", "Surya Kant"], ["Who is the Speaker of the Lok Sabha?", "Om Birla"], ["Who is the Chief Minister of Tamil Nadu?", "C. Joseph Vijay (TVK), sworn in 10 May 2026"], ["Who is the Governor of Tamil Nadu?", "Rajendra Vishwanath Arlekar"], ["Who is the Speaker of the Tamil Nadu Assembly?", "J. C. D. Prabhakar"], ["Who is the Leader of the Opposition in Tamil Nadu?", "Udhayanidhi Stalin (DMK)"], ["Which party won the most seats in the 2026 Tamil Nadu election?", "TVK (Tamilaga Vettri Kazhagam), 108 seats"]], "cn": [["When did the Constitution of India come into force?", "26 January 1950 (Republic Day)"], ["When was the Constitution adopted?", "26 November 1949"], ["Who chaired the Drafting Committee?", "Dr. B. R. Ambedkar"], ["Who was the first President of India?", "Dr. Rajendra Prasad"], ["Who was the first Prime Minister of India?", "Jawaharlal Nehru"], ["How many Fundamental Rights are there?", "Six"], ["Which Articles deal with Fundamental Rights?", "Articles 12 to 35"], ["Who appoints the Governor of a state?", "The President of India"], ["Who appoints the Chief Minister?", "The Governor"], ["What is the minimum voting age in India?", "18 years"], ["How many elected seats are there in the Lok Sabha?", "543"], ["What is the maximum strength of the Rajya Sabha?", "250"], ["What is the term of the Lok Sabha?", "5 years"], ["Who is the Supreme Commander of the armed forces?", "The President"]], "tg": [["What is the capital of Tamil Nadu?", "Chennai"], ["How many seats are in the Tamil Nadu Assembly?", "234"], ["How many seats are needed for a majority?", "118"], ["Is the Tamil Nadu legislature unicameral or bicameral?", "Unicameral (only the Legislative Assembly)"], ["Where does the Tamil Nadu Assembly meet?", "Fort St. George, Chennai"], ["What is the term of the Assembly?", "5 years"], ["How many Lok Sabha seats does Tamil Nadu have?", "39"], ["How many Rajya Sabha seats does Tamil Nadu have?", "18"], ["Which is the highest court of Tamil Nadu?", "Madras High Court (bench at Madurai)"], ["Who is the constitutional head of Tamil Nadu?", "The Governor"], ["What is the minimum age to become an MLA?", "25 years"], ["Who is the Deputy Speaker of the Assembly?", "M. Ravisankar"], ["When was Madras State renamed Tamil Nadu?", "14 January 1969 (CM C. N. Annadurai)"], ["How many districts does Tamil Nadu have?", "38"], ["Which is the newest (38th) district?", "Mayiladuthurai"]], "th": [["Name the three ancient Tamil crowned kingdoms.", "Chera, Chola and Pandya"], ["What was the Pandya capital?", "Madurai"], ["What was the Chola capital?", "Thanjavur (later Gangaikonda Cholapuram)"], ["What was the Pallava capital?", "Kanchipuram"], ["Who built the Brihadeeswarar Temple, Thanjavur?", "Raja Raja Chola I"], ["Who built Gangaikonda Cholapuram?", "Rajendra Chola I"], ["Who built the Kallanai (Grand Anicut) on the Kaveri?", "Karikala Chola"], ["Which dynasty built the Mahabalipuram monuments?", "The Pallavas"], ["Who wrote the Thirukkural?", "Thiruvalluvar (1330 couplets)"], ["Who was called the Kingmaker of Indian politics from Tamil Nadu?", "K. Kamaraj"], ["Which Tamil Nadu leader was CM five times?", "M. Karunanidhi"], ["Who started the first Indian-owned steamship service from Thoothukudi?", "V. O. Chidambaram Pillai"], ["In which year did Tamil get classical language status?", "2004"], ["Who wrote the Tamil Nadu state song Tamil Thai Vazhthu?", "Manonmaniam Sundaranar"]], "tc": [["Which is the biggest city of Tamil Nadu by population?", "Chennai"], ["Which are the next two biggest cities by population?", "Coimbatore and Madurai"], ["Which district is the smallest by area and most crowded?", "Chennai"], ["Which is the southernmost town of mainland India?", "Kanniyakumari"], ["Which three water bodies meet at Kanniyakumari?", "Bay of Bengal, Arabian Sea and Indian Ocean"], ["How tall is the Thiruvalluvar statue at Kanniyakumari?", "133 feet"], ["What is the highest peak of Tamil Nadu?", "Doddabetta (2,637 m), Nilgiris"], ["Which hill station is the Queen of Hill Stations?", "Udhagamandalam (Ooty)"], ["Which hill station is the Princess of Hill Stations?", "Kodaikanal"], ["Which is the main river of Tamil Nadu?", "Kaveri"], ["Which dam is on the Kaveri in Salem district?", "Mettur Dam"], ["Which waterfall on the Kaveri is in Dharmapuri district?", "Hogenakkal Falls"], ["Which delta region is the Rice Bowl of Tamil Nadu?", "Thanjavur (Kaveri delta)"], ["Which city is the Manchester of South India?", "Coimbatore"], ["Which town is famous for crackers and matches?", "Sivakasi"], ["Which city is famous for silk sarees?", "Kanchipuram"], ["Where is the Meenakshi Amman Temple?", "Madurai"], ["Where is the Kudankulam nuclear power plant?", "Tirunelveli district"], ["Which island has the Ramanathaswamy Temple?", "Rameswaram (Pamban Bridge)"], ["Which is the longest city beach in Tamil Nadu?", "Marina Beach, Chennai"], ["Which states and territory border Tamil Nadu?", "Kerala, Karnataka, Andhra Pradesh and Puducherry"], ["What is the length of the Tamil Nadu coastline?", "About 1,076 km (2nd longest in India)"], ["Which is the state bird of Tamil Nadu?", "Emerald dove"], ["Which is the state animal?", "Nilgiri tahr"], ["Which is the harvest festival of Tamil Nadu?", "Pongal (January)"]], "ig": [["What is the capital of India?", "New Delhi"], ["How many states and Union Territories does India have?", "28 states and 8 Union Territories"], ["Which is the largest state by area?", "Rajasthan"], ["Which is the largest state by population?", "Uttar Pradesh"], ["Which is the smallest state by area?", "Goa"], ["Which is the biggest city in India by population?", "Mumbai (city proper)"], ["Which city is the Silicon Valley of India?", "Bengaluru"], ["Where does Tamil Nadu rank in area among states?", "11th"], ["What is the longest river flowing in India?", "Ganga"], ["Which is the highest peak in India?", "Kanchenjunga (Sikkim)"], ["Which is the largest desert in India?", "Thar (Rajasthan)"], ["Which state has the longest coastline?", "Gujarat"], ["Which is the national animal?", "Bengal tiger"], ["Who composed the national anthem?", "Rabindranath Tagore"], ["How many spokes are in the Ashoka Chakra?", "24"], ["What is the currency of India?", "Indian Rupee (₹)"], ["When is Independence Day?", "15 August (1947)"], ["Which is the capital of Kerala?", "Thiruvananthapuram"]]},gk='ld',
  T=[['t','🔢','Tables'],['m','📐','Maths'],['ta','அ','தமிழ்'],['e','Aa','English'],['hi','अ','हिन्दी'],['gk','🌏','GK'],['mp','🗺️','Maps']],cur='t',tn=1,mt='al',
  BIG='<div class="lx-big" id="lxb"><b>👆</b><div><span>Tap any letter</span><em>to hear how it sounds</em></div></div>';
- var o=document.createElement('div');o.className='pho';o.id='lrnv';o.innerHTML='<div class="lx-top"><button class="ib" id="lrx" aria-label="Back">'+ic('cl')+'</button><b style=\"flex:1\">🎓 Learn</b><button class=\"ib\" id=\"lsnd\" aria-label=\"Sound on/off\"></button></div><div class="lx-tabs" id="lrs"></div><div class="lx-body" id="lrb"></div>';document.body.appendChild(o);
+ var o=document.createElement('div');o.className='pho';o.id='lrnv';o.innerHTML='<div class="lx-top"><button class="ib" id="lrx" aria-label="Back">'+ic('cl')+'</button><b id=\"lrt\" style=\"flex:1\">🎓 Learn</b><button class=\"ib\" id=\"lsnd\" aria-label=\"Sound on/off\"></button><button class=\"ib\" id=\"lfz\" aria-label=\"Freeze\" style=\"font-size:18px\">🔒</button></div><div class="lx-tabs" id="lrs"></div><div class="lx-body" id="lrb"></div>';document.body.appendChild(o);
  var snd=true;try{snd=localStorage.getItem('gt_snd')!='0'}catch(e){}
  function sndUI(){var b=$('#lsnd');b.textContent=snd?'🔊':'🔇';b.style.opacity=snd?'1':'.6';b.setAttribute('aria-pressed',snd?'true':'false')}
  function sp(t,l,q){if(!snd){return}if(!window.speechSynthesis){toast('Voice not supported on this device');return}try{if(!q)speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=l;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
@@ -1122,7 +1147,28 @@ addEventListener('resize',fitNm);
   else if(d.s){sp(d.s,d.l);var b=$('#lxb');if(d.g&&b){b.dataset.s=d.s;b.dataset.l=d.l;b.innerHTML='<b style="font-size:'+(d.g.length>4?'22px':'56px')+'">'+d.g+'</b><div><span>'+d.r+'</span><em>🔊 Tap to hear again</em></div>'}}};
  sndUI();$('#lsnd').onclick=function(){snd=!snd;try{localStorage.setItem('gt_snd',snd?'1':'0')}catch(e){}if(!snd){try{speechSynthesis.cancel()}catch(e){}}sndUI();toast(snd?'Sound on':'Sound off')};
  $('#lrx').onclick=function(){o.classList.remove('open');try{speechSynthesis.cancel()}catch(e){}};
- $('#lrn').onclick=function(){draw();o.classList.add('open')}})();
+ $('#lrn').onclick=function(){draw();o.classList.add('open')};
+ /* ---- Freeze: lock the phone on Learn until the teacher enters the secret PIN ---- */
+ var FK='gt_lfrz',PK='gt_fpin',frz=false,taps=0,tt=0;
+ function hp(p){var h=7;for(var i=0;i<p.length;i++)h=(h*31+p.charCodeAt(i))%1000003;return 'f'+h+'x'+p.length}
+ function lg(k){try{return localStorage.getItem(k)}catch(e){return null}}
+ function ls(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
+ function trap(){try{history.pushState({f:1},'')}catch(e){}}
+ function lock(){frz=true;document.body.classList.add('lfrz');trap();trap();o.classList.add('open')}
+ function unlock(){frz=false;document.body.classList.remove('lfrz');ls(FK,null)}
+ function fmodal(title,sub,btn,cb){if(document.getElementById('frzm'))return;
+  var m=document.createElement('div');m.id='frzm';m.style.cssText='position:fixed;inset:0;z-index:200000;background:rgba(0,0,0,.6);display:grid;place-items:center;padding:20px';
+  m.innerHTML='<div style="background:var(--card);color:var(--tx);border-radius:20px;padding:20px;width:100%;max-width:340px;box-shadow:var(--sh)"><h3 style="margin:0 0 6px">'+title+'</h3><p style="margin:0 0 12px;font-size:13px;color:var(--mu)">'+sub+'</p><input id="frzp" type="password" inputmode="numeric" maxlength="6" placeholder="PIN" autocomplete="off" style="width:100%;padding:14px;font-size:22px;letter-spacing:8px;text-align:center;border:2px solid var(--ln);border-radius:14px;background:var(--bg);color:var(--tx)"><div id="frze" style="color:var(--no);font-size:13px;min-height:18px;margin:6px 0"></div><div style="display:flex;gap:10px"><button id="frzc" style="flex:1;padding:12px;border:0;border-radius:14px;background:var(--ln);color:var(--tx);font-weight:700">Cancel</button><button id="frzo" style="flex:1;padding:12px;border:0;border-radius:14px;background:var(--t);color:#fff;font-weight:700">'+btn+'</button></div></div>';
+  document.body.appendChild(m);var i=m.querySelector('#frzp');setTimeout(function(){i.focus()},60);
+  m.querySelector('#frzc').onclick=function(){m.remove()};
+  function go(){var v=i.value.replace(/\D/g,''),r=cb(v);if(r){m.querySelector('#frze').textContent=r;i.value=''}else m.remove()}
+  m.querySelector('#frzo').onclick=go;i.onkeydown=function(e){if(e.key=='Enter')go()}}
+ $('#lfz').onclick=function(){fmodal('🔒 Freeze Learn','Set a secret PIN (4–6 digits). Students can use only Learn until you unfreeze. To unfreeze: triple-tap the tuition name at the top, then enter the PIN.','Freeze',function(v){if(v.length<4)return 'Enter at least 4 digits';ls(PK,hp(v));ls(FK,'1');lock();toast('Frozen 🔒')})};
+ window.lfzOn=function(){return frz};
+ window.lfzAsk=function(){fmodal('Unfreeze','Enter your PIN','Unfreeze',function(v){if(hp(v)!=lg(PK))return 'Wrong PIN';unlock();toast('Unfrozen')})};
+ addEventListener('popstate',function(){if(frz)trap()});
+ if(lg(FK)=='1'){draw();lock()}
+})();
 
 </script>
 <script>
@@ -1161,67 +1207,101 @@ function cells(m,rg){if(cache[mode])return cache[mode];var W=(m.lon[1]-m.lon[0])
  all.forEach(function(a,i){var poly=[[-50,-50],[W+50,-50],[W+50,H+50],[-50,H+50]];
   all.forEach(function(b,j){if(i==j||!poly.length)return;poly=clip(poly,b.x-a.x,b.y-a.y,b.x*b.x+b.y*b.y-a.x*a.x-a.y*a.y+a.w-b.w)});out.push({ri:a.ri,poly:poly})});
  return cache[mode]=out}
-function fillOf(ri){if(quiz&&quiz.done){if(ri==quiz.r)return '#16a34a';if(ri==quiz.j)return '#dc2626'}if(ri==selR)return '#f2b134';return 'hsl('+((ri*47)%360)+',55%,72%)'}
-function rp(ri,d){return el('path',{d:d,class:'rgp','data-r':ri,fill:fillOf(ri)})}
-function draw(){var m=M[mode],rg=RG(),cl=cells(m,rg),s=q('#mps'),W=(m.lon[1]-m.lon[0])*m.k*m.c,H=(m.lat[1]-m.lat[0])*m.k,fs=mode=='in'?6.5:8;
- s.setAttribute('viewBox','0 0 '+W.toFixed(0)+' '+H.toFixed(0));s.style.width=(100*z)+'%';s.innerHTML='';
- var df=el('defs',{}),cp=el('clipPath',{id:'mpclip'});
- if(mode=='tn'){cp.appendChild(el('path',{d:path(m,TN)}));cp.appendChild(el('path',{d:path(m,RM)}))}else cp.appendChild(el('path',{d:path(m,INDIA)}));
- df.appendChild(cp);s.appendChild(df);s.appendChild(el('path',{d:path(m,LK),class:'lk'}));
- var g=el('g',{'clip-path':'url(#mpclip)'});
- cl.forEach(function(c){if(!rg[c.ri].poly)g.appendChild(rp(c.ri,'M'+c.poly.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join('L')+'Z'))});s.appendChild(g);
- if(mode=='in')rg.forEach(function(r,ri){if(r.poly)s.appendChild(rp(ri,path(m,TN)))});
- s.appendChild(el('path',{d:path(m,mode=='tn'?TN:INDIA),class:'outl'}));if(mode=='tn')s.appendChild(el('path',{d:path(m,RM),class:'outl'}));
- m.sea.forEach(function(x){var c=P(m,x[2],x[1]);s.appendChild(el('text',{x:c[0],y:c[1],'text-anchor':'middle','font-size':fs+1,class:'sea'},x[0]))});
- if(lab==1&&view=='ex')rg.forEach(function(r){var sd=r.seeds[0],c=P(m,sd[1],sd[0]);s.appendChild(el('text',{x:c[0],y:c[1]+2,'text-anchor':'middle','font-size':fs,class:'rl'},r.n))});
- if(view=='ex')m.pl.forEach(function(p,i){var c=P(m,p[2],p[1]),gg=el('g',{class:'pt'+(sel==i?' on-pt':''),'data-i':i}),r=p[3]=='dist'?3.2:4.2;
-  gg.appendChild(el('circle',{cx:c[0],cy:c[1],r:mode=='tn'?r*1.15:r,fill:p[3]=='cap'?'#dc7a00':p[3]=='city'?'#7c3aed':'#0ea5a4'}));
-  gg.appendChild(el('circle',{cx:c[0],cy:c[1],r:9,class:'hit'}));
-  if(lab==2||sel==i)gg.appendChild(el('text',{x:c[0]+6,y:c[1]+3,'font-size':fs,class:'rl'},p[0].split(' (')[0]));s.appendChild(gg)});
- if(sel!=null&&view=='ex'){var p=m.pl[sel],c=P(m,p[2],p[1]);s.appendChild(el('circle',{cx:c[0],cy:c[1],r:5,class:'pulse'}))}}
+var map=null,gReg=null,gPt=null,gLab=null,tile=null,base='sat',opt={areas:true,names:false,pts:true},polys=[];
+var BASES={sat:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}','Imagery © Esri, Maxar, Earthstar Geographics'],
+ topo:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}','Map © Esri, HERE, Garmin, OpenStreetMap contributors'],
+ osm:['https://tile.openstreetmap.org/{z}/{x}/{y}.png','Map © OpenStreetMap contributors']};
+function toLL(m,x,y){return [m.lat[1]-y/m.k,m.lon[0]+x/(m.k*m.c)]}
+function ringLL(pts){return pts.map(function(p){return [p[1],p[0]]})}
+/* Sutherland–Hodgman: clip a polygon by a convex polygon */
+function shClip(subj,cp){var n=cp.length,ar=0,i,j;for(i=0;i<n;i++){var a=cp[i],b=cp[(i+1)%n];ar+=a[0]*b[1]-b[0]*a[1]}var sg=ar>0?1:-1,out=subj;
+ for(i=0;i<n&&out.length;i++){var A=cp[i],B=cp[(i+1)%n],inp=out;out=[];
+  var d=function(p){return sg*((B[0]-A[0])*(p[1]-A[1])-(B[1]-A[1])*(p[0]-A[0]))};
+  for(j=0;j<inp.length;j++){var P1=inp[j],P2=inp[(j+1)%inp.length],d1=d(P1),d2=d(P2);
+   if(d1>=0)out.push(P1);
+   if((d1>=0)!=(d2>=0)){var t=d1/(d1-d2);out.push([P1[0]+t*(P2[0]-P1[0]),P1[1]+t*(P2[1]-P1[1])])}}}
+ return out}
+function fillOf(ri){if(quiz&&quiz.done){if(ri==quiz.r)return '#16a34a';if(ri==quiz.j)return '#dc2626'}if(ri==selR)return '#f2b134';return 'hsl('+((ri*47)%360)+',65%,58%)'}
+function sty(ri){var done=quiz&&quiz.done,sl=ri==selR,op=(view=='ex'&&!opt.areas)?.01:.3;
+ if(done&&(ri==quiz.r||ri==quiz.j))op=.72;if(sl)op=.6;
+ return {fillColor:fillOf(ri),fillOpacity:op,color:sl?'#fff':'rgba(255,255,255,.7)',weight:sl?2.5:1}}
+function buildReg(){gReg.clearLayers();polys=[];var m=M[mode],rg=RG(),cl=cells(m,rg),outs=mode=='tn'?[TN,RM]:[INDIA],byR=rg.map(function(){return []});
+ var po=outs.map(function(o){return o.map(function(p){return P(m,p[0],p[1])})});
+ cl.forEach(function(c){if(rg[c.ri].poly)return;po.forEach(function(sub){var res=shClip(sub,c.poly);if(res.length>=3)byR[c.ri].push(res.map(function(p){return toLL(m,p[0],p[1])}))})});
+ rg.forEach(function(r,ri){if(r.poly)byR[ri].push(ringLL(TN));
+  if(!byR[ri].length){polys.push(null);return}
+  var pg=L.polygon(byR[ri].map(function(x){return [x]}),sty(ri));pg.on('click',function(e){L.DomEvent.stopPropagation(e);regTap(ri)});pg.addTo(gReg);polys.push(pg)})}
+function regTap(ri){if(view=='qz'){if(quiz&&!quiz.done)answer(ri);else{selR=ri;card(info(ri));draw()}return}pickR(ri)}
+function draw(){if(!map)return;var m=M[mode],rg=RG();polys.forEach(function(p,ri){if(p)p.setStyle(sty(ri))});
+ gPt.clearLayers();gLab.clearLayers();if(view!='ex')return;
+ if(opt.names)rg.forEach(function(r){var sd=r.seeds[0];if(mode=='in'&&!r.seeds.length)return;L.marker([sd[0],sd[1]],{interactive:false,icon:L.divIcon({className:'mq-rl',html:'<span>'+r.n+'</span>',iconSize:[0,0]})}).addTo(gLab)});
+ if(opt.pts)m.pl.forEach(function(p,i){var sl=sel==i,col=p[3]=='cap'?'#ffa21a':p[3]=='city'?'#a78bfa':'#2dd4bf',
+  mk=L.circleMarker([p[1],p[2]],{radius:sl?9:(p[3]=='dist'?5.5:6.5),fillColor:sl?'#ef4444':col,fillOpacity:1,color:'#fff',weight:sl?3:1.8,bubblingMouseEvents:false});
+  mk.on('click',function(e){L.DomEvent.stopPropagation(e);show(i)});
+  if(opt.names||sl)mk.bindTooltip(p[0].split(' (')[0],{permanent:true,direction:'right',offset:[8,0],className:'mq-tip'});
+  mk.addTo(gPt);if(sl)mk.bringToFront()})}
 function card(h,c){var i=q('#mpi');i.className='mp-card'+(c?' '+c:'');i.innerHTML=h}
 function info(ri){var r=RG()[ri],pl=M[mode].pl[r.pi];
  return mode=='in'?'<b>'+r.n+'</b><span>Capital: '+r.cap+'</span>'+(pl?'<span>Capital at '+pl[1].toFixed(2)+'° N, '+pl[2].toFixed(2)+'° E</span>':''):'<b>'+r.n+' district</b><span>Headquarters: '+r.cap+(r.note?' · '+r.note:'')+'</span>'}
-function scrollTo2(lat,lon){var m=M[mode],c=P(m,lon,lat),w=q('#mpv'),f=q('#mps').clientWidth/((m.lon[1]-m.lon[0])*m.k*m.c);w.scrollTo({left:c[0]*f-w.clientWidth/2,top:c[1]*f-w.clientHeight/2,behavior:'smooth'})}
+function fly(lat,lon){if(map)map.flyTo([lat,lon],mode=='in'?6:9,{duration:.8})}
 function show(i){var m=M[mode],p=m.pl[i],rg=RG();sel=i;selR=null;rg.forEach(function(r,j){if(selR==null&&r.pi==i)selR=j});
  card(selR!=null?info(selR):'<b>'+p[0]+'</b><span>'+(p[4]||'')+'</span><span>Latitude '+p[1].toFixed(2)+'° N · Longitude '+p[2].toFixed(2)+'° E</span>');
- q('#mpf').value=i;draw();scrollTo2(p[1],p[2])}
-function pickR(j){var r=RG()[j];selR=j;sel=r.pi;card(info(j));if(sel!=null)q('#mpf').value=sel;draw();scrollTo2(r.seeds[0][0],r.seeds[0][1])}
-function fill(){q('#mpf').innerHTML='<option value="">🔎 Find a place…</option>'+M[mode].pl.map(function(p,i){return '<option value="'+i+'">'+p[0]+'</option>'}).join('')}
-function ui(){var qv=view=='qz';R.querySelectorAll('.mp-tabs')[0].querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.m==mode)});
- R.querySelectorAll('#mpvw button').forEach(function(b){b.classList.toggle('on',b.dataset.v==view)});
- q('#mpf').style.display=qv?'none':'';q('#mpl').style.display=qv?'none':'';q('#mpn').style.display=qv?'':'none';
- q('#mpl').textContent='🏷️ '+['Names off','States','Capitals'][lab];if(mode=='tn')q('#mpl').textContent='🏷️ '+['Names off','Districts','HQ names'][lab];
- q('#mpx').textContent=full?'✕ Close':'⛶ Full';q('#mpm').textContent='☰ '+(mode=='in'?'India':'Tamil Nadu')+' · '+(view=='qz'?'Quiz':'Explore')+' ▾';q('.mpw').classList.toggle('full',full)}
+ draw();fly(p[1],p[2])}
+function pickR(j){var r=RG()[j];selR=j;sel=r.pi;card(info(j));draw();fly(r.seeds[0][0],r.seeds[0][1])}
+function ui(){var qv=view=='qz';R.querySelectorAll('#mqm button').forEach(function(b){b.classList.toggle('on',b.dataset.m==mode)});
+ R.querySelectorAll('#mqv button').forEach(function(b){b.classList.toggle('on',b.dataset.v==view)});
+ R.querySelectorAll('#mqb button').forEach(function(b){b.classList.toggle('on',b.dataset.b==base)});
+ q('#mqnx').hidden=!qv;q('#mqa').checked=opt.areas;q('#mqn').checked=opt.names;q('#mqp').checked=opt.pts;
+ q('#mqc').textContent=BASES[base][1]+' · Areas are approximate'}
 function intro(){if(view=='qz')card('<b>🎯 Quiz</b><span>Touch any area to see its name. Press Next to start questions. Score '+score[0]+' / '+score[1]+'</span>','q');
  else card(mode=='in'?'<b>India</b><span>Touch a state to see its name and capital. Orange dots are capitals, purple dots are big cities.</span>':'<b>Tamil Nadu</b><span>Touch a district to see its name and headquarters. Areas are approximate.</span>')}
-function setMode(x){mode=x;sel=null;selR=null;quiz=null;z=1;fill();ui();intro();draw();q('#mpv').scrollTo(0,0)}
-function ask(){var rg=RG(),j,r,t;do{j=Math.floor(Math.random()*rg.length);r=rg[j]}while(mode=='in'&&r.cap=='Chandigarh'&&Math.random()<.7&&false);
- t=mode=='in'&&r.cap!='Chandigarh'&&Math.random()<.5?'cap':'name';quiz={r:j,t:t};sel=null;selR=null;draw();
+function fitMode(anim){if(!map)return;map.invalidateSize();map.fitBounds(mode=='in'?[[6.5,68],[36,97.5]]:[[7.8,76.1],[13.7,80.5]],{paddingTopLeft:[8,70],paddingBottomRight:[8,190],animate:!!anim})}
+function setBase(b){base=b;if(tile&&map)map.removeLayer(tile);if(map){tile=L.tileLayer(BASES[b][0],{maxZoom:17,maxNativeZoom:17}).addTo(map);tile.bringToBack()}ui()}
+function setMode(x){mode=x;sel=null;selR=null;quiz=null;ui();intro();if(!map){initMap();return}buildReg();draw();fitMode(true)}
+function ask(){var rg=RG(),j=Math.floor(Math.random()*rg.length),r=rg[j],t=mode=='in'&&r.cap!='Chandigarh'&&Math.random()<.5?'cap':'name';quiz={r:j,t:t};sel=null;selR=null;draw();
  card('<b>'+(t=='cap'?'Tap the state whose capital is '+r.cap:'Tap '+(mode=='in'?'the state ':'the district ')+r.n)+'</b><span>Score '+score[0]+' / '+score[1]+'</span>','q')}
 function answer(j){var rg=RG(),ok=j==quiz.r,r=rg[quiz.r],t=rg[j];score[1]++;if(ok)score[0]++;quiz.done=true;quiz.j=j;draw();
  card('<b>'+(ok?'✅ Correct!':'❌ That is '+t.n)+'</b><span>'+(ok?r.n+' · '+r.cap:'Answer: '+r.n+' (green) · '+r.cap)+'</span><span>Score '+score[0]+' / '+score[1]+'</span>')}
-window.mpInit=function(root){R=root;full=true;view='ex';quiz=null;fill();
- R.querySelectorAll('.mp-tabs')[0].onclick=function(e){var b=e.target.closest('button');if(b)setMode(b.dataset.m)};
- q('#mpvw').onclick=function(e){var b=e.target.closest('button');if(!b)return;view=b.dataset.v;quiz=null;sel=null;selR=null;ui();intro();draw()};
- q('#mpf').onchange=function(){if(this.value!=='')show(+this.value)};
- q('#mpl').onclick=function(){lab=(lab+1)%3;ui();draw()};
- q('#mpz2').onclick=function(){z=Math.min(5,z+.5);draw()};q('#mpz1').onclick=function(){z=Math.max(1,z-.5);draw()};
- q('#mpx').onclick=function(){full=!full;ui()};q('#mpn').onclick=ask;
- q('#mpm').onclick=function(){var d=q('#mpd');d.hidden=!d.hidden};
- q('#mpd').addEventListener('click',function(e){if(e.target.closest('.mp-tabs button,#mpn'))q('#mpd').hidden=true});
- q('#mpf').addEventListener('change',function(){q('#mpd').hidden=true});
- q('#mps').addEventListener('click',function(e){var g=e.target.closest('.pt'),r=e.target.closest('[data-r]');
-  if(view=='qz'){if(!r)return;var j=+r.dataset.r;if(quiz&&!quiz.done)answer(j);else{selR=j;card(info(j));draw()}return}
-  if(g)show(+g.dataset.i);else if(r)pickR(+r.dataset.r)});
- setMode(mode)};
-window.mpHTML='<div class="mpw"><div class="mp-top"><div class="mp-bar"><button id="mpm">☰ Menu ▾</button><button id="mpx">✕ Close</button></div><div class="mp-drop" id="mpd" hidden><div class="mp-tabs"><button data-m="in">🇮🇳 India</button><button data-m="tn">Tamil Nadu</button></div><div class="mp-tabs" id="mpvw"><button data-v="ex">🔍 Explore</button><button data-v="qz">🎯 Quiz</button></div><div class="mp-row"><select id="mpf" aria-label="Find a place"></select></div><div class="mp-row"><button id="mpl">🏷️ Names</button><button id="mpz1">➖</button><button id="mpz2">➕</button><button id="mpn">⏭️ Next</button></div></div></div><div class="mp-card" id="mpi"></div><div class="mp-wrap" id="mpv"><svg id="mps" xmlns="'+NS+'"></svg></div><p class="mp-note">Areas are simplified and approximate, not exact borders. Capitals and cities use real latitude and longitude.</p></div>';
+function needLeaf(ok,bad){if(window.L){ok();return}
+ if(!document.getElementById('lfcss')){var l=document.createElement('link');l.id='lfcss';l.rel='stylesheet';l.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(l)}
+ var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';sc.onload=ok;sc.onerror=bad;document.head.appendChild(sc)}
+function initMap(){var root=R;
+ card('<b>🛰️ Loading satellite map…</b><span>Internet is needed for the satellite pictures.</span>','q');
+ needLeaf(function(){if(R!==root||map)return;
+  map=L.map(q('#mqmap'),{zoomControl:false,attributionControl:false,minZoom:4,maxZoom:17,zoomSnap:.5,maxBounds:[[-2,58],[44,108]],maxBoundsViscosity:.7});
+  L.control.zoom({position:'topright'}).addTo(map);
+  gReg=L.layerGroup().addTo(map);gPt=L.layerGroup().addTo(map);gLab=L.layerGroup().addTo(map);
+  setBase(base);buildReg();fitMode(false);setTimeout(function(){if(map)fitMode(false)},300);draw();intro()},
+ function(){if(R===root)card('<b>📡 Internet needed</b><span>The satellite map could not load. Connect to the internet, then tap India or Tamil Nadu to try again.</span>','q')})}
+function pan(id,on){var e=q(id);e.hidden=!on}
+function srch(){var v=q('#mqq').value.trim().toLowerCase(),o=q('#mqr'),h='';
+ if(!v){o.innerHTML='';return}
+ var rs=[];M[mode].pl.forEach(function(p,i){if(p[0].toLowerCase().indexOf(v)>=0)rs.push('<button data-sp="'+i+'">'+p[0].split(' (')[0]+'<small>'+(p[3]=='cap'?'Capital':p[3]=='city'?'City':'District')+'</small></button>')});
+ if(mode=='in')RG().forEach(function(r,j){if(r.n.toLowerCase().indexOf(v)>=0)rs.push('<button data-sr="'+j+'">'+r.n+'<small>State</small></button>')});
+ o.innerHTML=rs.slice(0,8).join('')||'<div class="mq-no">No place found</div>'}
+window.mpInit=function(root){if(map){try{map.remove()}catch(e){}}map=null;tile=null;R=root;view='ex';quiz=null;sel=null;selR=null;
+ q('#mqm').onclick=function(e){var b=e.target.closest('button');if(b)setMode(b.dataset.m)};
+ q('#mqv').onclick=function(e){var b=e.target.closest('button');if(!b)return;view=b.dataset.v;quiz=null;sel=null;selR=null;ui();intro();draw()};
+ q('#mqnx').onclick=ask;
+ q('#mqs').onclick=function(){var on=q('#mqsp').hidden;pan('#mqsp',on);pan('#mqlp',false);if(on)setTimeout(function(){q('#mqq').focus()},50)};
+ q('#mqly').onclick=function(){pan('#mqlp',q('#mqlp').hidden);pan('#mqsp',false)};
+ q('#mqq').oninput=srch;
+ q('#mqr').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.sp!=null)show(+b.dataset.sp);else if(b.dataset.sr!=null)pickR(+b.dataset.sr);pan('#mqsp',false);q('#mqq').value='';q('#mqr').innerHTML=''};
+ q('#mqb').onclick=function(e){var b=e.target.closest('button');if(b)setBase(b.dataset.b)};
+ q('#mqa').onchange=function(){opt.areas=this.checked;draw()};q('#mqn').onchange=function(){opt.names=this.checked;draw()};q('#mqp').onchange=function(){opt.pts=this.checked;draw()};
+ q('#mqx').onclick=function(){if(map){try{map.remove()}catch(e){}map=null}var t=document.querySelector('#lrs button[data-t="gk"]');if(t)t.click()};
+ ui();intro();initMap()};
+window.mpHTML='<div class="mqw"><div id="mqmap"></div>'+
+'<div class="mq-top"><button class="mq-fab" id="mqx" aria-label="Close map">✕</button><div class="mq-seg" id="mqm"><button data-m="in">🇮🇳 India</button><button data-m="tn">Tamil Nadu</button></div><button class="mq-fab" id="mqs" aria-label="Search">🔎</button><button class="mq-fab" id="mqly" aria-label="Map layers">🛰️</button></div>'+
+'<div class="mq-panel" id="mqsp" hidden><input id="mqq" type="search" placeholder="Search a place…" autocomplete="off"><div id="mqr"></div></div>'+
+'<div class="mq-panel mq-lyp" id="mqlp" hidden><h4>Map type</h4><div class="mq-seg2" id="mqb"><button data-b="sat">🛰️ Satellite</button><button data-b="topo">⛰️ Terrain</button><button data-b="osm">🗺️ Street</button></div><h4>Show on map</h4><label><input type="checkbox" id="mqa"> Colour areas</label><label><input type="checkbox" id="mqn"> Names</label><label><input type="checkbox" id="mqp"> Capitals &amp; cities</label></div>'+
+'<div class="mq-bot"><div class="mp-card" id="mpi"></div><div class="mq-row"><div class="mq-seg" id="mqv"><button data-v="ex">🔍 Explore</button><button data-v="qz">🎯 Quiz</button></div><button class="mq-next" id="mqnx" hidden>⏭️ Next</button></div><div class="mq-cr" id="mqc"></div></div></div>';
 })();
 </script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import{initializeFirestore,getFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,onSnapshot,writeBatch,terminate,clearIndexedDbPersistence}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import{initializeFirestore,getFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,onSnapshot,writeBatch,setDoc,deleteDoc,terminate,clearIndexedDbPersistence}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 window.cloudOk=true;
 var cfg={apiKey:"AIzaSyCsTcRlW8usAcsldnxMVOgW75bibwqLTFQ",authDomain:"gayu-8260d.firebaseapp.com",projectId:"gayu-8260d",storageBucket:"gayu-8260d.firebasestorage.app",messagingSenderId:"801423864153",appId:"1:801423864153:web:97deed7f5bd4203c9a1c48"};
 var app=initializeApp(cfg),auth=getAuth(app),db;
@@ -1283,7 +1363,24 @@ function listen(){
    if(applyRemote())window.all();
    if(!snap.metadata.hasPendingWrites)setStatus(navigator.onLine?'ok':'off')
   },function(err){if(my!=sess)return;showLoad('');lgm(err.code=='permission-denied'?'No permission. Please check the Firestore rules.':'Sync error: '+(err.code||err.message))}))});
+ /* photos (Memories + Mark sheets): one doc per photo, synced to every phone */
+ var pfirst=true;
+ unsubs.push(onSnapshot(collection(db,'users',uid,'photos'),function(snap){
+  if(my!=sess)return;
+  var chs=snap.docChanges(),ids={};snap.docs.forEach(function(d){ids[d.id]=1});
+  Promise.all(chs.map(function(ch){return ch.type=='removed'?window.pTx('readwrite',function(s){return s.delete(ch.doc.id)}):window.pTx('readwrite',function(s){return s.put(ch.doc.data())})})).then(function(){
+   if(chs.length){try{window.phRefresh();if(document.getElementById('phov').classList.contains('open'))window.phRender()}catch(e){}}
+   if(pfirst&&!snap.metadata.fromCache){pfirst=false;window.pAll().then(function(a){a.forEach(function(o){if(!ids[o.id])upPhoto(o)})})}
+  }).catch(function(){})
+ },function(err){if(my!=sess)return;setStatus('err');if(window.toast)window.toast(err.code=='permission-denied'?'Photos not syncing: allow "photos" in Firestore rules':'Photo sync error')}));
  setTimeout(function(){check(true)},7000)}
+async function fitPhoto(o){var d=o.img||'';if(d.length<=900000)return o;
+ var im=await new Promise(function(r,j){var i=new Image();i.onload=function(){r(i)};i.onerror=j;i.src=d});
+ var k=.8,out=d;for(var n=0;n<5&&out.length>900000;n++){var c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',.6);k*=.8}
+ var x=Object.assign({},o);x.img=out;return x}
+function upPhoto(o){if(!uid)return;fitPhoto(o).then(function(x){return setDoc(doc(db,'users',uid,'photos',x.id),clean(x))}).catch(function(e){console.error(e);setStatus('err')})}
+window.cloudPhoto=upPhoto;
+window.cloudPhotoDel=function(id){if(!uid)return;deleteDoc(doc(db,'users',uid,'photos',id)).catch(function(){})};
 /* ---- login / logout ---- */
 onAuthStateChanged(auth,function(u){
  if(u){uid=u.uid;showLoad('Loading your data…');listen()}
@@ -1296,7 +1393,7 @@ $('#lo').onclick=async function(){if(!confirm('Sign out? Your data stays safe in
  try{if(pushT){clearTimeout(pushT);await doPush()}}catch(e){}
  try{await signOut(auth)}catch(e){}
  try{await terminate(db);await clearIndexedDbPersistence(db)}catch(e){}
- try{localStorage.removeItem('gt_logo')}catch(e){}location.reload()};
+ try{localStorage.removeItem('gt_logo')}catch(e){}try{await window.pTx('readwrite',function(s){return s.clear()})}catch(e){}location.reload()};
 window.addEventListener('offline',function(){setStatus('off')});
 window.addEventListener('online',function(){if(ready)setStatus('ok')});
 </script>
@@ -1320,7 +1417,7 @@ window.addEventListener('online',function(){if(ready)setStatus('ok')});
  document.addEventListener('pointerup',function(e){
   if(!hit(e)||Math.abs(e.clientX-dx0)>16||Math.abs(e.clientY-dy0)>16)return;
   var now=Date.now();n=(now-last<650)?n+1:1;last=now;
-  if(n>=3){n=0;last=0;set(!on)}},true);
+  if(n>=3){n=0;last=0;if(window.lfzOn&&window.lfzOn())window.lfzAsk();else set(!on)}},true);
  function block(e){
   var h=hit(e),t=e.target;
   if(on){ if(inL(t)||(inH(t)&&h))return; e.preventDefault();e.stopImmediatePropagation();return }
