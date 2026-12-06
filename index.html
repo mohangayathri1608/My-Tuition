@@ -471,6 +471,18 @@ button.avb{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px rgba(14,165,164,.35)}
 .lite .bg{display:none}.lite .row,.lite .row.in{animation:none!important;box-shadow:none}.lite .hero::before{display:none}
 .lite *{text-shadow:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* attendance: whole row tinted + aligned columns */
+.row.p,.row.p.unp{background:linear-gradient(rgba(22,163,74,.16),rgba(22,163,74,.16)),var(--card)}
+.row.a,.row.a.unp{background:linear-gradient(rgba(220,38,38,.15),rgba(220,38,38,.15)),var(--card)}
+.row.h,.row.h.unp{background:linear-gradient(rgba(242,177,52,.2),rgba(242,177,52,.2)),var(--card)}
+.row.l,.row.l.unp{background:linear-gradient(rgba(217,119,6,.16),rgba(217,119,6,.16)),var(--card)}
+.row.picked,.row.picked.unp{background:linear-gradient(rgba(14,165,164,.16),rgba(14,165,164,.16)),var(--card)}
+.row .badge{flex:none;width:30px;display:flex;align-items:center;justify-content:center}
+.row .pay{flex:none;width:66px;text-align:center;padding-left:0;padding-right:0}
+.row .ib{flex:none}
+.row.fp{animation:fp .3s}.row.fa{animation:fa .3s}
+@keyframes fa{50%{box-shadow:0 0 0 4px rgba(220,38,38,.25)}}
 </style></head><body>
 <div class="lg" id="lg"><div class="lgc"><div class="logo">G</div><h2>Gayatri Tuition Center</h2><p id="lgp"></p>
 <form id="lgf" style="display:none"><input type="email" id="lge" placeholder="Email" autocomplete="username" required><input type="password" id="lgw" placeholder="Password" autocomplete="current-password" required><button class="lgb" type="submit">Sign in</button><button class="lgr" type="button" id="lgr">Forgot password?</button></form>
@@ -592,15 +604,15 @@ function bind(){document.querySelectorAll('.row[data-id]').forEach(r=>{
  var x0=0,dx=0,dn=false,last=0,tm;
  r.onpointerdown=e=>{if(sel||e.target.closest('button'))return;dn=true;x0=e.clientX;dx=0;r.style.transition='none'};
  r.onpointermove=e=>{if(!dn)return;dx=Math.max(-140,Math.min(140,e.clientX-x0));r.style.transform='translateX('+dx+'px)'};
- var end=()=>{if(!dn)return;dn=false;r.style.transition='transform .5s cubic-bezier(.2,1.5,.4,1),border-color .4s';r.style.transform='';var id=r.dataset.id;
+ var end=()=>{if(!dn)return;dn=false;r.style.transition='transform .35s cubic-bezier(.2,1.2,.4,1),border-color .2s,background .2s';r.style.transform='';var id=r.dataset.id;
   if(dx>60){mark(id,cur(id)=='a'?'':'a');return}
   if(dx<-60){mark(id,cur(id)=='p'?'':'p');return}
   if(Math.abs(dx)<15){var n=Date.now();if(n-last<350){last=0;mark(id,cur(id)=='h'?'':'h')}else{last=n}}};
  r.onclick=()=>{if(sel)tsel(r.dataset.id)};r.onpointerup=end;r.onpointercancel=()=>{dn=false;r.style.transform=''};r.onpointerleave=()=>{if(dn&&Math.abs(dx)>8)end()}})}
 function cur(id){return (A[ADt()]||{})[id]}
-function mark(id,v){var t=ADt();if(H[t]){toast('This day is marked as holiday');return}A[t]=A[t]||{};if(v)A[t][id]=v;else delete A[t][id];sv();var r=document.querySelector('.row[data-id="'+id+'"]');
+function mark(id,v){var t=ADt();if(H[t]){toast('This day is marked as holiday');return}A[t]=A[t]||{};if(v)A[t][id]=v;else delete A[t][id];var r=document.querySelector('.row[data-id="'+id+'"]');
  r.classList.remove('p','a','l','h','fp','fa');void r.offsetWidth;if(v)r.classList.add(v);if(v=='p')r.classList.add('fp');if(v=='a')r.classList.add('fa');
- var b=r.querySelector('.badge');b.innerHTML=bdg(v);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');stats();rep();rdUI()}
+ var b=r.querySelector('.badge');b.innerHTML=bdg(v);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');setTimeout(function(){sv();stats();rep();rdUI()},0)}
 /* images */
 function wrap(c,t,x,y,w,lh){var ln='';t.split(' ').forEach(function(wd){var tt=ln+wd+' ';if(c.measureText(tt).width>w&&ln){c.fillText(ln.trim(),x,y);ln=wd+' ';y+=lh}else ln=tt});c.fillText(ln.trim(),x,y);return y+lh}
 function grad(c,x,y,w,h,r){var g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'#12355b');g.addColorStop(1,'#0ea5a4');c.fillStyle=g;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
