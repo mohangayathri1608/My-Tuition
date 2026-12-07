@@ -556,6 +556,23 @@ button.avb{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px rgba(14,165,164,.35)}
 .mpw{position:relative}.mp-top{position:relative;z-index:6}.mp-bar{display:flex;gap:8px;margin:6px 0}.mp-bar button{padding:11px 14px;border:2px solid var(--ln);border-radius:14px;background:var(--card);color:var(--tx);font-weight:700;font-size:15px}.mp-bar #mpm{flex:1;text-align:left;border-color:var(--t)}.mp-drop{position:absolute;left:0;right:0;top:100%;background:var(--card);border:2px solid var(--ln);border-radius:16px;padding:4px 10px;box-shadow:0 10px 30px rgba(0,0,0,.35);max-height:70vh;overflow:auto}.mp-drop[hidden]{display:none}
 .mpw.full{position:fixed;inset:0;z-index:99999;background:var(--bg);padding:calc(8px + env(safe-area-inset-top,0px)) 10px calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;overflow:auto}
 .mpw.full .mp-wrap{flex:1;max-height:none;min-height:240px}.mpw.full .mp-note{display:none}
+
+/* bigger student name */
+.row .nm{flex:1 1 0;min-width:0}
+.row .nm b{font-size:16px;line-height:1.25;white-space:normal;overflow:visible;text-overflow:clip;word-break:break-word}
+.row .nm span.fl{white-space:normal;flex-wrap:wrap;row-gap:2px}
+.row .pay{flex:none}
+
+
+
+/* Add + both-batches icons on one line, same size */
+.midw{display:flex;align-items:center;gap:8px;flex:none}
+.tabs .bothB.on{box-shadow:0 0 0 4px rgba(14,165,164,.35),0 8px 20px rgba(14,165,164,.45)}
+
+/* keep both icons small, on one line */
+.midw{gap:6px}
+.midw .add{width:34px;height:34px;flex:none}
+.midw .add svg{width:17px;height:17px;stroke-width:2.4}
 </style></head><body>
 <div class="lg" id="lg"><div class="lgc"><div class="logo">G</div><h2>Gayatri Tuition Center</h2><p id="lgp"></p>
 <form id="lgf" style="display:none"><input type="email" id="lge" placeholder="Email" autocomplete="username" required><input type="password" id="lgw" placeholder="Password" autocomplete="current-password" required><button class="lgb" type="submit">Sign in</button><button class="lgr" type="button" id="lgr">Forgot password?</button></form>
@@ -571,7 +588,7 @@ button.avb{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px rgba(14,165,164,.35)}
 <div class="fw" id="hw"><div><div class="dash"><div class="dh"><span id="dt"></span><div style="display:flex;gap:8px;align-items:center"><em>Overview</em></div></div><div class="dr"><div class="dm"><div class="ring"><svg viewBox="0 0 80 80"><circle class="bk" cx="40" cy="40" r="34"/><circle class="fg" id="r1" cx="40" cy="40" r="34"/></svg><b id="p1">0%</b></div><span>Attendance<small>this month</small></span></div><div class="dm"><div class="ring"><svg viewBox="0 0 80 80"><circle class="bk" cx="40" cy="40" r="34"/><circle class="fg" id="r2" cx="40" cy="40" r="34"/></svg><b id="p2">0%</b></div><span id="l2">Fees this month</span><div class="cuw" id="cuw"></div></div></div><div class="dt4"><div class="tl"><i style="background:rgba(94,234,212,.28)">👥</i><div><b id="c1">0</b><span>Students</span></div></div><div class="tl"><i style="background:rgba(248,113,113,.3)">⏳</i><div><b id="c4">0</b><span>Pending</span></div></div></div></div></div></div>
 
 <div class="db"><button id="dp" aria-label="Previous day"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><label id="dlb"><span id="dl"></span><input type="date" id="dpk"></label><button id="dn" aria-label="Next day"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
-<div class="tabs" id="tabs"><button id="tb1" data-b="1">📚 Batch 1</button><button class="add" id="ad" aria-label="New student" title="New student"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></button><button id="tb2" data-b="2">📚 Batch 2</button></div>
+<div class="tabs" id="tabs"><button id="tb1" data-b="1">📚 Batch 1</button><div class="midw"><button class="add" id="ad" aria-label="New student" title="New student"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></button><button class="add bothB" id="bothBtn" type="button" title="View both batches" aria-label="View both batches"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></button></div><button id="tb2" data-b="2">📚 Batch 2</button></div>
 <button class="hol" id="hol">🏖️</button>
 <div class="sec"><h3>Students</h3><div class="tb" style="display:flex;gap:6px;align-items:center"><div class="sr" id="sr"><button id="lens" aria-label="Search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button><input id="q" placeholder="Search"></div><button class="ib" id="sl" title="Select students"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></button><button class="ib" id="gbt" title="Gift box"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 01-2 2H7a2 2 0 01-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 010-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 010 5"/></svg></button><button class="ib" id="lfb" title="Left students" style="display:none;position:relative"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></button></div></div>
 <div class="fw" id="fw"><div><div class="fm cp">
@@ -642,12 +659,13 @@ function stats(){logoUI();var m=nowM(),pd=0,col=0,tot=0,P=0,Ab=0;Object.keys(A).
  $('#dt').textContent=new Date().toLocaleDateString('en',{weekday:'long',day:'numeric',month:'short'})}
 function tabsUI(){var fls=fl();[1,2].forEach(function(b){var n=fls.filter(function(s){return (s.batch||1)==b}).length,t=$('#tb'+b),dd=A[ADt()]||{},P=0,X=0,Y=0;S.forEach(function(s){if((s.batch||1)!=b)return;if(dd[s.id]=='p')P++;else if(dd[s.id]=='a')X++;else if(dd[s.id]=='h')Y++});t.innerHTML='<span class="ts"><span class="st p"><b>'+P+'</b></span><span class="bb">B'+b+'</span><span class="st a"><b>'+X+'</b></span></span><span class="tf">'+(H[ADt()]?ic('sun')+' Holiday':n+(n==1?' student':' students')+(Y?' · '+ic('sun')+Y:''))+'</span>';t.classList.toggle('on',ab==b)});}
 function fl(){var m=nowM();return S.filter(s=>s.name.toLowerCase().includes(q.toLowerCase())&&(flt=='all'||(flt=='paid')==!!(s.paid&&s.paid[m]))).sort(byN)}
+var bothB=false;
 function lst(){var d=A[ADt()]||{},m=nowM(),i=0,h='';
  var fls=fl(),rowH=function(s){var st=d[s.id],pd=s.paid&&s.paid[m];
   return '<div class="row '+(first?'in ':'')+(st||'')+(pd?'':' unp')+(H[ADt()]?' hd':'')+(sel&&ss[s.id]?' picked':'')+'" data-id="'+s.id+'" style="animation-delay:'+(i++*.07)+'s">'+(sel?'<span class="ck">'+(ss[s.id]?'☑️':'⬜')+'</span>':'')+avb(s)+'<div class="nm"><b>'+esc(s.name)+'</b><span class="fl"><i class="fa">'+(HD.f?'₹•••':'₹'+s.fee)+' /M</i>'+(pd?pmTag(pd).replace('@',s.id):'<em class="pn">⏳ Pending</em>')+'</span></div><span class="badge">'+(H[ADt()]?'🏖️':bdg(st))+'</span>'+(pd?'<button class="pay ok" data-r="'+s.id+'">✔ Paid</button>':'<button class="pay" data-p="'+s.id+'">₹ Pay</button>')+'<button class="ib" data-e="'+s.id+'">✏️</button></div>'};
- var showB=(q||sel)?[1,2]:(ab?[ab]:[]);
+ var showB=(q||sel||bothB)?[1,2]:(ab?[ab]:[]);
  showB.forEach(function(b){var g=fls.filter(function(s){return (s.batch||1)==b});
-  if(q||sel)h+='<div class="sec bh" data-b="'+b+'" style="margin:10px 0 8px"><h3>📚 Batch '+b+' ('+g.length+')</h3>'+(sel?'<span class="sa" data-sa="'+b+'">Select all</span>':'')+'</div>';
+  if(q||sel||bothB)h+='<div class="sec bh" data-b="'+b+'" style="margin:10px 0 8px"><h3>📚 Batch '+b+' ('+g.length+')</h3>'+(sel?'<span class="sa" data-sa="'+b+'">Select all</span>':'')+'</div>';
   if(!g.length&&!q)h+='<div class="em"><div>📚</div>No students in Batch '+b+'</div>';
   g.forEach(function(s){h+=rowH(s)})});
  if(!ab&&!q&&!sel)h+=phCards();
@@ -1422,6 +1440,15 @@ $('#lo').onclick=async function(){if(!confirm('Sign out? Your data stays safe in
  try{localStorage.removeItem('gt_logo')}catch(e){}try{await window.pTx('readwrite',function(s){return s.clear()})}catch(e){}location.reload()};
 window.addEventListener('offline',function(){setStatus('off')});
 window.addEventListener('online',function(){if(ready)setStatus('ok')});
+</script>
+
+<script>
+/* view both batches at once (icon under Add new student) */
+$('#bothBtn').onclick=function(){bothB=!bothB;this.classList.toggle('on',bothB);all()};
+/* tapping a batch tab goes back to single-batch view */
+document.getElementById('tabs').addEventListener('click',function(e){
+ if(bothB&&e.target.closest('button[data-b]')){bothB=false;$('#bothBtn').classList.remove('on')}
+},true);
 </script>
 <script>
 /* Hidden freeze: triple-tap the tuition name to freeze/unfreeze. No visible control.
