@@ -576,17 +576,21 @@ button.avb{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px rgba(14,165,164,.35)}
 .midw .add{width:34px;height:34px;flex:none}
 .midw .add svg{width:17px;height:17px;stroke-width:2.4}
 </style><style id="theme-css">
-*{font-family:var(--tf)!important;letter-spacing:.02em}
 :root{--tf:"Brittany Signature","Segoe Script","Lucida Handwriting","Apple Chancery","Snell Roundhand",cursive}
-body,header,.fm,.row,.hero,.btns button,.add,.sr{transition:background-color .5s,color .5s,border-color .5s}
-.hero{background:linear-gradient(120deg,var(--n),var(--t),var(--n))!important;background-size:300% 300%!important;color:var(--hx)!important}
-.logo{color:var(--hx)!important}
-.btns .go{color:#fff!important}
-#thBtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:54px;height:54px;border-radius:50%;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;padding:0;transition:transform .3s}
+html.tm *{font-family:var(--tf)!important;letter-spacing:.02em}
+html.tm body,html.tm header,html.tm .fm,html.tm .row,html.tm .hero,html.tm .btns button,html.tm .add,html.tm .sr{transition:background-color .5s,color .5s,border-color .5s}
+html.tm .hero{background:linear-gradient(120deg,var(--n),var(--t),var(--n))!important;background-size:300% 300%!important;color:var(--hx)!important}
+html.tm .logo{color:var(--hx)!important}
+html.tm .btns .go{color:#fff!important}
+#thBtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:54px;height:54px;border-radius:50%;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;padding:0;transition:transform .3s,opacity .3s}
 #thBtn:active{transform:scale(.88)}
 #thBtn::after{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--cur,#14B8A6);border:2px solid #fff}
-#thBtn{position:fixed}
-#thLb{position:fixed;right:80px;bottom:30px;z-index:50;background:var(--card);color:var(--tx);padding:6px 12px;border-radius:12px;font-size:14px;box-shadow:var(--sh);opacity:0;transition:opacity .35s;pointer-events:none}
+#thBtn.off{opacity:.55}
+#thSw{position:fixed;right:80px;bottom:calc(30px + env(safe-area-inset-bottom,0px));z-index:50;width:52px;height:30px;border-radius:999px;border:0;background:#9aa3ad;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer;padding:0;transition:background .3s}
+#thSw span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .3s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+#thSw.on{background:linear-gradient(135deg,#0B3D3B,#14B8A6)}
+#thSw.on span{transform:translateX(22px)}
+#thLb{position:fixed;right:16px;bottom:78px;z-index:50;background:var(--card,#fff);color:var(--tx,#0f2238);padding:6px 12px;border-radius:12px;font-size:14px;box-shadow:0 3px 12px rgba(0,0,0,.2);opacity:0;transition:opacity .35s;pointer-events:none;white-space:nowrap}
 #thLb.on{opacity:1}
 </style>
 </head><body>
@@ -1708,27 +1712,48 @@ var T=[
 ];
 var all=[];T.forEach(function(t){all=all.concat(t.c)});
 var step=360/all.length,stops=all.map(function(c,k){return c+' '+(k*step)+'deg '+((k+1)*step)+'deg'});
-var root=document.documentElement,i=-1;
+var root=document.documentElement,i=0,on=false,timer;
+var KEYS=['--bg','--card','--tx','--mu','--n','--t','--g','--ln','--hx','--sh','--cur','color-scheme'];
+
 var btn=document.createElement('button');btn.id='thBtn';btn.type='button';
 btn.style.background='conic-gradient('+stops.join(',')+')';
-btn.setAttribute('aria-label','Change theme');
+var sw=document.createElement('button');sw.id='thSw';sw.type='button';sw.setAttribute('role','switch');sw.title='Theme on / off';sw.innerHTML='<span></span>';
 var lb=document.createElement('div');lb.id='thLb';
-document.body.appendChild(btn);document.body.appendChild(lb);
-var timer;
+document.body.appendChild(sw);document.body.appendChild(btn);document.body.appendChild(lb);
+
+function show(text){lb.textContent=text;lb.classList.add('on');clearTimeout(timer);timer=setTimeout(function(){lb.classList.remove('on')},1400)}
 function apply(t){
  var v={'--bg':t.bg,'--card':t.card,'--tx':t.tx,'--mu':t.mu,'--n':t.n,'--t':t.t,'--g':t.g,'--ln':t.ln,'--hx':t.hx,'--sh':'0 3px 12px '+t.sh};
  for(var k in v)root.style.setProperty(k,v[k]);
  root.style.colorScheme=t.dark?'dark':'light';
  root.style.setProperty('--cur',t.t);
- document.querySelector('meta[name=theme-color]')&&document.querySelector('meta[name=theme-color]').setAttribute('content',t.bg);
+ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t.bg);
  btn.title=t.n;btn.setAttribute('aria-label','Theme: '+t.n+'. Tap to change');
- lb.textContent=t.n;lb.classList.add('on');clearTimeout(timer);timer=setTimeout(function(){lb.classList.remove('on')},1400);
 }
+function clear(){
+ KEYS.forEach(function(k){root.style.removeProperty(k)});
+ var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content','#eef3f9');
+ btn.title='Theme off';btn.setAttribute('aria-label','Theme off. Turn on the switch to use themes');
+}
+function save(){try{localStorage.setItem('gt_theme',JSON.stringify({on:on,i:i}))}catch(e){}}
+function setOn(v,quiet){
+ on=v;
+ root.classList.toggle('tm',on);
+ sw.classList.toggle('on',on);sw.setAttribute('aria-checked',on);
+ btn.classList.toggle('off',!on);
+ if(on)apply(T[i]);else clear();
+ save();
+ if(!quiet)show(on?'Theme: '+T[i].n:'Original theme');
+}
+sw.addEventListener('click',function(){setOn(!on)});
 btn.addEventListener('click',function(){
- i=(i+1)%T.length;apply(T[i]);
+ if(!on){setOn(true);return}
+ i=(i+1)%T.length;apply(T[i]);save();show(T[i].n);
  if(btn.animate)btn.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:500,easing:'ease-out'});
 });
-apply(T[0]);i=0;
+var saved=null;try{saved=JSON.parse(localStorage.getItem('gt_theme')||'null')}catch(e){}
+if(saved&&typeof saved.i==='number'&&saved.i>=0&&saved.i<T.length)i=saved.i;
+setOn(!!(saved&&saved.on),true);
 })();
 </script>
 <script id='open-dash'>
