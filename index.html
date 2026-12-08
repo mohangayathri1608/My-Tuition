@@ -577,20 +577,26 @@ button.avb{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px rgba(14,165,164,.35)}
 .midw .add svg{width:17px;height:17px;stroke-width:2.4}
 </style><style id="theme-css">
 :root{--tf:"Brittany Signature","Segoe Script","Lucida Handwriting","Apple Chancery","Snell Roundhand",cursive}
-html.tm *{font-family:var(--tf)!important;letter-spacing:.02em}
+html.ft *{font-family:var(--tf)!important;letter-spacing:.02em}
 html.tm body,html.tm header,html.tm .fm,html.tm .row,html.tm .hero,html.tm .btns button,html.tm .add,html.tm .sr{transition:background-color .5s,color .5s,border-color .5s}
 html.tm .hero{background:linear-gradient(120deg,var(--n),var(--t),var(--n))!important;background-size:300% 300%!important;color:var(--hx)!important}
 html.tm .logo{color:var(--hx)!important}
 html.tm .btns .go{color:#fff!important}
-#thBtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:54px;height:54px;border-radius:50%;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;padding:0;transition:transform .3s,opacity .3s}
+#lgp2,#ex{display:none!important}
+html:not(.thOn) #thBtn,html:not(.thOn) #thPanel{display:none!important}
+#thBtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;width:54px;height:54px;border-radius:50%;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;padding:0;transition:transform .3s,opacity .3s}
 #thBtn:active{transform:scale(.88)}
 #thBtn::after{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--cur,#14B8A6);border:2px solid #fff}
-#thBtn.off{opacity:.55}
-#thSw{position:fixed;right:80px;bottom:calc(30px + env(safe-area-inset-bottom,0px));z-index:50;width:52px;height:30px;border-radius:999px;border:0;background:#9aa3ad;box-shadow:0 4px 12px rgba(0,0,0,.25);cursor:pointer;padding:0;transition:background .3s}
-#thSw span{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .3s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
-#thSw.on{background:linear-gradient(135deg,#0B3D3B,#14B8A6)}
-#thSw.on span{transform:translateX(22px)}
-#thLb{position:fixed;right:16px;bottom:78px;z-index:50;background:var(--card,#fff);color:var(--tx,#0f2238);padding:6px 12px;border-radius:12px;font-size:14px;box-shadow:0 3px 12px rgba(0,0,0,.2);opacity:0;transition:opacity .35s;pointer-events:none;white-space:nowrap}
+#thBtn.off{opacity:.6}
+#thPanel{position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom,0px));z-index:70;display:none;flex-direction:column;align-items:flex-end;gap:10px;font-family:system-ui,-apple-system,sans-serif}
+#thPanel.open{display:flex}
+.thRow{display:flex;align-items:center;gap:10px;background:var(--card,#fff);color:var(--tx,#0f2238);padding:6px 8px 6px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.22);font-size:14px;font-weight:600;font-family:system-ui,-apple-system,sans-serif}
+.thSw{position:relative;width:48px;height:28px;border-radius:999px;border:0;background:#9aa3ad;cursor:pointer;padding:0;transition:background .3s;flex:none}
+.thSw span{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .3s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.thSw.on{background:linear-gradient(135deg,#0B3D3B,#14B8A6)}
+.thSw.on span{transform:translateX(20px)}
+.thNext{border:0;border-radius:999px;padding:9px 16px;background:linear-gradient(135deg,#0B3D3B,#14B8A6);color:#fff;font-weight:700;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.22);cursor:pointer;font-family:system-ui,-apple-system,sans-serif}
+#thLb{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;background:var(--card,#fff);color:var(--tx,#0f2238);padding:6px 12px;border-radius:12px;font-size:14px;box-shadow:0 3px 12px rgba(0,0,0,.2);opacity:0;transition:opacity .35s;pointer-events:none;white-space:nowrap;font-family:system-ui,-apple-system,sans-serif}
 #thLb.on{opacity:1}
 </style>
 </head><body>
@@ -629,7 +635,7 @@ html.tm .btns .go{color:#fff!important}
 <div class="gw" id="gw"></div>
 </div></div></div>
 <span id="rm" hidden></span>
-<div class="tl2" id="tl2"><button class="tlt" id="tlt" aria-label="Tools" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button><div class="tlw"><div><div class="tg"><button class="ab" id="bj"><i>🖼️</i><span>Report</span></button><button class="ab" id="ex"><i>📤</i><span>Share</span></button><button class="ab" id="dw"><i>📥</i><span>Backup</span></button><button class="ab" id="im"><i>⬇️</i><span>Import</span></button><button class="ab" id="lgp2"><i>📷</i><span>Photo</span></button><button class="ab" id="lrn"><i>🎓</i><span>Learn</span></button><button class="ab" id="ccb"><i>🧮</i><span id="ccl">Calculator</span></button><button class="ab out" id="lo"><i>🚪</i><span>Sign out</span></button></div></div></div></div>
+<div class="tl2" id="tl2"><button class="tlt" id="tlt" aria-label="Tools" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button><div class="tlw"><div><div class="tg"><button class="ab" id="bj"><i>🖼️</i><span>Report</span></button><button class="ab" id="ex"><i>📤</i><span>Share</span></button><button class="ab" id="dw"><i>📥</i><span>Backup</span></button><button class="ab" id="im"><i>⬇️</i><span>Import</span></button><button class="ab" id="lgp2"><i>📷</i><span>Photo</span></button><button class="ab" id="lrn"><i>🎓</i><span>Learn</span></button><button class="ab" id="ccb"><i>🧮</i><span id="ccl">Calculator</span></button><button class="ab" id="thTg"><i>🎨</i><span id="thTgl">Themes: Off</span></button><button class="ab out" id="lo"><i>🚪</i><span>Sign out</span></button></div></div></div></div>
 <input type="file" id="lgfile" accept="image/*" hidden>
 <input type="file" id="imf" accept=".json,application/json" hidden>
 </div>
@@ -1712,48 +1718,56 @@ var T=[
 ];
 var all=[];T.forEach(function(t){all=all.concat(t.c)});
 var step=360/all.length,stops=all.map(function(c,k){return c+' '+(k*step)+'deg '+((k+1)*step)+'deg'});
-var root=document.documentElement,i=0,on=false,timer;
+var root=document.documentElement,i=0,en=false,open=false,col=false,fnt=false,timer;
 var KEYS=['--bg','--card','--tx','--mu','--n','--t','--g','--ln','--hx','--sh','--cur','color-scheme'];
 
-var btn=document.createElement('button');btn.id='thBtn';btn.type='button';
-btn.style.background='conic-gradient('+stops.join(',')+')';
-var sw=document.createElement('button');sw.id='thSw';sw.type='button';sw.setAttribute('role','switch');sw.title='Theme on / off';sw.innerHTML='<span></span>';
+var btn=document.createElement('button');btn.id='thBtn';btn.type='button';btn.style.background='conic-gradient('+stops.join(',')+')';btn.setAttribute('aria-label','Theme options');
+var panel=document.createElement('div');panel.id='thPanel';
+panel.innerHTML='<div class="thRow"><span>Theme colors</span><button class="thSw" id="thSwC" type="button" role="switch" aria-checked="false"><span></span></button></div>'+
+ '<div class="thRow"><span>Stylish text</span><button class="thSw" id="thSwF" type="button" role="switch" aria-checked="false"><span></span></button></div>'+
+ '<button class="thNext" id="thNx" type="button">Next theme</button>';
 var lb=document.createElement('div');lb.id='thLb';
-document.body.appendChild(sw);document.body.appendChild(btn);document.body.appendChild(lb);
+document.body.appendChild(btn);document.body.appendChild(panel);document.body.appendChild(lb);
+var swC=document.getElementById('thSwC'),swF=document.getElementById('thSwF');
+var menuBtn=document.getElementById('thTg'),menuLb=document.getElementById('thTgl');
 
 function show(text){lb.textContent=text;lb.classList.add('on');clearTimeout(timer);timer=setTimeout(function(){lb.classList.remove('on')},1400)}
+function paintMeta(c){var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',c)}
 function apply(t){
  var v={'--bg':t.bg,'--card':t.card,'--tx':t.tx,'--mu':t.mu,'--n':t.n,'--t':t.t,'--g':t.g,'--ln':t.ln,'--hx':t.hx,'--sh':'0 3px 12px '+t.sh};
  for(var k in v)root.style.setProperty(k,v[k]);
  root.style.colorScheme=t.dark?'dark':'light';
  root.style.setProperty('--cur',t.t);
- var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',t.bg);
- btn.title=t.n;btn.setAttribute('aria-label','Theme: '+t.n+'. Tap to change');
+ paintMeta(t.bg);
 }
-function clear(){
- KEYS.forEach(function(k){root.style.removeProperty(k)});
- var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content','#eef3f9');
- btn.title='Theme off';btn.setAttribute('aria-label','Theme off. Turn on the switch to use themes');
-}
-function save(){try{localStorage.setItem('gt_theme',JSON.stringify({on:on,i:i}))}catch(e){}}
-function setOn(v,quiet){
- on=v;
- root.classList.toggle('tm',on);
- sw.classList.toggle('on',on);sw.setAttribute('aria-checked',on);
- btn.classList.toggle('off',!on);
- if(on)apply(T[i]);else clear();
+function clear(){KEYS.forEach(function(k){root.style.removeProperty(k)});paintMeta('#eef3f9')}
+function save(){try{localStorage.setItem('gt_theme3',JSON.stringify({en:en,c:col,f:fnt,i:i}))}catch(e){}}
+function render(){
+ root.classList.toggle('thOn',en);
+ root.classList.toggle('tm',en&&col);
+ root.classList.toggle('ft',en&&fnt);
+ panel.classList.toggle('open',en&&open);
+ swC.classList.toggle('on',col);swC.setAttribute('aria-checked',col);
+ swF.classList.toggle('on',fnt);swF.setAttribute('aria-checked',fnt);
+ btn.classList.toggle('off',!col);
+ if(en&&col)apply(T[i]);else clear();
+ if(menuLb){menuLb.textContent='Themes: '+(en?'On':'Off')}
+ if(menuBtn)menuBtn.classList.toggle('on',en);
  save();
- if(!quiet)show(on?'Theme: '+T[i].n:'Original theme');
 }
-sw.addEventListener('click',function(){setOn(!on)});
-btn.addEventListener('click',function(){
- if(!on){setOn(true);return}
- i=(i+1)%T.length;apply(T[i]);save();show(T[i].n);
+if(menuBtn)menuBtn.addEventListener('click',function(){
+ en=!en;if(!en){open=false;col=false;fnt=false}render();show(en?'Theme options on':'Themes off');
+});
+btn.addEventListener('click',function(){open=!open;render()});
+swC.addEventListener('click',function(){col=!col;render();show(col?'Theme: '+T[i].n:'Default theme')});
+swF.addEventListener('click',function(){fnt=!fnt;render();show(fnt?'Stylish text on':'Default text')});
+document.getElementById('thNx').addEventListener('click',function(){
+ col=true;i=(i+1)%T.length;render();show(T[i].n);
  if(btn.animate)btn.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:500,easing:'ease-out'});
 });
-var saved=null;try{saved=JSON.parse(localStorage.getItem('gt_theme')||'null')}catch(e){}
-if(saved&&typeof saved.i==='number'&&saved.i>=0&&saved.i<T.length)i=saved.i;
-setOn(!!(saved&&saved.on),true);
+var saved=null;try{saved=JSON.parse(localStorage.getItem('gt_theme3')||'null')}catch(e){}
+if(saved){en=!!saved.en;col=!!saved.c;fnt=!!saved.f;if(typeof saved.i==='number'&&saved.i>=0&&saved.i<T.length)i=saved.i}
+render();
 })();
 </script>
 <script id='open-dash'>
@@ -1764,17 +1778,6 @@ setOn(!!(saved&&saved.on),true);
   var hw=document.getElementById('hw'),inf=document.getElementById('inf');
   if(hw&&inf&&!hw.classList.contains('open')&&!(window.HD&&HD.f)){inf.click();}
   if((hw&&hw.classList.contains('open'))||(window.HD&&HD.f)||tries>60)clearInterval(t);
- },250);
-})();
-</script>
-<script id='open-learn'>
-(function(){
- var tries=0;
- var t=setInterval(function(){
-  tries++;
-  var lrn=document.getElementById('lrn'),ov=document.getElementById('lrnv');
-  if(lrn&&!(ov&&ov.classList.contains('open'))){lrn.click();}
-  if((ov&&ov.classList.contains('open'))||tries>60)clearInterval(t);
  },250);
 })();
 </script>
