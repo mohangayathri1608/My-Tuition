@@ -575,7 +575,21 @@ button.avb{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px rgba(14,165,164,.35)}
 .midw{gap:6px}
 .midw .add{width:34px;height:34px;flex:none}
 .midw .add svg{width:17px;height:17px;stroke-width:2.4}
-</style></head><body>
+</style><style id="theme-css">
+*{font-family:var(--tf)!important;letter-spacing:.02em}
+:root{--tf:"Brittany Signature","Segoe Script","Lucida Handwriting","Apple Chancery","Snell Roundhand",cursive}
+body,header,.fm,.row,.hero,.btns button,.add,.sr{transition:background-color .5s,color .5s,border-color .5s}
+.hero{background:linear-gradient(120deg,var(--n),var(--t),var(--n))!important;background-size:300% 300%!important;color:var(--hx)!important}
+.logo{color:var(--hx)!important}
+.btns .go{color:#fff!important}
+#thBtn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:54px;height:54px;border-radius:50%;border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;padding:0;transition:transform .3s}
+#thBtn:active{transform:scale(.88)}
+#thBtn::after{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--cur,#14B8A6);border:2px solid #fff}
+#thBtn{position:fixed}
+#thLb{position:fixed;right:80px;bottom:30px;z-index:50;background:var(--card);color:var(--tx);padding:6px 12px;border-radius:12px;font-size:14px;box-shadow:var(--sh);opacity:0;transition:opacity .35s;pointer-events:none}
+#thLb.on{opacity:1}
+</style>
+</head><body>
 <div class="lg" id="lg"><div class="lgc"><div class="logo">G</div><h2>Gayatri Tuition Center</h2><p id="lgp"></p>
 <form id="lgf" style="display:none"><input type="email" id="lge" placeholder="Email" autocomplete="username" required><input type="password" id="lgw" placeholder="Password" autocomplete="current-password" required><button class="lgb" type="submit">Sign in</button><button class="lgr" type="button" id="lgr">Forgot password?</button></form>
 <div class="lgm ok" id="lgm">Loading…</div></div></div>
@@ -1680,6 +1694,63 @@ function share(s,img){var v=document.createElement('canvas'),g=v.getContext('2d'
  var d=document.querySelector('.dash');if(!d)return;
  var t=d.querySelectorAll('.dm'),l=d.querySelectorAll('.tl');
  [[t[1],'paid'],[l[0],'all'],[l[1],'pend']].forEach(function(a){if(!a[0])return;a[0].setAttribute('role','button');a[0].tabIndex=0;a[0].onclick=function(){show(a[1])}});
+})();
+</script>
+<script id="theme-js">
+(function(){
+var T=[
+{n:'Teal Mint Luxury',bg:'#F0FDFA',card:'#FFFFFF',tx:'#0B3D3B',mu:'#3F6E6B',n:'#0B3D3B',t:'#14B8A6',g:'#5EEAD4',ln:'#CFFAFE',hx:'#FFFFFF',sh:'rgba(11,61,59,.14)',c:['#0B3D3B','#115E59','#14B8A6','#5EEAD4','#CFFAFE','#F0FDFA']},
+{n:'Blush Pink Luxury',bg:'#FFF1F6',card:'#FFFFFF',tx:'#9D174D',mu:'#9F5F7E',n:'#9D174D',t:'#DB2777',g:'#F472B6',ln:'#FBCFE8',hx:'#FFFFFF',sh:'rgba(157,23,77,.14)',c:['#9D174D','#DB2777','#F472B6','#FDA4AF','#FBCFE8','#FFF1F6']},
+{n:'Orange',bg:'#FFE6CC',card:'#FFF8F0',tx:'#6B2A00',mu:'#9A5A2A',n:'#B74100',t:'#FF6A00',g:'#FFC651',ln:'#FFD7A8',hx:'#FFFFFF',sh:'rgba(183,65,0,.16)',c:['#B74100','#FF6A00','#FFA500','#FFC651','#FFE6CC']},
+{n:'Rose',bg:'#FFE4ED',card:'#FFFFFF',tx:'#560A2E',mu:'#8A3A60',n:'#880E4F',t:'#E91E63',g:'#F8A5C2',ln:'#F8C4D6',hx:'#FFFFFF',sh:'rgba(136,14,79,.14)',c:['#880E4F','#C2185B','#E91E63','#F8A5C2','#FFE4ED']},
+{n:'Pomegranate',bg:'#2A0008',card:'#44000F',tx:'#FFD6DE',mu:'#F48CA6',n:'#6A001A',t:'#E63946',g:'#F48CA6',ln:'#6A1A2E',hx:'#FFFFFF',sh:'rgba(0,0,0,.45)',dark:1,c:['#6A001A','#B3122A','#E63946','#F48CA6','#FFD6DE']},
+{n:'Star Fruit',bg:'#FFF6C3',card:'#FFFFFF',tx:'#2E4A06',mu:'#5A7A2A',n:'#3E6B0A',t:'#7DBA2E',g:'#FFD700',ln:'#E8E79A',hx:'#FFFFFF',sh:'rgba(62,107,10,.16)',c:['#3E6B0A','#7DBA2E','#CDE72B','#FFD700','#FFF6C3']}
+];
+var all=[];T.forEach(function(t){all=all.concat(t.c)});
+var step=360/all.length,stops=all.map(function(c,k){return c+' '+(k*step)+'deg '+((k+1)*step)+'deg'});
+var root=document.documentElement,i=-1;
+var btn=document.createElement('button');btn.id='thBtn';btn.type='button';
+btn.style.background='conic-gradient('+stops.join(',')+')';
+btn.setAttribute('aria-label','Change theme');
+var lb=document.createElement('div');lb.id='thLb';
+document.body.appendChild(btn);document.body.appendChild(lb);
+var timer;
+function apply(t){
+ var v={'--bg':t.bg,'--card':t.card,'--tx':t.tx,'--mu':t.mu,'--n':t.n,'--t':t.t,'--g':t.g,'--ln':t.ln,'--hx':t.hx,'--sh':'0 3px 12px '+t.sh};
+ for(var k in v)root.style.setProperty(k,v[k]);
+ root.style.colorScheme=t.dark?'dark':'light';
+ root.style.setProperty('--cur',t.t);
+ document.querySelector('meta[name=theme-color]')&&document.querySelector('meta[name=theme-color]').setAttribute('content',t.bg);
+ btn.title=t.n;btn.setAttribute('aria-label','Theme: '+t.n+'. Tap to change');
+ lb.textContent=t.n;lb.classList.add('on');clearTimeout(timer);timer=setTimeout(function(){lb.classList.remove('on')},1400);
+}
+btn.addEventListener('click',function(){
+ i=(i+1)%T.length;apply(T[i]);
+ if(btn.animate)btn.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:500,easing:'ease-out'});
+});
+apply(T[0]);i=0;
+})();
+</script>
+<script id='open-dash'>
+(function(){
+ var tries=0;
+ var t=setInterval(function(){
+  tries++;
+  var hw=document.getElementById('hw'),inf=document.getElementById('inf');
+  if(hw&&inf&&!hw.classList.contains('open')&&!(window.HD&&HD.f)){inf.click();}
+  if((hw&&hw.classList.contains('open'))||(window.HD&&HD.f)||tries>60)clearInterval(t);
+ },250);
+})();
+</script>
+<script id='open-learn'>
+(function(){
+ var tries=0;
+ var t=setInterval(function(){
+  tries++;
+  var lrn=document.getElementById('lrn'),ov=document.getElementById('lrnv');
+  if(lrn&&!(ov&&ov.classList.contains('open'))){lrn.click();}
+  if((ov&&ov.classList.contains('open'))||tries>60)clearInterval(t);
+ },250);
 })();
 </script>
 </body></html>
