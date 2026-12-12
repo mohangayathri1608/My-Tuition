@@ -10,6 +10,22 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Gayathri Tuition Centre</title>
 <style>
+.dbtn{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 13px 0 11px;border:0;border-radius:19px;background:var(--card);box-shadow:var(--sh);color:var(--t);font:700 13px system-ui,-apple-system,sans-serif;cursor:pointer;flex:none;white-space:nowrap;transition:background .3s,color .3s,transform .15s}
+.dbtn:active{transform:scale(.94)}
+.dbtn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dbtn.on{background:linear-gradient(135deg,var(--n),var(--t));color:#fff;box-shadow:0 6px 16px rgba(14,165,164,.35)}
+#inf{display:none!important}
+#hlk{display:none!important}
+.dbtn-tb{display:none!important}
+#mda,#mdf{touch-action:none}
+
+@keyframes gnT{0%,100%{transform:translateX(0)}35%{transform:translateX(7px) scale(1.08)}60%{transform:translateX(0)}}
+@keyframes gnF{0%,100%{transform:translateX(0)}35%{transform:translateX(-7px) scale(1.08)}60%{transform:translateX(0)}}
+#mda.gn-hint{animation:gnT .9s ease-in-out 3}
+#mdf.gn-hint{animation:gnF .9s ease-in-out 3}
+#mda.gn-hint,#mdf.gn-hint{box-shadow:0 0 0 4px rgba(14,165,164,.35)}
+@media (prefers-reduced-motion:reduce){#mda.gn-hint,#mdf.gn-hint{animation:none}}
+.tb:has(.sr.open) .dbtn-tb{display:none}
 :root{--bg:#eef3f9;--card:#fff;--tx:#0f2238;--mu:#64748b;--n:#12355b;--t:#0ea5a4;--g:#f2b134;--ok:#16a34a;--no:#dc2626;--lv:#d97706;--ln:#e2e8f0;--sh:0 3px 12px rgba(18,53,91,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1624;--card:#13243a;--tx:#e8f0fa;--mu:#8ea3bb;--ln:#223955;--sh:0 3px 12px rgba(0,0,0,.4);color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0b1624;--card:#13243a;--tx:#e8f0fa;--mu:#8ea3bb;--ln:#223955;--sh:0 3px 12px rgba(0,0,0,.4);color-scheme:dark}
@@ -291,7 +307,9 @@ svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke
 .sh3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 8px}.sh3 div{border-radius:14px;padding:10px 6px;text-align:center;font-size:11px;color:var(--mu)}.sh3 b{display:block;font-size:22px}
 .sh3 .p{background:rgba(22,163,74,.14)}.sh3 .p b{color:var(--ok)}.sh3 .a{background:rgba(220,38,38,.14)}.sh3 .a b{color:var(--no)}.sh3 .l{background:rgba(217,119,6,.14)}.sh3 .l b{color:var(--lv)}
 .shh{font-size:13px;font-weight:800;margin:14px 2px 6px;display:flex;justify-content:space-between}.shh em{font-style:normal;color:var(--ok)}
-.shr{display:flex;align-items:center;gap:8px;padding:9px 4px;border-bottom:1px solid var(--ln);font-size:13px}.shr span{flex:1}.shr em{font-style:normal;color:var(--mu);font-size:12px}
+.shr{display:flex;align-items:center;gap:8px;padding:9px 4px;border-bottom:1px solid var(--ln);font-size:13px}
+.shrcb{flex:none;border:0;border-radius:10px;padding:6px 9px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--n),var(--t));cursor:pointer}
+.sntb{font-style:normal;font-size:10px;font-weight:800;color:var(--ok);background:rgba(22,163,74,.15);border-radius:8px;padding:2px 6px;margin-left:4px}.shr span{flex:1}.shr em{font-style:normal;color:var(--mu);font-size:12px}
 .shj{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--mu);margin:2px 2px 6px}.shj input{border:2px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--tx);padding:6px 8px;font-size:14px}
 .shta{width:100%;min-height:68px;padding:12px;border:2px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:14px;font-size:15px;outline:0;resize:vertical;font-family:inherit}.shta:focus{border-color:var(--t)}
 .shad{width:100%;margin-top:8px;border:0;border-radius:14px;padding:12px;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--n),var(--t));cursor:pointer}
@@ -673,7 +691,7 @@ html:not(.thOn) #thBtn,html:not(.thOn) #thPanel{display:none!important}
 <div class="db"><button id="dp" aria-label="Previous day"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><label id="dlb"><span id="dl"></span><input type="date" id="dpk"></label><button id="dn" aria-label="Next day"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div>
 <div class="tabs" id="tabs"><button id="tb1" data-b="1">📚 Batch 1</button><div class="midw"><div class="mrow"><button class="add" id="ad" aria-label="New student" title="New student"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></button><button class="add bothB" id="bothBtn" type="button" title="View both batches" aria-label="View both batches"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></button></div><button class="who" id="whoBtn" type="button" aria-label="Switch user: M or G" title="Tap to switch user (M / G)">G</button></div><button id="tb2" data-b="2">📚 Batch 2</button></div>
 <div class="holrow"><button class="mdb" id="mda" aria-label="Attendance" title="Attendance">✅</button><button class="hol" id="hol">🏖️</button><button class="mdb" id="mdf" aria-label="Fees" title="Fees">₹</button></div>
-<div class="sec"><h3>Students</h3><div class="tb" style="display:flex;gap:6px;align-items:center"><button class="ii blk" id="bl0" aria-label="Hide screen (blur)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></button><div class="sr" id="sr"><button id="lens" aria-label="Search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button><input id="q" placeholder="Search"></div><button class="ib" id="sl" title="Select students"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></button><button class="ib" id="gbt" title="Gift box"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 01-2 2H7a2 2 0 01-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 010-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 010 5"/></svg></button><button class="ib" id="lfb" title="Left students" style="display:none;position:relative"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></button></div></div>
+<div class="sec"><h3>Students</h3><div class="tb" style="display:flex;gap:6px;align-items:center"><button class="ii blk" id="bl0" aria-label="Hide screen (blur)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></button><button class="dbtn dbtn-tb" id="dbtn" type="button" aria-label="Open dashboard" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><rect x="7" y="12" width="3" height="6" rx="1"/><rect x="12" y="8" width="3" height="10" rx="1"/><rect x="17" y="5" width="3" height="13" rx="1"/></svg><span>Dashboard</span></button><div class="sr" id="sr"><button id="lens" aria-label="Search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></button><input id="q" placeholder="Search"></div><button class="ib" id="sl" title="Select students"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></button><button class="ib" id="gbt" title="Gift box"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 01-2 2H7a2 2 0 01-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 010-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 010 5"/></svg></button><button class="ib" id="lfb" title="Left students" style="display:none;position:relative"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></button></div></div>
 <div class="fw" id="fw"><div><div class="fm cp">
 <div class="fh" id="fht">➕ New student</div>
 <div class="fr1"><label class="ph" id="pp">📷<input type="file" accept="image/*" id="pf" hidden></label><input type="text" id="fn" placeholder="Student name" autocapitalize="characters" autocomplete="off" maxlength="40"></div>
@@ -693,7 +711,7 @@ html:not(.thOn) #thBtn,html:not(.thOn) #thPanel{display:none!important}
 <div class="gw" id="gw"></div>
 </div></div></div>
 <span id="rm" hidden></span>
-<div class="tl2" id="tl2"><button class="tlt" id="tlt" aria-label="Tools" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg></button><div class="tlw"><div><div class="tg"><button class="ab" id="bj"><i>🖼️</i><span>Report</span></button><button class="ab" id="ex"><i>📤</i><span>Share</span></button><button class="ab" id="dw"><i>📥</i><span>Backup</span></button><button class="ab" id="im"><i>⬇️</i><span>Import</span></button><button class="ab" id="lgp2"><i>📷</i><span>Photo</span></button><button class="ab" id="lrn"><i>🎓</i><span>Learn</span></button><button class="ab" id="ccb"><i>🧮</i><span id="ccl">Calculator</span></button><button class="ab" id="fsb"><i>📊</i><span>Fee summary</span></button><button class="ab" id="lgsb"><i>📜</i><span>Logs</span></button><button class="ab" id="thTg"><i>🎨</i><span id="thTgl">Themes: Off</span></button><button class="ab out" id="lo"><i>🚪</i><span>Sign out</span></button></div></div></div></div>
+<div class="tl2" id="tl2"><button class="tlt" id="tlt" aria-label="Tools" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button><div class="tlw"><div><div class="tg"><button class="ab" id="bj"><i>🖼️</i><span>Report</span></button><button class="ab" id="ex"><i>📤</i><span>Share</span></button><button class="ab" id="dw"><i>📥</i><span>Backup</span></button><button class="ab" id="im"><i>⬇️</i><span>Import</span></button><button class="ab" id="lgp2"><i>📷</i><span>Photo</span></button><button class="ab" id="lrn"><i>🎓</i><span>Learn</span></button><button class="ab" id="ccb"><i>🧮</i><span id="ccl">Calculator</span></button><button class="ab" id="fsb"><i>📊</i><span>Fee summary</span></button><button class="ab" id="lgsb"><i>📜</i><span>Logs</span></button><button class="ab" id="thTg"><i>🎨</i><span id="thTgl">Themes: Off</span></button><button class="ab out" id="lo"><i>🚪</i><span>Sign out</span></button></div></div></div></div>
 <input type="file" id="lgfile" accept="image/*" hidden>
 <input type="file" id="imf" accept=".json,application/json" hidden>
 </div>
@@ -879,18 +897,62 @@ function rcNo(k,s){var pd=s.paid&&s.paid[k];if(!pd)return '';
  un.sort(function(a,b){var da=a.q.date||'',db=b.q.date||'';return da<db?-1:da>db?1:(String(a.x.id)<String(b.x.id)?-1:1)});
  un.forEach(function(o){o.q.no='MG-'+mn+'~'+(++mx)});sv();return fin(pd)}
 function recShow(id,k){var s=S.concat(L).find(function(x){return x.id==id}),pd=s&&s.paid&&s.paid[k];if(!pd)return;var no=rcNo(k,s);
- preview(recImg(s,shMo(k),pd),'Fee receipt '+no+' – ₹'+pd.amount+' for '+shMo(k)+(pd.date?', paid on '+dm(pd.date):'')+'. Thank you! – Gayathri Tuition Centre',s.phone,'receipt-'+no+'-'+s.name.replace(/[^A-Za-z0-9]+/g,'-'))}
-function recImg(s,m,pd){var W=800,H=900,cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d'),mn=pd.mode=='upi'?'📲 UPI':pd.mode=='cash'?'💵 Cash':'—',no=(function(){var kk=Object.keys(s.paid||{}).filter(function(k){return s.paid[k]===pd})[0];return kk?rcNo(kk,s):'—'})();
- c.fillStyle='#fff';c.fillRect(0,0,W,H);grad(c,0,0,W,190,0);logo(c,40,40,110);
- c.textAlign='left';c.fillStyle='#fff';c.font='700 40px system-ui,sans-serif';c.fillText('Gayathri Tuition Centre',172,92);c.font='500 26px system-ui,sans-serif';c.fillText('FEE RECEIPT',172,138);
- c.fillStyle='#16a34a';c.beginPath();c.roundRect(600,108,160,50,25);c.fill();c.fillStyle='#fff';c.textAlign='center';c.font='800 26px system-ui,sans-serif';c.fillText('✔ PAID',680,144);
- var nm=s.name;c.fillStyle='#0f2238';c.font='800 50px system-ui,sans-serif';while(nm.length>3&&c.measureText(nm).width>700)nm=nm.slice(0,-1);c.fillText(nm,W/2,268);
- c.fillStyle='#64748b';c.font='500 26px system-ui,sans-serif';c.fillText('Batch '+(s.batch||1),W/2,310);
- c.fillStyle='#f0fdf4';c.beginPath();c.roundRect(40,340,720,150,26);c.fill();c.strokeStyle='#bbf7d0';c.lineWidth=2;c.stroke();
- c.fillStyle='#64748b';c.font='600 24px system-ui,sans-serif';c.fillText('AMOUNT PAID',W/2,382);c.fillStyle='#16a34a';c.font='800 84px system-ui,sans-serif';c.fillText('₹'+pd.amount,W/2,462);
- var R=[['Month',m],['Date',dm(pd.date)],['Paid by',mn],['Receipt no.',no]],y=520;
- R.forEach(function(r,i){c.textAlign='left';c.fillStyle='#64748b';c.font='500 27px system-ui,sans-serif';c.fillText(r[0],60,y+40);c.textAlign='right';c.fillStyle='#0f2238';c.font='700 28px system-ui,sans-serif';c.fillText(r[1],740,y+40);y+=60;if(i<R.length-1){c.fillStyle='#e5eaf1';c.fillRect(60,y-2,680,2)}});
- c.fillStyle='#12355b';c.fillRect(0,H-96,W,96);c.textAlign='center';c.fillStyle='#fff';c.font='700 28px system-ui,sans-serif';c.fillText('Thank you for paying the fee.',W/2,H-48);c.font='500 20px system-ui,sans-serif';c.fillStyle='rgba(255,255,255,.75)';c.fillText('This is a computer-generated receipt',W/2,H-18);return cv}
+ preview(recImg(s,shMo(k),pd),'Fee receipt – ₹'+pd.amount+' for '+shMo(k)+(pd.date?', paid on '+dm(pd.date):'')+'. Thank you! – Gayathri Tuition Centre',s.phone,'receipt-'+no+'-'+s.name.replace(/[^A-Za-z0-9]+/g,'-'),null,function(){markSent(s,k)})}
+function markSent(st,k){var pd=st&&st.paid&&st.paid[k];if(!pd)return;pd.sent=true;pd.sentAt=Date.now();try{sv()}catch(e){}try{all()}catch(e){}try{var sm=document.getElementById('shm');if(sm&&sm.classList.contains('open'))shOpen(st.id,1)}catch(e){}try{toast('Receipt marked as sent ✔')}catch(e){}}
+function recImg(s,m,pd){
+ var W=800,H=1070,cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');
+ var mn=pd.mode=='upi'?'📲 UPI':pd.mode=='cash'?'💵 Cash':'—';
+ var name=(s.name||'').trim()||'Student';
+ /* page */
+ c.fillStyle='#f4f7fb';c.fillRect(0,0,W,H);
+ /* header band */
+ var hg=c.createLinearGradient(0,0,W,260);hg.addColorStop(0,'#0b2545');hg.addColorStop(.55,'#12355b');hg.addColorStop(1,'#0ea5a4');
+ c.fillStyle=hg;c.beginPath();c.roundRect(0,0,W,260,[0,0,44,44]);c.fill();
+ c.strokeStyle='rgba(255,255,255,.08)';c.lineWidth=30;c.beginPath();c.arc(W-30,30,170,0,Math.PI*2);c.stroke();
+ logo(c,50,46,96);
+ c.textAlign='left';c.fillStyle='#fff';c.font='800 38px system-ui,sans-serif';c.fillText('Gayathri Tuition Centre',170,94);
+ c.font='600 22px system-ui,sans-serif';c.fillStyle='rgba(255,255,255,.82)';c.fillText('FEE RECEIPT',170,130);
+ /* avatar with initial, overlapping the band */
+ c.fillStyle='#fff';c.beginPath();c.arc(W/2,262,68,0,Math.PI*2);c.fill();
+ var ag=c.createLinearGradient(W/2-56,206,W/2+56,318);ag.addColorStop(0,'#12355b');ag.addColorStop(1,'#0ea5a4');
+ c.fillStyle=ag;c.beginPath();c.arc(W/2,262,58,0,Math.PI*2);c.fill();
+ c.fillStyle='#fff';c.textAlign='center';c.font='700 56px Georgia,serif';c.fillText(name.charAt(0).toUpperCase(),W/2,280);
+ /* name and batch */
+ var nm=name;c.fillStyle='#0f2238';c.font='800 46px system-ui,sans-serif';while(nm.length>3&&c.measureText(nm).width>700)nm=nm.slice(0,-1);
+ c.textAlign='center';c.fillText(nm,W/2,382);
+ c.fillStyle='#e0f2f1';c.beginPath();c.roundRect(W/2-72,402,144,42,21);c.fill();
+ c.fillStyle='#0f766e';c.font='700 22px system-ui,sans-serif';c.fillText('Batch '+(s.batch||1),W/2,431);
+ /* amount card */
+ var ug=c.createLinearGradient(50,470,750,660);ug.addColorStop(0,'#ecfdf5');ug.addColorStop(1,'#d1fae5');
+ c.fillStyle=ug;c.beginPath();c.roundRect(50,476,700,184,30);c.fill();
+ c.strokeStyle='#a7f3d0';c.lineWidth=2;c.beginPath();c.roundRect(50,476,700,184,30);c.stroke();
+ c.fillStyle='#047857';c.font='700 22px system-ui,sans-serif';c.fillText('AMOUNT PAID',W/2,520);
+ c.fillStyle='#15803d';c.font='800 92px system-ui,sans-serif';c.fillText('₹'+pd.amount,W/2,618);
+ /* PAID stamp */
+ c.save();c.translate(694,528);c.rotate(-.2);
+ c.strokeStyle='#16a34a';c.lineWidth=6;c.beginPath();c.arc(0,0,50,0,Math.PI*2);c.stroke();
+ c.lineWidth=2;c.beginPath();c.arc(0,0,40,0,Math.PI*2);c.stroke();
+ c.fillStyle='#16a34a';c.font='800 24px system-ui,sans-serif';c.textAlign='center';c.fillText('PAID',0,9);
+ c.restore();
+ /* details panel */
+ c.fillStyle='#fff';c.beginPath();c.roundRect(50,690,700,210,26);c.fill();
+ c.strokeStyle='#e2e8f0';c.lineWidth=2;c.beginPath();c.roundRect(50,690,700,210,26);c.stroke();
+ var R=[['Month',m],['Date',dm(pd.date)],['Paid by',mn]];
+ R.forEach(function(r,i){
+  var y=742+i*62;
+  c.textAlign='left';c.fillStyle='#64748b';c.font='500 26px system-ui,sans-serif';c.fillText(r[0],94,y);
+  c.textAlign='right';c.fillStyle='#0f2238';c.font='700 28px system-ui,sans-serif';c.fillText(r[1],706,y);
+  if(i<R.length-1){c.fillStyle='#eef2f7';c.fillRect(94,y+24,612,2)}
+ });
+ /* perforated divider with side notches */
+ c.setLineDash([10,8]);c.strokeStyle='#cbd5e1';c.lineWidth=2;c.beginPath();c.moveTo(50,936);c.lineTo(750,936);c.stroke();c.setLineDash([]);
+ c.fillStyle='#f4f7fb';c.beginPath();c.arc(50,936,18,0,Math.PI*2);c.fill();c.beginPath();c.arc(750,936,18,0,Math.PI*2);c.fill();
+ /* footer */
+ var fg=c.createLinearGradient(0,H-110,W,H);fg.addColorStop(0,'#0b2545');fg.addColorStop(1,'#12355b');
+ c.fillStyle=fg;c.fillRect(0,H-110,W,110);
+ c.textAlign='center';c.fillStyle='#fff';c.font='700 28px system-ui,sans-serif';c.fillText('Thank you for paying the fee.',W/2,H-56);
+ c.font='500 20px system-ui,sans-serif';c.fillStyle='rgba(255,255,255,.75)';c.fillText('This is a computer-generated receipt',W/2,H-24);
+ return cv}
 function recOld(s,m,pd){var a=card('Fee Receipt'),c=a[1];
  c.fillStyle='#16a34a';c.font='700 90px system-ui,sans-serif';c.fillText('₹'+pd.amount,400,520);
  c.fillStyle='#0f2238';c.font='500 34px system-ui,sans-serif';c.fillText('Student: '+s.name,400,590);c.fillText('Month: '+m,400,640);c.fillText('Date: '+pd.date,400,690);
@@ -911,13 +973,14 @@ function repImg(){var m=mk(mon),g=GL(m),n=g.length,rows=[],pb=0;g.forEach(functi
  c.fillStyle='#64748b';c.font='500 22px system-ui,sans-serif';c.fillText('Generated on '+td(),450,H-34);return cv}
 function dl(b,n){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();toast('Saved ✔ '+n)}
 function phn(n){n=(n||'').replace(/\D/g,'');return n.length==10?'91'+n:n}
-function send(cv,txt,ph,name){cv.toBlob(function(b){var f=new File([b],name+'.jpg',{type:'image/jpeg'});
- if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:txt}).catch(()=>{});return}
- dl(b,name+'.jpg');setTimeout(()=>window.open('https://wa.me/'+phn(ph)+'?text='+encodeURIComponent(txt),'_blank'),900)},'image/jpeg',.92)}
+function send(cv,txt,ph,name,onSent){cv.toBlob(function(b){var f=new File([b],name+'.jpg',{type:'image/jpeg'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],text:txt}).then(function(){if(onSent)onSent()}).catch(()=>{});return}
+ dl(b,name+'.jpg');setTimeout(()=>{window.open('https://wa.me/'+phn(ph)+'?text='+encodeURIComponent(txt),'_blank');setTimeout(()=>askSent(onSent),1200)},900)},'image/jpeg',.92)}
 function modal(h){close();var m=document.createElement('div');m.className='md';m.id='md';m.innerHTML='<div class="sh2">'+h+'</div>';m.onclick=e=>{if(e.target==m)close()};document.body.appendChild(m)}
 function close(){var m=$('#md');if(m)m.remove()}
-function preview(cv,txt,ph,name,undo){modal('<img class="rc" src="'+cv.toDataURL('image/jpeg',.9)+'"><div class="btns"><button id="cx">✖</button>'+(undo?'<button id="un">↩️ Undo</button>':'')+'<button id="dw">⬇ Save</button><button class="go" id="sd" aria-label="Share on WhatsApp" style="display:flex;align-items:center;justify-content:center;gap:7px"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Share</button></div>');
- $('#cx').onclick=close;$('#dw').onclick=()=>cv.toBlob(function(b){dl(b,name+'.jpg')},'image/jpeg',.92);$('#sd').onclick=()=>send(cv,txt,ph,name);if(undo)$('#un').onclick=()=>{undo();close()}}
+function askSent(onSent){if(!onSent)return;modal('<h4 style="margin:0 0 6px;font-size:17px">Receipt sent to parent?</h4><p class="mu" style="margin:0 0 12px">Mark it as sent only if you actually sent the receipt on WhatsApp.</p><div class="btns"><button id="ns">Not yet</button><button class="go" id="ys">✔ Yes, sent</button></div>');$('#ns').onclick=close;$('#ys').onclick=function(){close();onSent()}}
+function preview(cv,txt,ph,name,undo,onSent){modal('<img class="rc" src="'+cv.toDataURL('image/jpeg',.9)+'"><div class="btns"><button id="cx">✖</button>'+(undo?'<button id="un">↩️ Undo</button>':'')+'<button id="dw">⬇ Save</button><button class="go" id="sd" aria-label="Share on WhatsApp" style="display:flex;align-items:center;justify-content:center;gap:7px"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Share</button></div>');
+ $('#cx').onclick=close;$('#dw').onclick=()=>cv.toBlob(function(b){dl(b,name+'.jpg')},'image/jpeg',.92);$('#sd').onclick=()=>send(cv,txt,ph,name,onSent);if(undo)$('#un').onclick=()=>{undo();close()}}
 function recSend(id,undo){var s=S.find(x=>x.id==id),d=new Date(),pd=s.paid[nowM()],mn=mname(d);
  preview(recImg(s,mn,pd),'Thank you for paying the fee of ₹'+pd.amount+' on '+dm(pd.date)+'. – Gayathri Tuition Centre',s.phone,'receipt-'+rcNo(nowM(),s)+'-'+s.name.replace(/[^A-Za-z0-9]+/g,'-'),undo?()=>{delete s.paid[nowM()];sv();all()}:null)}
 /* form */
@@ -1175,11 +1238,12 @@ function shOpen(id,keep){var s=S.concat(L).find(function(x){return x.id==id});if
  +'<div class="shc"><table class="hst"><tr><th></th><th>Present</th><th>Absent</th><th>Leave</th><th>Att.</th></tr>'+sumRow('Week',wk,shP=='w')+sumRow('Month',mo,shP=='m')+sumRow('Year',yr,shP=='y')+sumRow('Since joining',ov,false)+'</table></div>'
  +'<div class="shh"><span>💰 Fees '+y+'</span><em>'+mk2(sum)+' paid</em></div><div class="shf">'+fm.map(function(x){return '<div class="'+x.st+'"><b>'+x.mn+'</b>'+(x.st=='paid'?'✓ Paid':x.st=='pend'?'Due':'–')+'</div>'}).join('')+'</div>'
  +'<div class="shs2"><span class="g">Paid '+paidN+' month'+(paidN==1?'':'s')+'</span><span class="'+(pendN?'r':'')+'">Pending '+pendN+' month'+(pendN==1?'':'s')+(pendN?' · '+mk2(pendN*(+s.fee||0)):'')+'</span></div>'
- +(pay.length?pay.map(function(x){return '<div class="shr"><span>'+shMo(x.k)+'</span><em>'+((x.d?'Paid on '+dm(x.d):'')+(x.m?' · '+(x.m=='upi'?'UPI':'Cash'):''))+'</em><b>'+mk2(x.a)+'</b></div>'}).join(''):'<div class="mu" style="padding:6px 4px">No payments in '+y+'.</div>')
+ +(pay.length?pay.map(function(x){return '<div class="shr"><span>'+shMo(x.k)+((s.paid&&s.paid[x.k]&&s.paid[x.k].sent)?' <i class="sntb">✔ Sent</i>':'')+'</span><em>'+((x.d?'Paid on '+dm(x.d):'')+(x.m?' · '+(x.m=='upi'?'UPI':'Cash'):''))+'</em><b>'+mk2(x.a)+'</b><button class="shrcb" data-k="'+x.k+'">🧾 Receipt</button></div>'}).join(''):'<div class="mu" style="padding:6px 4px">No payments in '+y+'.</div>')
  +'<button class="shdl" id="shd">⬇ Download report (JPG)</button>'
  +'<div class="shh"><span>Comments</span></div><textarea class="shta" id="shi" placeholder="Add a note about this student"></textarea><button class="shad" id="shk">Add comment</button>'
  +cm.map(function(o){return '<div class="shr" style="align-items:flex-start"><span>'+esc(o.x.t).replace(/\n/g,'<br>')+'<br><em>'+dm(o.x.d)+'</em></span><button class="shx" data-ci="'+o.i+'" aria-label="Delete comment">✕</button></div>'}).join('');
  var rc0=$('#shrc');if(rc0)rc0.onclick=function(){recShow(id,cur)};
+ document.querySelectorAll('.shrcb').forEach(function(b){b.onclick=function(){recShow(id,b.getAttribute('data-k'))}});
  $('#shj').onchange=function(e){if(!e.target.value)return;s.jd=e.target.value;sv();shOpen(id,1)};
  var go=function(x){if(!x)return;shD=x<j?j:x>T?T:x;shOpen(id,1)},step=function(n){var d=s2d(shD);go(d2s(shP=='w'?new Date(d.getFullYear(),d.getMonth(),d.getDate()+7*n):shP=='m'?new Date(d.getFullYear(),d.getMonth()+n,1):new Date(d.getFullYear()+n,d.getMonth(),1)))};
  $('#shpv').onclick=function(){if(rc[0]>j)step(-1)};$('#shnx').onclick=function(){if(rc[1]<T)step(1)};$('#shdt').onchange=function(e){go(e.target.value)};
@@ -2149,6 +2213,89 @@ document.getElementById('whoBtn').onclick=function(){WHO=WHO=='M'?'G':'M';try{lo
   push();
   try{toast('Press back again to exit')}catch(e){}
  });
+})();
+</script>
+<script>
+(function(){
+ var b=document.getElementById('dbtn'),inf=document.getElementById('inf'),hw=document.getElementById('hw');
+ if(!b||!inf||!hw)return;
+ function sync(){
+  var o=hw.classList.contains('open');
+  b.classList.toggle('on',o);
+  b.setAttribute('aria-expanded',o?'true':'false');
+  b.setAttribute('aria-label',o?'Close dashboard':'Open dashboard');
+  b.querySelector('span').textContent=o?'Close':'Dashboard';
+ }
+ b.addEventListener('click',function(){inf.click()});
+ new MutationObserver(sync).observe(hw,{attributes:true,attributeFilter:['class']});
+ if(typeof HD!=='undefined'&&HD.f){HD.f=false;try{svh()}catch(e){}}
+ sync();
+})();
+</script>
+
+<script>
+/* Dashboard gesture: hold and drag ✅ right while dragging ₹ left (together) to toggle the dashboard; the buttons slide with the finger */
+(function(){
+ var TH=60,MAXMOVE=90,ptr={},lastGesture=0,suppress=false;
+ var tk=document.getElementById('mda'),fe=document.getElementById('mdf'),hw=document.getElementById('hw'),inf=document.getElementById('inf');
+ if(!tk||!fe||!hw||!inf)return;
+ tk.classList.add('gn-hint');fe.classList.add('gn-hint');
+ setTimeout(function(){tk.classList.remove('gn-hint');fe.classList.remove('gn-hint')},3000);
+ function which(t){if(!t||!t.closest)return null;if(t.closest('#mda'))return 't';if(t.closest('#mdf'))return 'f';return null}
+ function elOf(k){return k=='t'?tk:fe}
+ function isOpen(){return hw.classList.contains('open')}
+ function moveEl(k,dx){
+  var el=elOf(k);
+  if(k=='t')dx=Math.max(0,Math.min(dx,MAXMOVE));   /* tick slides right only */
+  else dx=Math.min(0,Math.max(dx,-MAXMOVE));       /* rupee slides left only */
+  el.style.transition='none';
+  el.style.transform='translateX('+dx+'px)';
+ }
+ function resetEl(k){
+  var el=elOf(k);
+  el.style.transition='transform .35s cubic-bezier(.3,1.4,.5,1)';
+  el.style.transform='';
+  setTimeout(function(){el.style.transition=''},380);
+ }
+ function resetAll(){resetEl('t');resetEl('f')}
+ function fire(open){
+  if(isOpen()===open)return;
+  if(typeof HD!=='undefined'&&HD.f){HD.f=false;try{svh()}catch(e){}}
+  inf.click();
+  lastGesture=Date.now();
+  try{if(navigator.vibrate)navigator.vibrate(20)}catch(e){}
+ }
+ function check(){
+  var t=null,f=null,id;
+  for(id in ptr){if(ptr[id].k=='t')t=ptr[id];else f=ptr[id]}
+  if(!t||!f)return;
+  if(Date.now()-lastGesture<800)return;
+  var dt=t.x-t.x0,df=f.x-f.x0;
+  if(dt>=TH&&df<=-TH){
+    suppress=true;ptr={};resetAll();fire(!isOpen());
+    setTimeout(function(){suppress=false},400);
+  }
+ }
+ document.addEventListener('pointerdown',function(e){
+  var k=which(e.target);if(!k)return;
+  ptr[e.pointerId]={k:k,x0:e.clientX,x:e.clientX};
+  try{e.target.setPointerCapture(e.pointerId)}catch(err){}
+ });
+ document.addEventListener('pointermove',function(e){
+  var p=ptr[e.pointerId];if(!p)return;
+  p.x=e.clientX;
+  moveEl(p.k,p.x-p.x0);
+  check();
+ });
+ function up(e){
+  var p=ptr[e.pointerId];if(!p)return;
+  delete ptr[e.pointerId];
+  resetEl(p.k);
+ }
+ document.addEventListener('pointerup',up);
+ document.addEventListener('pointercancel',up);
+ /* swallow the click that follows a completed gesture so tick/₹ don't also change mode */
+ document.addEventListener('click',function(e){if(suppress&&which(e.target)){e.stopPropagation();e.preventDefault()}},true);
 })();
 </script>
 </body></html>
