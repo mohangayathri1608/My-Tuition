@@ -1589,7 +1589,7 @@ window.mpHTML='<div class="mqw"><svg id="mqsvg" xmlns="'+NS+'" preserveAspectRat
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import{initializeFirestore,getFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,onSnapshot,writeBatch,setDoc,deleteDoc,terminate,clearIndexedDbPersistence}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import{initializeFirestore,getFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,onSnapshot,setDoc,deleteDoc,terminate,clearIndexedDbPersistence}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 window.cloudOk=true;
 var cfg={apiKey:"AIzaSyCsTcRlW8usAcsldnxMVOgW75bibwqLTFQ",authDomain:"gayu-8260d.firebaseapp.com",projectId:"gayu-8260d",storageBucket:"gayu-8260d.firebasestorage.app",messagingSenderId:"801423864153",appId:"1:801423864153:web:97deed7f5bd4203c9a1c48"};
 var app=initializeApp(cfg),auth=getAuth(app),db;
@@ -1629,12 +1629,16 @@ function dref(p){var a=p.split('/');return doc(db,'users',uid,a[0],a[1])}
 window.cloudPush=function(){clearTimeout(pushT);pushT=setTimeout(doPush,250)};
 async function doPush(){pushT=null;if(!uid||!ready)return;
  var docs=buildDocs(),ops=[];
- Object.keys(docs).forEach(function(p){if(stable(docs[p])!==stable(cache[p])){ops.push([p,docs[p]]);cache[p]=docs[p]}});
- Object.keys(cache).forEach(function(p){if(!(p in docs)){ops.push([p,null]);delete cache[p]}});
+ Object.keys(docs).forEach(function(p){if(stable(docs[p])!==stable(cache[p])){ops.push([p,docs[p],cache[p]]);cache[p]=docs[p]}});
+ Object.keys(cache).forEach(function(p){if(!(p in docs)){ops.push([p,null,cache[p]]);delete cache[p]}});
  if(!ops.length)return;
  setStatus(navigator.onLine?'sync':'off');
- try{for(var i=0;i<ops.length;i+=400){var b=writeBatch(db);ops.slice(i,i+400).forEach(function(o){if(o[1])b.set(dref(o[0]),o[1]);else b.delete(dref(o[0]))});await b.commit()}
-  setStatus('ok')}catch(e){console.error(e);setStatus('err')}}
+ /* one write per record, so a single bad record cannot block the rest */
+ var bad=null;
+ await Promise.all(ops.map(async function(o){
+  try{if(o[1])await setDoc(dref(o[0]),o[1]);else await deleteDoc(dref(o[0]))}
+  catch(e){console.error(o[0],e);bad={p:o[0],c:e.code||e.message};if(o[2]===undefined)delete cache[o[0]];else cache[o[0]]=o[2]}}));
+ if(bad){setStatus('err');if(window.toast)window.toast('Not saved to cloud ('+bad.p.split('/')[0]+'): '+bad.c)}else setStatus('ok')}
 /* ---- listen for cloud changes (other phones too) ---- */
 function listen(){
  unsubs.forEach(function(f){f()});unsubs=[];cache={};ready=false;var my=++sess,seen={},srv={};
