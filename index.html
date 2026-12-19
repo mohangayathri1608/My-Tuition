@@ -927,7 +927,7 @@ function recShow(id,k){var s=S.concat(L).find(function(x){return x.id==id}),pd=s
  preview(recImg(s,shMo(k),pd),'',s.phone,'receipt-'+no+'-'+s.name.replace(/[^A-Za-z0-9]+/g,'-'),null,function(){markSent(s,k)})}
 function markSent(st,k){var pd=st&&st.paid&&st.paid[k];if(!pd)return;pd.sent=true;pd.sentAt=Date.now();try{sv()}catch(e){}try{all()}catch(e){}try{var sm=document.getElementById('shm');if(sm&&sm.classList.contains('open'))shOpen(st.id,1)}catch(e){}try{toast('Receipt marked as sent ✔')}catch(e){}}
 function recImg(s,m,pd){
- var W=800,H=1070,cv=document.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');
+ var W=800,H=1250,K=.7,cv=document.createElement('canvas');cv.width=Math.round(W*K);cv.height=Math.round(H*K);var c=cv.getContext('2d');c.scale(K,K);
  var mn=pd.mode=='upi'?'📲 UPI':pd.mode=='cash'?'💵 Cash':'—';
  var name=(s.name||'').trim()||'Student';
  /* page */
@@ -974,6 +974,13 @@ function recImg(s,m,pd){
  /* perforated divider with side notches */
  c.setLineDash([10,8]);c.strokeStyle='#cbd5e1';c.lineWidth=2;c.beginPath();c.moveTo(50,936);c.lineTo(750,936);c.stroke();c.setLineDash([]);
  c.fillStyle='#f4f7fb';c.beginPath();c.arc(50,936,18,0,Math.PI*2);c.fill();c.beginPath();c.arc(750,936,18,0,Math.PI*2);c.fill();
+ /* website QR */
+ c.fillStyle='#fff';c.beginPath();c.roundRect(50,958,700,168,26);c.fill();c.strokeStyle='#e2e8f0';c.lineWidth=2;c.beginPath();c.roundRect(50,958,700,168,26);c.stroke();
+ var QR='11111110111100100110001111111,10000010010010000101001000001,10111010010101011110001011101,10111010110010110011001011101,10111010110101111110001011101,10000010100001100101101000001,11111110101010101010101111111,00000000110000111100100000000,10001011110101101111011111001,10101101111000011110011111111,11011011101011110010101000001,01111001100111011100011101011,11000110101111000100110000010,00011101110011111110001111111,01111111111110011010110001101,10010000101000100100111110011,01101110010001110101010100010,11000101001100010010011111011,00101111011111110110011000101,00100000100101011110110100011,11111110101001011101111111001,00000000110001111000100010001,11111110100010011111101011101,10000010001010100101100010011,10111010100001100101111111010,10111010010010011110110000001,10111010010101010111110001111,10000010000110111100110011011,11111110111001010101110111010'.split(','),qs=5,qx=78,qy=970;c.fillStyle='#0f2238';
+ QR.forEach(function(r,y){for(var x=0;x<r.length;x++)if(r[x]=='1')c.fillRect(qx+x*qs,qy+y*qs,qs,qs)});
+ c.textAlign='left';c.fillStyle='#0f2238';c.font='800 30px system-ui,sans-serif';c.fillText('Visit our website',270,1022);
+ c.fillStyle='#64748b';c.font='500 22px system-ui,sans-serif';c.fillText('Scan the QR code or open',270,1058);
+ c.fillStyle='#0ea5a4';c.font='700 24px system-ui,sans-serif';c.fillText('gayathri-tuition.netlify.app',270,1094);
  /* footer */
  var fg=c.createLinearGradient(0,H-110,W,H);fg.addColorStop(0,'#0b2545');fg.addColorStop(1,'#12355b');
  c.fillStyle=fg;c.fillRect(0,H-110,W,110);
@@ -988,7 +995,7 @@ function recOld(s,m,pd){var a=card('Fee Receipt'),c=a[1];
 function enrImg(s){var a=card('🎉 Enrollment'),c=a[1],k=s.g=='f'?'daughter':'son';
  c.fillStyle='#0f2238';c.font='500 38px system-ui,sans-serif';var y=wrap(c,'Your '+k+' '+s.name+' has enrolled in Gayathri Tuition Centre.',400,470,600,52);
  c.fillStyle='#12355b';c.font='700 56px system-ui,sans-serif';c.fillText('Fees: ₹'+s.fee+' / month',400,y+50);
- c.fillStyle='#ffe44d';c.beginPath();c.roundRect(110,740,580,150,24);c.fill();c.fillStyle='#b42318';c.font='700 36px system-ui,sans-serif';wrap(c,'Note: Tuition fee should be paid within 10 days of the month. Website: https://gayathri-tuition.netlify.app',400,800,520,48);return a[0]}
+ c.fillStyle='#ffe44d';c.beginPath();c.roundRect(110,740,580,150,24);c.fill();c.fillStyle='#b42318';c.font='700 36px system-ui,sans-serif';wrap(c,'Note: Tuition fee should be paid within 10 days of the month.',400,800,520,48);c.fillStyle='#0ea5a4';c.font='700 28px system-ui,sans-serif';c.fillText('gayathri-tuition.netlify.app',400,928);return a[0]}
 function repImg(){var m=mk(mon),g=GL(m),n=g.length,rows=[],pb=0;g.forEach(function(s){var b=s.batch||1;if(b!=pb){pb=b;rows.push({b:b})}rows.push({s:s})});var H=330+rows.length*64+90,cv=document.createElement('canvas');cv.width=900;cv.height=H;var c=cv.getContext('2d');
  c.fillStyle='#f4f7fb';c.fillRect(0,0,900,H);grad(c,0,0,900,190,0);logo(c,40,40,110);
  c.textAlign='left';c.fillStyle='#fff';c.font='700 42px system-ui,sans-serif';c.fillText('Gayathri Tuition Centre',175,92);c.font='500 28px system-ui,sans-serif';c.fillText('Attendance & Fee Report · '+mname(mon),175,138);
