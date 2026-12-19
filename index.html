@@ -718,13 +718,14 @@ html[data-sk] .ii.off{color:#fff}
 <div class="fph"><span>🟢 +91</span><input type="tel" id="fp" inputmode="numeric" placeholder="Parent WhatsApp number" maxlength="14" autocomplete="off"></div><div class="fer" id="fpe"></div>
 <div class="btns"><button class="dl" id="fm" style="display:none;background:var(--bg);color:var(--tx)">⋯</button><button class="pr" id="sv">💾 Save</button><button class="go" id="sn">💾 Save &amp; send</button></div>
 <div class="fw" id="fx"><div><div class="btns fmr"><button class="dl" id="fB" style="flex:1;background:var(--t);color:#fff">🔁 Move to Batch 2</button><button class="dl" id="fL" aria-label="Mark as left" title="Mark as left" style="background:var(--lv);color:#fff">🚪</button><button class="dl" id="fd" aria-label="Delete student" title="Delete student">🗑️</button></div></div></div></div></div></div>
-<div class="flt" id="flt"><button data-f="all" class="on" id="ftA">All</button><button data-f="paid" id="ftP">✅ Paid</button><button data-f="pend" id="ftN">⏳ Pending</button></div>
-<div class="flt" id="aflt"><button data-f="all" class="on" id="afA">📋 All</button><button data-f="nm" id="afN">⚪ Not marked</button><button data-f="ab" id="afX">❌ Absent</button></div>
+<div class="fbar"><button class="ib" id="ffb" type="button" aria-label="Filter" title="Filter"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg></button><span id="ffs"></span></div>
+<div class="fr" id="fr"><div class="flt" id="flt"><button data-f="all" class="on" id="ftA">All</button><button data-f="paid" id="ftP">✅ Paid</button><button data-f="pend" id="ftN">⏳ Pending</button></div>
+<div class="flt" id="aflt"><button data-f="nm" id="afN">Not marked</button><button data-f="ab" id="afX">Absent</button></div></div>
 <div id="ls"></div>
 <div class="mini" id="dah"><span class="dat"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M9 15l2 2 4-4"/></svg>Daily attendance</span><b id="dar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></b></div>
 <div class="fw" id="da"><div><div>
-<div class="mn" style="justify-content:center;margin:6px 0 12px"><button class="ib" id="pm" aria-label="Previous month"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><b id="mt"></b><button class="ib" id="nx" aria-label="Next month"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button><button class="ib" id="gfl" aria-label="Filter" style="margin-left:6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg></button><button class="ib" id="gdl" aria-label="Download report" style="margin-left:6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></button></div>
-<div class="flt gfm" id="gfm"><button data-f="all" class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>All</button><button data-f="zero"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>0 leave</button><button data-f="leave"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4M10 13l4 4M14 13l-4 4"/></svg>Only leave</button></div><div id="gfc" style="text-align:center;font-size:12px;color:var(--mu);margin:-4px 0 8px"></div>
+<div class="mn" style="justify-content:center;margin:6px 0 12px"><button class="ib" id="pm" aria-label="Previous month"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><b id="mt"></b><button class="ib" id="nx" aria-label="Next month"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button><button class="ib" id="gfl" aria-label="Filter" style="margin-left:6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8.5V19l-4 2v-8.5z"/></svg></button><button class="ib" id="gdl" aria-label="Download report" style="margin-left:6px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 10.5L12 15l4.5-4.5"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></button></div>
+<div class="flt gfm" id="gfm"><button data-f="all" class="on">All</button><button data-f="zero">0 leave</button><button data-f="leave">Only leave</button><button data-f="abt">Absent today</button><button data-f="nmt">Not marked</button></div><div id="gfc" style="text-align:center;font-size:12px;color:var(--mu);margin:-4px 0 8px"></div>
 <div class="gw" id="gw"></div>
 </div></div></div>
 <span id="rm" hidden></span>
@@ -852,7 +853,8 @@ function spkRender(){var box=document.getElementById('spk');if(!box){var dm=docu
  var pl=st.map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1)}).join(' '),last=st[st.length-1];
  box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="Attendance trend, last '+pts.length+' marked days"><defs><linearGradient id="spg" x1="0" x2="1"><stop offset="0" stop-color="#f2b134"/><stop offset="1" stop-color="#5eead4"/></linearGradient></defs><polyline fill="none" stroke="url(#spg)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" points="'+pl+'"/><circle cx="'+last[0]+'" cy="'+last[1]+'" r="2.5" fill="#5eead4"/></svg>'}
 function afOk(s){if(af=='all'||mdM=='fee')return true;var t=ADt(),v=(A[t]||{})[s.id];return af=='nm'?(!H[t]&&!v):v=='a'}
-function afUI(){var t=ADt(),d=A[t]||{},nm=0,ab2=0;S.forEach(function(s){if(!d[s.id]){if(!H[t])nm++}else if(d[s.id]=='a')ab2++});var a=$('#afA'),n=$('#afN'),x=$('#afX');if(!a)return;a.textContent='📋 All '+S.length;n.textContent='⚪ Not marked '+nm;x.textContent='❌ Absent '+ab2}
+function afUI(){var t=ADt(),d=A[t]||{},nm=0,ab2=0;S.forEach(function(s){if(!d[s.id]){if(!H[t])nm++}else if(d[s.id]=='a')ab2++});var n=$('#afN'),x=$('#afX');if(!n)return;n.textContent='Not marked '+nm;x.textContent='Absent '+ab2;ffUI()}
+function ffUI(){var b=$('#ffb'),t=$('#ffs');if(!b)return;var p=[];if(flt=='paid')p.push($('#ftP').textContent.replace('✅ ',''));if(flt=='pend')p.push($('#ftN').textContent.replace('⏳ ',''));if(mdM!='fee'){if(af=='nm')p.push($('#afN').textContent);if(af=='ab')p.push($('#afX').textContent)}b.classList.toggle('on',p.length>0);t.textContent=p.join(' · ')}
 function fl(){var m=nowM();return S.filter(s=>s.name.toLowerCase().includes(q.toLowerCase())&&afOk(s)&&(flt=='all'||(flt=='paid')==!!(s.paid&&s.paid[m]))).sort(flt=='pend'?function(a,b){return (ovd(b)-ovd(a))||byN(a,b)}:byN)}
 var bothB=false;
 function lst(){var d=A[ADt()]||{},m=nowM(),i=0,h='';
@@ -869,7 +871,7 @@ function lst(){var d=A[ADt()]||{},m=nowM(),i=0,h='';
  if(!fls.length&&!S.length)h='<div class="em"><div>🎓</div>'+(S.length?'No match':'Tap ＋ Add to register your first student')+'</div>';
  var lf=L.filter(s=>s.name.toLowerCase().includes(q.toLowerCase())).sort(byN);
  if(lf.length){h+=showL?'<div class="mu" style="margin:12px 4px 6px;font-weight:700">🚪 Left students ('+lf.length+')</div>':'';if(showL)lf.forEach(s=>{h+='<div class="row lf">'+av(s)+'<div class="nm"><b>'+esc(s.name)+'</b><span>Left on '+(s.leftOn||'')+'</span></div><button class="pay ok" data-j="'+s.id+'">↩️ Rejoin</button></div>'})}
- $('#ls').innerHTML=h;first=false;bind();document.querySelectorAll('.bh').forEach(function(e){e.onclick=function(ev){var b=e.dataset.b;if(ev.target.dataset.sa){var g=fls.filter(function(s){return (s.batch||1)==b}),a1=g.length&&g.every(function(s){return ss[s.id]});g.forEach(function(s){if(a1)delete ss[s.id];else ss[s.id]=1});lst();return}}});selUI();var lb=$('#lfb');lb.style.display=L.length?'':'none';lb.classList.toggle('on',showL);lb.innerHTML=ic('exit')+'<b class="bdg">'+L.length+'</b>';var mm=nowM(),np=S.filter(s=>s.paid&&s.paid[mm]).length;$('#ftA').textContent='All '+S.length;$('#ftP').textContent='✅ Paid '+np;$('#ftN').textContent='⏳ Pending '+(S.length-np)}
+ $('#ls').innerHTML=h;first=false;bind();document.querySelectorAll('.bh').forEach(function(e){e.onclick=function(ev){var b=e.dataset.b;if(ev.target.dataset.sa){var g=fls.filter(function(s){return (s.batch||1)==b}),a1=g.length&&g.every(function(s){return ss[s.id]});g.forEach(function(s){if(a1)delete ss[s.id];else ss[s.id]=1});lst();return}}});selUI();var lb=$('#lfb');lb.style.display=L.length?'':'none';lb.classList.toggle('on',showL);lb.innerHTML=ic('exit')+'<b class="bdg">'+L.length+'</b>';var mm=nowM(),np=S.filter(s=>s.paid&&s.paid[mm]).length;$('#ftA').textContent='All '+S.length;$('#ftP').textContent='✅ Paid '+np;$('#ftN').textContent='⏳ Pending '+(S.length-np);ffUI()}
 function cnt(id,m){var c={p:0,a:0,l:0},s=S.concat(L).find(x=>x.id==id),lo=s&&s.leftOn;Object.keys(A).forEach(k=>{if(lo&&k>=lo)return;if(k.slice(0,7)==m&&A[k][id])c[A[k][id]]++});return c}
 function rep(){$('#mt').textContent=mname(mon);grid();gift();fitNm()}
 function repOld(){var m=mk(mon),h='',i=0;
@@ -879,14 +881,14 @@ function byN(a,b){return a.name.localeCompare(b.name,'en',{sensitivity:'base'})}
 function byB(a,b){return (a.batch||1)-(b.batch||1)||byN(a,b)}
 function AL(){return S.concat(L).sort(byB)}
 function GL(m){return AL().filter(s=>!el(s,m))}
-function GF(m){var g=GL(m);if(gfl=='all')return g;return g.filter(function(s){var c=cnt(s.id,m),z=c.p>0&&!c.a&&!c.l;return gfl=='zero'?z:(c.a>0||c.l>0)})}
+function GF(m){var g=GL(m);if(gfl=='all')return g;if(gfl=='abt'||gfl=='nmt'){var t=ADt(),dd=A[t]||{};return g.filter(function(s){if(s.leftOn&&t>=s.leftOn)return false;return gfl=='abt'?dd[s.id]=='a':(!dd[s.id]&&!H[t])})}return g.filter(function(s){var c=cnt(s.id,m),z=c.p>0&&!c.a&&!c.l;return gfl=='zero'?z:(c.a>0||c.l>0)})}
 function el(s,m){return s.leftOn&&m>s.leftOn.slice(0,7)}
 function hv(id,v,h){var e=$('#'+id);if(!e)return;if(h)e.textContent='••••';else count(e,v)}
 function bcells(g,m,n){var o='',d,ds,P,X;for(d=1;d<=n;d++){ds=m+'-'+p(d);if(H[ds]){o+='<td class="bc" style="color:#d97706">H</td>';continue}P=0;X=0;g.forEach(function(s){if(s.leftOn&&ds>=s.leftOn)return;var v=(A[ds]||{})[s.id];if(v=='p')P++;else if(v=='a')X++});o+='<td class="bc">'+(P||X?'<span class="cp'+(P?'':' z')+'">P'+P+'</span><span class="ca'+(X?'':' z')+'">A'+X+'</span>':'')+'</td>'}return o}
 function grid(){var y=mon.getFullYear(),mo=mon.getMonth(),n=new Date(y,mo+1,0).getDate(),m=mk(mon),h='<table><tr><th class="nc">Student</th>',d;
  for(d=1;d<=n;d++)h+='<th data-hd="'+m+'-'+p(d)+'"'+(m+'-'+p(d)==td()?' class="t"':'')+'>'+d+'<small>'+'SMTWTFS'[new Date(y,mo,d).getDay()]+'</small></th>';h+='</tr>';
  var pb=0;GF(m).forEach((s,i)=>{var bb=s.batch||1;if(bb!=pb){pb=bb;h+='<tr class="bhr"><td class="nc">📚 Batch '+bb+'</td>'+bcells(GF(m).filter(function(x){return (x.batch||1)==bb}),m,n)+'</tr>'}h+='<tr style="animation-delay:'+(i*.07)+'s"><td class="nc '+(s.paid&&s.paid[m]?'fpd':'fun')+'" data-sid="'+s.id+'">'+esc(s.name)+'</td>';var jd=shJd(s);for(d=1;d<=n;d++){var ds=m+'-'+p(d),v=(A[ds]||{})[s.id];if(!v&&ds<jd){h+='<td class="nj"></td>';continue}if(s.leftOn&&ds==s.leftOn){h+='<td class="el lt">L</td>';continue}if(s.leftOn&&ds>s.leftOn){h+='<td class="el">EL</td>';continue}if(H[ds]){h+='<td class="hl">H</td>';continue}h+='<td class="'+(v||'')+'" style="animation-delay:'+(d*.015)+'s">'+(v?v.toUpperCase():'·')+'</td>'}h+='</tr>'});
- $('#gw').innerHTML=GF(m).length?h+'</table>':'<div class="em">'+(gfl=='all'?'No students yet':'No students match this filter')+'</div>';var fc=$('#gfc');if(fc)fc.textContent=gfl=='all'?'':(gfl=='zero'?'0 leave: ':'Only leave: ')+GF(m).length+' student'+(GF(m).length==1?'':'s')}
+ $('#gw').innerHTML=GF(m).length?h+'</table>':'<div class="em">'+(gfl=='all'?'No students yet':'No students match this filter')+'</div>';var fc=$('#gfc');if(fc)fc.textContent=gfl=='all'?'':({zero:'0 leave: ',leave:'Only leave: ',abt:'Absent today: ',nmt:'Not marked today: '}[gfl])+GF(m).length+' student'+(GF(m).length==1?'':'s')}
 function all(){stats();lst();rep();holUI();dbUI();daUI()}
 function bind(){document.querySelectorAll('.row[data-id]').forEach(r=>{
  var x0=0,dx=0,dn=false,last=0,tm;
@@ -1103,15 +1105,16 @@ function shareModal(fs,txt,pv){var P=10,np=Math.ceil(fs.length/P),pi=0;
  $('#cx').onclick=close;$('#sdl').onclick=function(){doShare(fs,txt)};
  if(fs.length>P)$('#sdp').onclick=function(){doShare(fs.slice(pi*P,pi*P+P),txt);pi=(pi+1)%np;$('#sdp').textContent='Send part '+(pi+1)+' of '+np+' (next)'}}
 $('#gdl').onclick=function(){var m=mk(mon),w=GF(m);if(!w.length){toast('No students to download');return}
- var lb=gfl=='zero'?'0 leave':gfl=='leave'?'Only leave':'All students';
- monImg(w,lb).toBlob(function(b){dl(b,'attendance-'+m+'-'+(gfl=='all'?'all':gfl=='zero'?'0-leave':'only-leave')+'.jpg')},'image/jpeg',.92)};
+ var lb={zero:'0 leave',leave:'Only leave',abt:'Absent today',nmt:'Not marked today'}[gfl]||'All students';
+ monImg(w,lb).toBlob(function(b){dl(b,'attendance-'+m+'-'+({all:'all',zero:'0-leave',leave:'only-leave',abt:'absent-today',nmt:'not-marked-today'}[gfl])+'.jpg')},'image/jpeg',.92)};
 $('#gfl').onclick=function(){$('#gfm').classList.toggle('open')};
 $('#gfm').onclick=function(e){var b=e.target.closest('button');if(!b)return;gfl=b.dataset.f;document.querySelectorAll('#gfm button').forEach(function(x){x.classList.toggle('on',x==b)});$('#gfl').classList.toggle('on',gfl!='all');$('#gfm').classList.remove('open');grid()};
 $('#gsa').onclick=function(){if(!gws().length){toast('No student with full attendance yet');return}
  var cv=monImg();cv.toBlob(function(b){shareModal([new File([b],'attendance-'+mk(mon)+'.jpg',{type:'image/jpeg'})],'Daily attendance report – '+mname(mon)+' (students with no leave). – Gayathri Tuition Centre',cv.toDataURL('image/jpeg',.7))},'image/jpeg',.92)};
 function dm(d){return d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4)}
 var flt='all';
-$('#aflt').onclick=e=>{var b=e.target.closest('button');if(!b)return;af=b.dataset.f;document.querySelectorAll('#aflt button').forEach(x=>x.classList.toggle('on',x==b));first=true;lst()};
+$('#ffb').onclick=function(){$('#fr').classList.toggle('open')};$('#fr').addEventListener('click',function(e){if(e.target.closest('button'))setTimeout(function(){$('#fr').classList.remove('open')},0)});
+$('#aflt').onclick=e=>{var b=e.target.closest('button');if(!b)return;af=(af==b.dataset.f)?'all':b.dataset.f;document.querySelectorAll('#aflt button').forEach(x=>x.classList.toggle('on',x.dataset.f==af));first=true;lst()};
 function exp(o){var d={app:'gayatri-tuition',v:1,at:new Date().toISOString(),students:S,left:L,attendance:A,holidays:H},b=new Blob([JSON.stringify(d)],{type:'application/json'}),n='gayatri-backup-'+td()+'.json',f=new File([b],n,{type:'application/json'});
  if(!o&&navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:'Gayathri Tuition backup'}).catch(e=>{if(e.name!='AbortError')dl(b,n)});else dl(b,n)}
 $('#ex').onclick=()=>exp();$('#fm').onclick=()=>$('#fx').classList.toggle('open');$('#dw').onclick=()=>exp(1);$('#im').onclick=()=>$('#imf').click();
@@ -1876,6 +1879,11 @@ document.getElementById('tabs').addEventListener('click',function(e){
 body.m-att .pay,body.m-att .nm .fl{display:none!important}
 body.m-fee .badge{display:none!important}
 body.m-fee #aflt{display:none!important}
+.fbar{display:flex;align-items:center;gap:10px;margin:0 0 8px}#ffb{display:grid;place-items:center}#ffb svg{width:22px;height:22px;stroke-width:2}#ffb.on{background:var(--t);color:#fff}#ffs{font-size:12px;font-weight:700;color:var(--t)}
+.fr{display:none;flex-wrap:wrap;gap:6px;padding:10px;margin:0 0 10px;background:var(--card);border-radius:14px;box-shadow:var(--sh)}.fr.open{display:flex}.fr .flt{display:contents}
+.fr .flt button,.flt.gfm button{flex:none;padding:5px 12px;font-size:12px;font-weight:600;border-radius:999px;box-shadow:none;border:1px solid rgba(120,130,140,.3)}
+.fr .flt button.on,.flt.gfm button.on{transform:none;border-color:transparent}
+.flt.gfm.open{flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 8px}
 .fmore{width:100%;border:0;background:none;color:var(--t);font-weight:700;padding:8px;cursor:pointer;font-size:14px}
 
 .dash{position:relative;overflow:hidden;transition:background .6s}
