@@ -704,7 +704,7 @@ function nameUI(){var n=cName();document.title=n;document.querySelectorAll('.cnm
 <div class="gm" id="gm"><div class="gsh"><div class="ghd"><span class="gb">🎁</span><div class="gt"><b>Gift Box</b><span id="gtt"></span></div><button class="ib" id="gsa" aria-label="Share all reports"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button><button class="ib" id="gx">✕</button></div><div class="gn2 open" id="gn2"></div></div></div>
 <div class="sbar" id="sbar"><b id="sc">✔ 0 selected</b><button id="mP" style="background:#16a34a">P</button><button id="mA" style="background:#dc2626">A</button><button id="mH" style="background:#d99a1f">🏖️</button><button id="m1">→B1</button><button id="m2">→B2</button><button id="mx">✖</button></div>
 <div class="app">
-<header><div class="logo">G</div><h1 id="cren" role="button" tabindex="0" title="Change centre name" style="cursor:pointer;min-width:0;font-size:16px;overflow-wrap:break-word;white-space:normal"><span class="cnm">Gayathri Tuition Centre</span><small>✏️ Tap to rename · v3</small></h1><div class="hbar" id="hbar"><div class="hstrip" id="hstrip"><button class="ii" id="th" aria-label="Theme">🌓</button><button class="ii" id="inf" aria-label="Overview"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button></div><span class="cs" id="cs" title="Cloud sync">☁️</span><button class="ii" id="hmore" aria-label="More options" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div>
+<header><div class="logo">G</div><h1 id="cren" role="button" tabindex="0" title="Change centre name" style="cursor:pointer;min-width:0;font-size:16px;overflow-wrap:break-word;white-space:normal"><span class="cnm">Gayathri Tuition Centre</span><small>✏️ Tap to rename · v5</small></h1><div class="hbar" id="hbar"><div class="hstrip" id="hstrip"><button class="ii" id="th" aria-label="Theme">🌓</button><button class="ii" id="inf" aria-label="Overview"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button></div><span class="cs" id="cs" title="Cloud sync">☁️</span><button class="ii" id="hmore" aria-label="More options" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div>
 </header>
 
 <div class="fw" id="hw"><div><div class="dash"><div class="dh"><span id="dt"></span><div style="display:flex;gap:8px;align-items:center"><button class="dsb" id="deye" type="button" aria-label="Hide amounts" title="Hide amounts"></button><button class="dsb" id="dstyle" aria-label="Dashboard style">🎨</button></div></div><div class="dg" id="dg"></div><div class="dr"><div class="dm"><div class="ring"><svg viewBox="0 0 80 80"><circle class="bk" cx="40" cy="40" r="34"/><circle class="fg" id="r1" cx="40" cy="40" r="34"/></svg><b id="p1">0%</b></div><span>Attendance<small>this month</small></span></div><div class="dm"><div class="ring"><svg viewBox="0 0 80 80"><circle class="bk" cx="40" cy="40" r="34"/><circle class="fg" id="r2" cx="40" cy="40" r="34"/></svg><b id="p2">0%</b></div><div class="fc"><span id="l2">Fees this month</span><div class="cuw" id="cuw"></div></div></div></div><button type="button" id="unc" style="display:flex;justify-content:space-between;width:100%;margin-top:8px;padding:9px 12px;border:1px dashed rgba(255,255,255,.4);border-radius:14px;background:rgba(255,255,255,.1);color:#fff;font:600 13px system-ui,sans-serif;cursor:pointer"><span id="uncl"></span><b id="uncv"></b></button><div class="dt4"><div class="tl"><i style="background:rgba(94,234,212,.28)">👥</i><div><b id="c1">0</b><span>Students</span></div></div><div class="tl"><i style="background:rgba(248,113,113,.3)">⏳</i><div><b id="c4">0</b><span>Pending</span></div></div></div></div></div></div>
@@ -2299,68 +2299,44 @@ document.getElementById('whoBtn').onclick=function(){WHO=WHO=='M'?'G':'M';try{lo
 </script>
 
 <script>
-/* Dashboard gesture: hold and drag ✅ right while dragging ₹ left (together) to toggle the dashboard; the buttons slide with the finger */
+/* Dashboard gesture: drag either button onto the other and let go to open or close */
 (function(){
- var TH=60,MAXMOVE=90,ptr={},lastGesture=0,suppress=false;
- var tk=document.getElementById('mda'),fe=document.getElementById('mdf'),hw=document.getElementById('hw'),inf=document.getElementById('inf');
- if(!tk||!fe||!hw||!inf)return;
+ var tk=document.getElementById('mda'),fe=document.getElementById('mdf'),inf=document.getElementById('inf');
+ if(!tk||!fe||!inf)return;
+ var d=null,swallow=0;
  tk.classList.add('gn-hint');fe.classList.add('gn-hint');
  setTimeout(function(){tk.classList.remove('gn-hint');fe.classList.remove('gn-hint')},3000);
- function which(t){if(!t||!t.closest)return null;if(t.closest('#mda'))return 't';if(t.closest('#mdf'))return 'f';return null}
- function elOf(k){return k=='t'?tk:fe}
- function isOpen(){return hw.classList.contains('open')}
- function moveEl(k,dx){
-  var el=elOf(k);
-  if(k=='t')dx=Math.max(0,Math.min(dx,MAXMOVE));   /* tick slides right only */
-  else dx=Math.min(0,Math.max(dx,-MAXMOVE));       /* rupee slides left only */
-  el.style.transition='none';
-  el.style.transform='translateX('+dx+'px)';
+ function move(e){
+  if(!d||e.pointerId!==d.id)return;
+  var dx=e.clientX-d.x0;
+  dx=d.dir>0?Math.max(0,Math.min(dx,d.max)):Math.min(0,Math.max(dx,-d.max));
+  d.dx=dx;d.el.style.transform='translateX('+dx+'px)';
  }
- function resetEl(k){
-  var el=elOf(k);
-  el.style.transition='transform .35s cubic-bezier(.3,1.4,.5,1)';
-  el.style.transform='';
-  setTimeout(function(){el.style.transition=''},380);
- }
- function resetAll(){resetEl('t');resetEl('f')}
- function fire(open){
-  if(isOpen()===open)return;
-  
-  inf.click();
-  lastGesture=Date.now();
-  try{if(navigator.vibrate)navigator.vibrate(20)}catch(e){}
- }
- function check(){
-  var t=null,f=null,id;
-  for(id in ptr){if(ptr[id].k=='t')t=ptr[id];else f=ptr[id]}
-  if(!t||!f)return;
-  if(Date.now()-lastGesture<800)return;
-  var dt=t.x-t.x0,df=f.x-f.x0;
-  if(dt>=TH&&df<=-TH){
-    suppress=true;ptr={};resetAll();fire(!isOpen());
-    setTimeout(function(){suppress=false},400);
+ function end(e){
+  if(!d||e.pointerId!==d.id)return;
+  var x=d;d=null;
+  x.el.style.transition='transform .35s';x.el.style.transform='';
+  setTimeout(function(){x.el.style.transition='';x.el.style.position='';x.el.style.zIndex=''},380);
+  if(Math.abs(x.dx)>10)swallow=Date.now()+400;
+  if(e.type=='pointerup'&&Math.abs(x.dx)>=x.max*.8){
+   inf.click();
+   try{if(navigator.vibrate)navigator.vibrate(20)}catch(err){}
   }
  }
- document.addEventListener('pointerdown',function(e){
-  var k=which(e.target);if(!k)return;
-  ptr[e.pointerId]={k:k,x0:e.clientX,x:e.clientX};
-  try{e.target.setPointerCapture(e.pointerId)}catch(err){}
+ [tk,fe].forEach(function(el){
+  el.addEventListener('pointerdown',function(e){
+   if(d)return;
+   var a=tk.getBoundingClientRect(),b=fe.getBoundingClientRect();
+   d={el:el,id:e.pointerId,x0:e.clientX,dx:0,dir:el===tk?1:-1,max:Math.max(1,(b.left+b.width/2)-(a.left+a.width/2))};
+   el.classList.remove('gn-hint');el.style.transition='none';el.style.position='relative';el.style.zIndex='5';
+   try{el.setPointerCapture(e.pointerId)}catch(err){}
+  });
  });
- document.addEventListener('pointermove',function(e){
-  var p=ptr[e.pointerId];if(!p)return;
-  p.x=e.clientX;
-  moveEl(p.k,p.x-p.x0);
-  check();
- });
- function up(e){
-  var p=ptr[e.pointerId];if(!p)return;
-  delete ptr[e.pointerId];
-  resetEl(p.k);
- }
- document.addEventListener('pointerup',up);
- document.addEventListener('pointercancel',up);
- /* swallow the click that follows a completed gesture so tick/₹ don't also change mode */
- document.addEventListener('click',function(e){if(suppress&&which(e.target)){e.stopPropagation();e.preventDefault()}},true);
+ document.addEventListener('pointermove',move);
+ document.addEventListener('pointerup',end);
+ document.addEventListener('pointercancel',end);
+ /* a drag must not also count as a tap on the button */
+ document.addEventListener('click',function(e){if(Date.now()<swallow&&e.target.closest&&e.target.closest('#mda,#mdf')){e.stopPropagation();e.preventDefault()}},true);
 })();
 </script>
 <script>
@@ -2402,4 +2378,5 @@ setTimeout(function(){try{if(!S.length)return;var n=Date.now(),last=+localStorag
 ['pointerdown','keydown','touchstart','scroll'].forEach(function(n){document.addEventListener(n,rs,{passive:true,capture:true})});
 document.addEventListener('visibilitychange',function(){if(document.hidden)hid=Date.now();else{if(hid&&Date.now()-hid>T)lock();hid=0;rs()}});rs()})();
 </script>
+
 </body></html>
