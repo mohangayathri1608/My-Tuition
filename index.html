@@ -27,7 +27,8 @@
 @media (prefers-reduced-motion:reduce){#mda.gn-hint,#mdf.gn-hint{animation:none}}
 .tb:has(.sr.open) .dbtn-tb{display:none}
 :root{--bg:#eef3f9;--card:#fff;--tx:#0f2238;--mu:#64748b;--n:#12355b;--t:#0ea5a4;--g:#f2b134;--ok:#16a34a;--no:#dc2626;--lv:#d97706;--ln:#e2e8f0;--sh:0 3px 12px rgba(18,53,91,.12);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root{--bg:#0b1624;--card:#13243a;--tx:#e8f0fa;--mu:#8ea3bb;--ln:#223955;--sh:0 3px 12px rgba(0,0,0,.4);color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1624;--card:#13243a;--tx:#e8f0fa;--mu:#8ea3bb;--ln:#223955;--sh:0 3px 12px rgba(0,0,0,.4);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1624;--card:#13243a;--tx:#e8f0fa;--mu:#8ea3bb;--ln:#223955;--sh:0 3px 12px rgba(0,0,0,.4);color-scheme:dark}
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -566,7 +567,7 @@ function nameUI(){var n=cName();document.title=n;document.querySelectorAll('.cnm
 <div class="gm" id="gm"><div class="gsh"><div class="ghd"><span class="gb">🎁</span><div class="gt"><b>Gift Box</b><span id="gtt"></span></div><button class="ib" id="gsa" aria-label="Share all reports"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button><button class="ib" id="gx">✕</button></div><div class="gn2 open" id="gn2"></div></div></div>
 <div class="sbar" id="sbar"><b id="sc">✔ 0 selected</b><button id="mP" style="background:#16a34a">P</button><button id="mA" style="background:#dc2626">A</button><button id="mH" style="background:#d99a1f">🏖️</button><button id="m1">→B1</button><button id="m2">→B2</button><button id="mx">✖</button></div>
 <div class="app">
-<header><div class="logo">G</div><h1 id="cren" role="button" tabindex="0" title="Change centre name" style="cursor:pointer;min-width:0;font-size:16px;overflow-wrap:break-word;white-space:normal"><span class="cnm">Gayathri Tuition Centre</span><small>✏️ Tap to rename · v5</small></h1><div class="hbar" id="hbar"><div class="hstrip" id="hstrip"><button class="ii" id="inf" aria-label="Overview"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button></div><span class="cs" id="cs" title="Cloud sync">☁️</span><button class="ii" id="hmore" aria-label="More options" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div>
+<header><div class="logo">G</div><h1 id="cren" role="button" tabindex="0" title="Change centre name" style="cursor:pointer;min-width:0;font-size:16px;overflow-wrap:break-word;white-space:normal"><span class="cnm">Gayathri Tuition Centre</span><small>✏️ Tap to rename · v5</small></h1><div class="hbar" id="hbar"><div class="hstrip" id="hstrip"><button class="ii" id="th" aria-label="Theme">🌓</button><button class="ii" id="inf" aria-label="Overview"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button></div><span class="cs" id="cs" title="Cloud sync">☁️</span><button class="ii" id="hmore" aria-label="More options" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div>
 </header>
 
 <div class="fw" id="hw"><div><div class="dash"><div class="dh"><span id="dt"></span><div style="display:flex;gap:8px;align-items:center"><button class="dsb" id="deye" type="button" aria-label="Hide amounts" title="Hide amounts"></button></div></div><div class="dg" id="dg"></div><div class="dr"><div class="dm"><div class="ring"><svg viewBox="0 0 80 80"><circle class="bk" cx="40" cy="40" r="34"/><circle class="fg" id="r1" cx="40" cy="40" r="34"/></svg><b id="p1">0%</b></div><span>Attendance<small>this month</small></span></div><div class="dm"><div class="ring"><svg viewBox="0 0 80 80"><circle class="bk" cx="40" cy="40" r="34"/><circle class="fg" id="r2" cx="40" cy="40" r="34"/></svg><b id="p2">0%</b></div><div class="fc"><span id="l2">Fees this month</span><div class="cuw" id="cuw"></div></div></div></div><button type="button" id="unc" style="display:flex;justify-content:space-between;width:100%;margin-top:8px;padding:9px 12px;border:1px dashed rgba(255,255,255,.4);border-radius:14px;background:rgba(255,255,255,.1);color:#fff;font:600 13px system-ui,sans-serif;cursor:pointer"><span id="uncl"></span><b id="uncv"></b></button><div class="dt4"><div class="tl"><i style="background:rgba(94,234,212,.28)">👥</i><div><b id="c1">0</b><span>Students</span></div></div><div class="tl"><i style="background:rgba(248,113,113,.3)">⏳</i><div><b id="c4">0</b><span>Pending</span></div></div></div></div></div></div>
@@ -607,6 +608,12 @@ function nameUI(){var n=cName();document.title=n;document.querySelectorAll('.cnm
 <script>
 var SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
 var gfl='all',p=n=>String(n).padStart(2,'0'),$=s=>document.querySelector(s);
+var TH=['light','dark'],TI={light:'☀️',dark:'🌙'},TN={light:'Day mode',dark:'Dark mode'},thm='light';
+try{thm=localStorage.getItem('gt_theme')||'light'}catch(e){}if(TH.indexOf(thm)<0)thm='light';
+function setT(t){thm=t;var r=document.documentElement;r.setAttribute('data-theme',t);$('#th').textContent=TI[t];try{localStorage.setItem('gt_theme',t)}catch(e){}
+ var m=document.querySelector('meta[name=theme-color]'),c=getComputedStyle(r).getPropertyValue('--bg').trim();if(m&&c)m.content=c}
+setT(thm);
+$('#th').onclick=()=>{setT(TH[(TH.indexOf(thm)+1)%TH.length]);toast(TN[thm])};
 function isC(s){return !s||s.conf!==false}
 function cf(s){return isC(s)?+s.fee||0:0}
 function ld(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
