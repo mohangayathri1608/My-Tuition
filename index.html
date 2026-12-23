@@ -794,10 +794,10 @@ function toast(t){var e=document.createElement('div');e.className='toast';e.text
 function confetti(el){return;var r=el.getBoundingClientRect(),cs=['#f2b134','#0ea5a4','#12355b','#16a34a','#fff'];for(var i=0;i<22;i++){var s=document.createElement('span');s.className='cf';s.style.cssText='left:'+(r.left+r.width/2)+'px;top:'+(r.top+r.height/2)+'px;background:'+cs[i%5]+';--dx:'+((Math.random()-.5)*260)+'px;--dy:'+((Math.random()-.8)*220)+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),950)}}
 function count(el,to){var f0=+el.textContent.replace(/\D/g,'')||0,t0=performance.now();(function f(t){var k=Math.min(1,(t-t0)/1000);el.textContent=Math.round(f0+(to-f0)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
 function stats(){logoUI();var m=nowM(),pd=0,col=0,tot=0,P=0,Ab=0;Object.keys(A).forEach(k=>{if(k.slice(0,7)==m)S.forEach(s=>{var v=A[k][s.id];if(v=='p')P++;if(v=='a')Ab++})});AL().forEach(s=>{Object.keys(s.paid||{}).forEach(k=>tot+=s.paid[k].amount)});
- var cc=0,uu=0,oo=0;S.forEach(s=>{if(isC(s)&&s.paid&&s.paid[m]){pd++;col+=s.paid[m].amount;var q5=s.paid[m];if(q5.mode=='cash')cc+=q5.amount;else if(q5.mode=='upi')uu+=q5.amount;else oo+=q5.amount}});
+ var cc=0,uu=0,oo=0;GL(m).forEach(s=>{if(isC(s)&&s.paid&&s.paid[m]){pd++;col+=s.paid[m].amount;var q5=s.paid[m];if(q5.mode=='cash')cc+=q5.amount;else if(q5.mode=='upi')uu+=q5.amount;else oo+=q5.amount}});
  var a=P+Ab?P/(P+Ab):0,b=S.length?pd/S.length:0;
  $('#r1').style.strokeDashoffset=214*(1-a);$('#r2').style.strokeDashoffset=214*(1-b);
- $('#p1').textContent=Math.round(a*100)+'%';var fe=0;S.forEach(s=>fe+=cf(s));$('#r2').style.strokeDashoffset=214*(1-(fe?Math.min(1,col/fe):0));$('#p2').textContent=amtHide()?'••••':'₹'+col;$('#l2').textContent=amtHide()?'Fees this month':'Paid of ₹'+fe;$('#cuw').innerHTML=amtHide()?'':'<span>Cash ₹'+cc+'</span><span>UPI ₹'+uu+'</span>'+(oo?'<span class="nm0">Not set ₹'+oo+'</span>':'');hv('c1',S.length,0);hv('c2',fe,amtHide());hv('c3',col,amtHide());hv('c4',Math.max(0,fe-col),amtHide());var un=S.filter(function(s){return !isC(s)}),uf=un.reduce(function(a,s){return a+(+s.fee||0)},0);$('#uncl').textContent='🕒 Unconfirmed fees ('+un.length+')';$('#uncv').textContent=amtHide()?'••••':'₹'+uf;$('#unc').onclick=function(){alert(un.length?un.map(function(s){return s.name+(amtHide()?'':' – ₹'+s.fee)}).join('\n'):'No unconfirmed students')};var dO=dOpen;$('#hw').classList.toggle('open',dO);$('#inf').classList.toggle('off',dO);
+ $('#p1').textContent=Math.round(a*100)+'%';var fe=0;GL(m).forEach(s=>fe+=cf(s));$('#r2').style.strokeDashoffset=214*(1-(fe?Math.min(1,col/fe):0));$('#p2').textContent=amtHide()?'••••':'₹'+col;$('#l2').textContent=amtHide()?'Fees this month':'Paid of ₹'+fe;$('#cuw').innerHTML=amtHide()?'':'<span>Cash ₹'+cc+'</span><span>UPI ₹'+uu+'</span>'+(oo?'<span class="nm0">Not set ₹'+oo+'</span>':'');hv('c1',S.length,0);hv('c2',fe,amtHide());hv('c3',col,amtHide());hv('c4',Math.max(0,fe-col),amtHide());var un=S.filter(function(s){return !isC(s)}),uf=un.reduce(function(a,s){return a+(+s.fee||0)},0);$('#uncl').textContent='🕒 Unconfirmed fees ('+un.length+')';$('#uncv').textContent=amtHide()?'••••':'₹'+uf;$('#unc').onclick=function(){alert(un.length?un.map(function(s){return s.name+(amtHide()?'':' – ₹'+s.fee)}).join('\n'):'No unconfirmed students')};var dO=dOpen;$('#hw').classList.toggle('open',dO);$('#inf').classList.toggle('off',dO);
  $('#dt').textContent=new Date().toLocaleDateString('en',{weekday:'long',day:'numeric',month:'short'});dashFx()}
 function tabsUI(){afUI();var fls=fl();[1,2].forEach(function(b){var n=fls.filter(function(s){return (s.batch||1)==b}).length,t=$('#tb'+b),dd=A[ADt()]||{},P=0,X=0,Y=0;S.forEach(function(s){if((s.batch||1)!=b)return;if(dd[s.id]=='p')P++;else if(dd[s.id]=='a')X++;else if(dd[s.id]=='h')Y++});t.innerHTML='<span class="ts"><span class="st p"><b>'+P+'</b></span><span class="bb">B'+b+'</span><span class="st a"><b>'+X+'</b></span></span><span class="tf">'+(H[ADt()]?ic('sun')+' Holiday':n+(n==1?' student':' students')+(Y?' · '+ic('sun')+Y:''))+'</span>';t.classList.toggle('on',ab==b)});}
 function ovd(s){return s.due?new Date().getDate()-s.due:-99}
@@ -1034,8 +1034,8 @@ function send(cv,txt,ph,name,onSent){cv.toBlob(function(b){var f=new File([b],na
 function modal(h){close();var m=document.createElement('div');m.className='md';m.id='md';m.innerHTML='<div class="sh2">'+h+'</div>';m.onclick=e=>{if(e.target==m)close()};document.body.appendChild(m)}
 function close(){var m=$('#md');if(m)m.remove()}
 function askSent(onSent){if(!onSent)return;modal('<h4 style="margin:0 0 6px;font-size:17px">Receipt sent to parent?</h4><p class="mu" style="margin:0 0 12px">Mark it as sent only if you actually sent the receipt on WhatsApp.</p><div class="btns"><button id="ns">Not yet</button><button class="go" id="ys">✔ Yes, sent</button></div>');$('#ns').onclick=close;$('#ys').onclick=function(){close();onSent()}}
-function preview(cv,txt,ph,name,undo,onSent){modal('<img class="rc" src="'+cv.toDataURL('image/jpeg',.9)+'"><div class="btns"><button id="cx">✖</button>'+(undo?'<button id="un">↩️ Undo</button>':'')+'<button id="dw">⬇ Save</button><button class="go" id="sd" aria-label="Share on WhatsApp" style="display:flex;align-items:center;justify-content:center;gap:7px"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Share</button></div>');
- $('#cx').onclick=close;$('#dw').onclick=()=>cv.toBlob(function(b){dl(b,name+'.jpg')},'image/jpeg',.92);$('#sd').onclick=()=>send(cv,txt,ph,name,onSent);if(undo)$('#un').onclick=()=>{undo();close()}}
+function preview(cv,txt,ph,name,undo,onSent){modal('<img class="rc" src="'+cv.toDataURL('image/jpeg',.9)+'"><div class="btns"><button id="cx">✖</button>'+(undo?'<button id="un">↩️ Undo</button>':'')+'<button id="pvs">⬇ Save</button><button class="go" id="sd" aria-label="Share on WhatsApp" style="display:flex;align-items:center;justify-content:center;gap:7px"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Share</button></div>');
+ $('#cx').onclick=close;$('#pvs').onclick=()=>cv.toBlob(function(b){dl(b,name+'.jpg')},'image/jpeg',.92);$('#sd').onclick=()=>send(cv,txt,ph,name,onSent);if(undo)$('#un').onclick=()=>{undo();close()}}
 function recSend(id,undo){var s=S.find(x=>x.id==id),d=new Date(),pd=s.paid[nowM()],mn=mname(d);
  preview(recImg(s,mn,pd),'',s.phone,'receipt-'+rcNo(nowM(),s)+'-'+s.name.replace(/[^A-Za-z0-9]+/g,'-'),undo?()=>{delete s.paid[nowM()];sv();all()}:null)}
 /* form */
@@ -1635,7 +1635,7 @@ window.mpHTML='<div class="mqw"><svg id="mqsvg" xmlns="'+NS+'" preserveAspectRat
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut,sendPasswordResetEmail}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import{initializeFirestore,getFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,onSnapshot,setDoc,deleteDoc,terminate,clearIndexedDbPersistence}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import{initializeFirestore,getFirestore,persistentLocalCache,persistentMultipleTabManager,collection,doc,onSnapshot,setDoc,deleteDoc,deleteField,waitForPendingWrites,terminate,clearIndexedDbPersistence}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 window.cloudOk=true;
 var cfg={apiKey:"AIzaSyCsTcRlW8usAcsldnxMVOgW75bibwqLTFQ",authDomain:"gayu-8260d.firebaseapp.com",projectId:"gayu-8260d",storageBucket:"gayu-8260d.firebasestorage.app",messagingSenderId:"801423864153",appId:"1:801423864153:web:97deed7f5bd4203c9a1c48"};
 var app=initializeApp(cfg),auth=getAuth(app),db;
@@ -1645,6 +1645,13 @@ var uid=null,unsubs=[],cache={},ready=false,pushT=null,sess=0;
 function sortK(o){if(Array.isArray(o))return o.map(sortK);if(o&&typeof o=='object'){var r={};Object.keys(o).sort().forEach(function(k){if(o[k]!==undefined)r[k]=sortK(o[k])});return r}return o}
 function stable(o){return JSON.stringify(sortK(o))}
 function clean(o){return JSON.parse(JSON.stringify(o))}
+function shared(p){return p.indexOf('att/')==0||p=='meta/holidays'}
+/* only the entries this phone changed, so another phone's marks are kept */
+function changes(a,b){var out={},n=0;a=a||{};b=b||{};
+ Object.keys(Object.assign({},a,b)).forEach(function(k){var x=a[k],y=b[k];
+  if((x&&typeof x=='object')||(y&&typeof y=='object')){var c=changes(x,y);if(c){out[k]=c;n++}}
+  else if(x!==y){out[k]=y===undefined?deleteField():y;n++}});
+ return n?out:null}
 /* ---- UI helpers ---- */
 function lgm(t,ok){var m=$('#lgm');m.textContent=t||'';m.className='lgm'+(ok?' ok':'')}
 function showLogin(){$('#lg').classList.remove('hide');$('#lgf').style.display='block';$('#lgp').textContent='Sign in to continue';lgm('')}
@@ -1666,25 +1673,30 @@ function applyRemote(){
  var nS=[],nL=[],nA={},nH={},nG='',nN='';
  Object.keys(cache).forEach(function(p){var d=clean(cache[p]);
   if(p.indexOf('students/')==0){var lf=d.left;delete d.left;d.paid=d.paid||{};(lf?nL:nS).push(d)}
-  else if(p.indexOf('att/')==0){Object.assign(nA,d.days||{})}
+  else if(p.indexOf('att/')==0){Object.keys(d.days||{}).forEach(function(k){if(Object.keys(d.days[k]).length)nA[k]=d.days[k]})}
   else if(p=='meta/holidays'){Object.assign(nH,d.days||{})}else if(p=='meta/profile'){nG=d.logo||'';nN=d.name||''}});
  var by=function(a,b){return (+a.id)-(+b.id)};nS.sort(by);nL.sort(by);
  window.S=nS;window.L=nL;window.A=nA;window.H=nH;window.LOGO=nG;window.TNAME=nN;try{localStorage.setItem('gt_name',nN)}catch(e){}window.nameUI();return true}
 function dref(p){var a=p.split('/');return doc(db,'users',uid,a[0],a[1])}
 /* ---- push local changes to the cloud ---- */
 window.cloudPush=function(){clearTimeout(pushT);pushT=setTimeout(doPush,250)};
-async function doPush(){pushT=null;if(!uid||!ready)return;
+async function doPush(){pushT=null;if(!uid||!ready)return true;
  var docs=buildDocs(),ops=[];
- Object.keys(docs).forEach(function(p){if(stable(docs[p])!==stable(cache[p])){ops.push([p,docs[p],cache[p]]);cache[p]=docs[p]}});
- Object.keys(cache).forEach(function(p){if(!(p in docs)){ops.push([p,null,cache[p]]);delete cache[p]}});
- if(!ops.length)return;
+ Object.keys(Object.assign({},cache,docs)).forEach(function(p){var nw=docs[p],old=cache[p];
+  if(shared(p)){var c=changes(old,nw||{days:{}});if(c){ops.push([p,c,old,true]);cache[p]=nw||{days:{}}}}
+  else if(!nw){ops.push([p,null,old]);delete cache[p]}
+  else if(stable(nw)!==stable(old)){ops.push([p,nw,old]);cache[p]=nw}});
+ if(!ops.length)return true;
  setStatus(navigator.onLine?'sync':'off');
  /* one write per record, so a single bad record cannot block the rest */
  var bad=null;
  await Promise.all(ops.map(async function(o){
-  try{if(o[1])await setDoc(dref(o[0]),o[1]);else await deleteDoc(dref(o[0]))}
+  try{if(o[3])await setDoc(dref(o[0]),o[1],{merge:true});else if(o[1])await setDoc(dref(o[0]),o[1]);else await deleteDoc(dref(o[0]))}
   catch(e){console.error(o[0],e);bad={p:o[0],c:e.code||e.message};if(o[2]===undefined)delete cache[o[0]];else cache[o[0]]=o[2]}}));
- if(bad){setStatus('err');if(window.toast)window.toast('Not saved to cloud ('+bad.p.split('/')[0]+'): '+bad.c)}else setStatus('ok')}
+ if(bad){setStatus('err');if(window.toast)window.toast('Not saved to cloud ('+bad.p.split('/')[0]+'): '+bad.c)}else setStatus('ok');
+ return !bad}
+/* send any waiting change before cloud data replaces what is on screen */
+function flush(){if(ready&&pushT){clearTimeout(pushT);doPush()}}
 /* ---- listen for cloud changes (other phones too) ---- */
 function listen(){
  unsubs.forEach(function(f){f()});unsubs=[];cache={};ready=false;var my=++sess,seen={},srv={};
@@ -1696,6 +1708,7 @@ function listen(){
  ['students','att','meta'].forEach(function(col){
   unsubs.push(onSnapshot(collection(db,'users',uid,col),function(snap){
    if(my!=sess)return;
+   flush();
    snap.docChanges().forEach(function(ch){var p=col+'/'+ch.doc.id;if(ch.type=='removed')delete cache[p];else cache[p]=ch.doc.data()});
    seen[col]=1;if(!snap.metadata.fromCache)srv[col]=1;
    if(!ready){check(false);return}
@@ -1731,7 +1744,11 @@ $('#lgf').onsubmit=async function(e){e.preventDefault();lgm('Signing in…',true
 $('#lgr').onclick=async function(){var m=$('#lge').value.trim();if(!m){lgm('Type your email first.');return}
  try{await sendPasswordResetEmail(auth,m);lgm('Reset email sent. Check your inbox.',true)}catch(err){lgm(aerr(err))}};
 $('#lo').onclick=async function(){if(!confirm('Sign out? Your data stays safe in the cloud.'))return;
- try{if(pushT){clearTimeout(pushT);await doPush()}}catch(e){}
+ var stop=function(){alert('Not signed out: some changes are not uploaded yet. Connect to the internet and try again.')};
+ if(!navigator.onLine){stop();return}
+ try{clearTimeout(pushT);var sent=doPush();
+  await Promise.race([Promise.all([sent,waitForPendingWrites(db)]).then(function(r){if(!r[0])throw 0}),new Promise(function(_,no){setTimeout(no,10000)})])}
+ catch(e){stop();return}
  try{await signOut(auth)}catch(e){}
  try{await terminate(db);await clearIndexedDbPersistence(db)}catch(e){}
  try{localStorage.removeItem('gt_logo')}catch(e){}try{await window.pTx('readwrite',function(s){return s.clear()})}catch(e){}location.reload()};
@@ -2393,12 +2410,12 @@ document.getElementById('whoBtn').onclick=function(){WHO=WHO=='M'?'G':'M';try{lo
 <script>
 /* bulk WhatsApp messages: absentees' parents / pending-fee reminders */
 function bulkList(k){return fl()}
-function bulkBar(fls){var k=(af=='ab'||af=='st')&&mdM!='fee'?'ab':(flt=='pend'?'pend':'');if(!k||sel||!fls.length)return '';return '<button class="bulk" data-k="'+k+'">📨 '+(k=='ab'?'Message parents of absentees':'Send fee reminders')+' ('+fls.length+')</button>'}
-function bulkMsg(k,s){if(k=='ab')return 'Hello, '+s.name+' was absent on '+dm(ADt())+' at '+cName()+'. Kindly let us know the reason. – '+cName()+' | https://gayathri-tuition.netlify.app';var mo=new Date().toLocaleDateString('en',{month:'long',year:'numeric'});return 'Hello, the tuition fee of ₹'+s.fee+' for '+mo+' for '+s.name+' is pending'+(s.due?' (due on '+s.due+'th)':'')+'. Kindly pay at the earliest. – '+cName()+' | https://gayathri-tuition.netlify.app'}
+function bulkBar(fls){var k=(af=='ab'||af=='st')&&mdM!='fee'?af:(flt=='pend'?'pend':'');if(!k||sel||!fls.length)return '';return '<button class="bulk" data-k="'+k+'">📨 '+(k=='ab'?'Message parents of absentees':k=='st'?'Message parents (3+ days absent)':'Send fee reminders')+' ('+fls.length+')</button>'}
+function bulkMsg(k,s){if(k=='st')return 'Hello, '+s.name+' has been absent for the last '+absRun(s.id)+' marked class days at '+cName()+'. Kindly let us know the reason. – '+cName()+' | https://gayathri-tuition.netlify.app';if(k=='ab')return 'Hello, '+s.name+' was absent on '+dm(ADt())+' at '+cName()+'. Kindly let us know the reason. – '+cName()+' | https://gayathri-tuition.netlify.app';var mo=new Date().toLocaleDateString('en',{month:'long',year:'numeric'});return 'Hello, the tuition fee of ₹'+s.fee+' for '+mo+' for '+s.name+' is pending'+(s.due?' (due on '+s.due+'th)':'')+'. Kindly pay at the earliest. – '+cName()+' | https://gayathri-tuition.netlify.app'}
 function openBulk(k){var list=fl(),rows=list.map(function(s){var ok=String(s.phone||'').replace(/\D/g,'').length>=10;return '<div class="bkr"><b>'+esc(s.name)+'</b>'+(ok?'<button data-w="'+s.id+'">Send</button>':'<em>No number</em>')+'</div>'}).join('');
- modal('<h4 style="margin:0 0 4px;font-size:17px">'+(k=='ab'?'Absentees – '+dm(ADt()):'Pending fees')+'</h4><p class="mu" style="margin:0">Tap Send for each parent; WhatsApp opens with the message ready.</p><div id="bkl">'+rows+'</div><div class="btns"><button id="bkx">Close</button></div>');
+ modal('<h4 style="margin:0 0 4px;font-size:17px">'+(k=='ab'?'Absentees – '+dm(ADt()):k=='st'?'Absent 3+ days':'Pending fees')+'</h4><p class="mu" style="margin:0">Tap Send for each parent; WhatsApp opens with the message ready.</p><div id="bkl">'+rows+'</div><div class="btns"><button id="bkx">Close</button></div>');
  $('#bkx').onclick=close;
- $('#bkl').onclick=function(e){var b=e.target.closest('button[data-w]');if(!b)return;var s=S.find(function(x){return x.id==b.dataset.w});if(!s)return;window.open('https://wa.me/'+phn(s.phone)+'?text='+encodeURIComponent(bulkMsg(k,s)),'_blank');b.textContent='✔ Sent';b.disabled=true;try{logAdd((k=='ab'?'Absent msg':'Fee reminder')+' · '+s.name)}catch(x){}}}
+ $('#bkl').onclick=function(e){var b=e.target.closest('button[data-w]');if(!b)return;var s=S.find(function(x){return x.id==b.dataset.w});if(!s)return;window.open('https://wa.me/'+phn(s.phone)+'?text='+encodeURIComponent(bulkMsg(k,s)),'_blank');b.textContent='✔ Sent';b.disabled=true;try{logAdd((k!='pend'?'Absent msg':'Fee reminder')+' · '+s.name)}catch(x){}}}
 $('#ls').addEventListener('click',function(e){var b=e.target.closest('.bulk');if(b)openBulk(b.dataset.k)});
 /* backup reminder (every 7 days) */
 setTimeout(function(){try{if(!S.length)return;var n=Date.now(),last=+localStorage.getItem('gt_lastbk')||0;if(!last){localStorage.setItem('gt_lastbk',n);return}if(n-last<6048e5||n<(+localStorage.getItem('gt_bksn')||0))return;var d=Math.floor((n-last)/864e5),b=document.createElement('div');b.id='bkb';b.innerHTML='<span>💾 Last backup '+d+' days ago</span><button id="bkn">Backup now</button><button class="l" id="bkz">Later</button>';document.body.appendChild(b);$('#bkn').onclick=function(){exp(1);b.remove()};$('#bkz').onclick=function(){try{localStorage.setItem('gt_bksn',Date.now()+864e5)}catch(x){}b.remove()}}catch(e){}},6000);
