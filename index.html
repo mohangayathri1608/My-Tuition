@@ -560,7 +560,7 @@ function nameUI(){var n=cName();document.title=n;document.querySelectorAll('.cnm
 </script>
 </head><body>
 <div class="lg" id="lg"><div class="lgc"><div class="logo">G</div><h2 class="cnm">Gayathri Tuition Centre</h2><p id="lgp"></p>
-<form id="lgf" style="display:none"><input type="email" id="lge" placeholder="Email" autocomplete="username" required><input type="password" id="lgw" placeholder="Password" autocomplete="current-password" required><button class="lgb" type="submit">Sign in</button><button class="lgr" type="button" id="lgr">Forgot password?</button></form>
+<form id="lgf" style="display:none"><input type="email" id="lge" placeholder="Email" autocomplete="username" required><div style="position:relative"><input type="password" id="lgw" placeholder="Password" autocomplete="current-password" required style="width:100%;box-sizing:border-box;padding-right:48px"><button type="button" aria-label="Show password" onclick="var i=document.getElementById('lgw'),v=i.type=='password';i.type=v?'text':'password';document.getElementById('lgsl').style.display=v?'':'none';this.setAttribute('aria-label',v?'Hide password':'Show password')" style="position:absolute;right:4px;top:0;bottom:0;margin:auto 0;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:inherit;opacity:.7;cursor:pointer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path id="lgsl" d="M4 4l16 16" style="display:none"/></svg></button></div><button class="lgb" type="submit">Sign in</button><button class="lgr" type="button" id="lgr">Forgot password?</button></form>
 <div class="lgm ok" id="lgm">Loading…</div></div></div>
 <script>setTimeout(function(){if(!window.cloudOk){var m=document.getElementById('lgm');if(m){m.className='lgm';m.textContent='Could not load. Check your internet and reload.'}}},12000)</script>
 <div class="bg"><i></i><i></i><i></i></div>
@@ -1283,6 +1283,14 @@ function changes(a,b){var out={},n=0;a=a||{};b=b||{};
   if((x&&typeof x=='object')||(y&&typeof y=='object')){var c=changes(x,y);if(c){out[k]=c;n++}}
   else if(x!==y){out[k]=y===undefined?deleteField():y;n++}});
  return n?out:null}
+/* student records: send only the fields this phone changed. Lists are sent whole, removed fields are deleted */
+function isMap(o){return !!o&&typeof o=='object'&&!Array.isArray(o)}
+function fieldChanges(a,b){var out={},n=0;
+ Object.keys(Object.assign({},a,b)).forEach(function(k){var x=a[k],y=b[k];
+  if(y===undefined){if(x!==undefined){out[k]=deleteField();n++}}
+  else if(isMap(x)&&isMap(y)){var c=fieldChanges(x,y);if(c){out[k]=c;n++}}
+  else if(stable(x)!==stable(y)){out[k]=y;n++}});
+ return n?out:null}
 /* ---- UI helpers ---- */
 function lgm(t,ok){var m=$('#lgm');m.textContent=t||'';m.className='lgm'+(ok?' ok':'')}
 function showLogin(){$('#lg').classList.remove('hide');$('#lgf').style.display='block';$('#lgp').textContent='Sign in to continue';lgm('')}
@@ -1303,7 +1311,7 @@ function applyRemote(){
  if(stable(buildDocs())===stable(cache))return false;
  var nS=[],nL=[],nA={},nH={},nG='',nN='';
  Object.keys(cache).forEach(function(p){var d=clean(cache[p]);
-  if(p.indexOf('students/')==0){var lf=d.left;delete d.left;d.paid=d.paid||{};(lf?nL:nS).push(d)}
+  if(p.indexOf('students/')==0){if(!d.name)return;var lf=d.left;delete d.left;d.paid=d.paid||{};(lf?nL:nS).push(d)}
   else if(p.indexOf('att/')==0){Object.keys(d.days||{}).forEach(function(k){if(Object.keys(d.days[k]).length)nA[k]=d.days[k]})}
   else if(p=='meta/holidays'){Object.assign(nH,d.days||{})}else if(p=='meta/profile'){nG=d.logo||'';nN=d.name||''}});
  var by=function(a,b){return (+a.id)-(+b.id)};nS.sort(by);nL.sort(by);
@@ -1316,7 +1324,7 @@ async function doPush(){pushT=null;if(!uid||!ready)return true;
  Object.keys(Object.assign({},cache,docs)).forEach(function(p){var nw=docs[p],old=cache[p];
   if(shared(p)){var c=changes(old,nw||{days:{}});if(c){ops.push([p,c,old,true]);cache[p]=nw||{days:{}}}}
   else if(!nw){ops.push([p,null,old]);delete cache[p]}
-  else if(stable(nw)!==stable(old)){ops.push([p,nw,old]);cache[p]=nw}});
+  else if(stable(nw)!==stable(old)){if(old&&p.indexOf('students/')==0)ops.push([p,fieldChanges(old,nw),old,true]);else ops.push([p,nw,old]);cache[p]=nw}});
  if(!ops.length)return true;
  setStatus(navigator.onLine?'sync':'off');
  /* one write per record, so a single bad record cannot block the rest */
