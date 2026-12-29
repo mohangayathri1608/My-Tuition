@@ -618,7 +618,7 @@ function isC(s){return !s||s.conf!==false}
 function cf(s){return isC(s)?+s.fee||0:0}
 function ld(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
 var S=[],L=[],A={},H={},q='',mon=new Date(),ed=null,ph='',gd='m',first=true;mon.setDate(1);S.concat(L).forEach(s=>s.name=s.name.toUpperCase());
-function sv(){try{window.cloudPush&&window.cloudPush()}catch(e){}}
+function sv(){try{window.cloudPush&&window.cloudPush()}catch(e){console.error(e);window.toast&&window.toast('Could not save. Please try again.')}}
 function bdg(v){return {p:'<i class="bd p">P</i>',a:'<i class="bd a">A</i>',l:'<i class="bd l">L</i>',h:'<i class="bd h">H</i>'}[v]||''}
 var adt='',showL=false,bt=1,ab=1,da=false,af='all';
 ab=1;try{da=localStorage.getItem('gt_da')=='1'}catch(e){}
@@ -1032,7 +1032,7 @@ var HD=ld('gt_h',{});function svh(){try{localStorage.setItem('gt_h',JSON.stringi
 function amtHide(){return !!HD.a}
 var dOpen=false; $('#inf').onclick=()=>{dOpen=!dOpen;stats()};
 window.LOGO='';try{window.LOGO=localStorage.getItem('gt_logo')||''}catch(e){}
-function logoUI(){var g=window.LOGO||'';document.querySelectorAll('.logo').forEach(function(e){e.textContent=g?'':cName().charAt(0).toUpperCase();e.style.background=g?'url('+g+') center/cover':''});var x=$('#lgx');if(x)x.style.display=g?'':'none';try{g?localStorage.setItem('gt_logo',g):localStorage.removeItem('gt_logo')}catch(e){}}
+function logoUI(){var g=window.LOGO||'';document.querySelectorAll('.logo').forEach(function(e){e.textContent=g?'':cName().charAt(0).toUpperCase();e.style.background=g?'url('+g+') center/cover':''});var x=$('#lgx');if(x)x.style.display=g?'':'none';try{g?localStorage.setItem('gt_logo',g):localStorage.removeItem('gt_logo')}catch(e){console.error(e);window.toast&&window.toast('Logo could not be saved on this phone')}}
 function pickLogo(){$('#lgfile').click()}
 $('#lgp2').onclick=pickLogo;document.querySelector('header .logo').onclick=pickLogo;
 $('#lgfile').onchange=e=>{var f=e.target.files[0];e.target.value='';if(!f)return;var r=new FileReader();r.onload=()=>{var im=new Image();im.onload=()=>{var s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=512;var lx=c.getContext('2d');lx.imageSmoothingQuality='high';lx.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,512,512);window.LOGO=c.toDataURL('image/jpeg',.92);sv();logoUI();toast('Photo updated')};im.onerror=()=>toast('Could not read photo');im.src=r.result};r.readAsDataURL(f)};
@@ -1077,14 +1077,14 @@ $('#phg').onclick=function(e){var d=e.target.closest('[data-id]');if(!d)return;v
  var o=pl.find(function(x){return x.id==id});if(o)phView(o,false)};
 $('#pvv').onclick=function(){pc.cap=$('#pvc').value.trim();pc.sid=pc.type=='s'?$('#pvs').value:'';pPut(pc).then(function(){$('#phvw').classList.remove('open');phRender();toast('Saved')}).catch(function(){toast('Could not save')})};
 $('#pvd').onclick=function(){if(!confirm('Delete this photo?'))return;pDel(pc.id).then(function(){$('#phvw').classList.remove('open');phRender();toast('Deleted')})};
-$('#pvh').onclick=function(){fetch(pc.img).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'photo.jpg',{type:'image/jpeg'});return navigator.share({files:[f],text:[phName(pc.sid),pc.cap].filter(Boolean).join(' - ')})}).catch(function(){})};
+$('#pvh').onclick=function(){fetch(pc.img).then(function(r){return r.blob()}).then(function(b){var f=new File([b],'photo.jpg',{type:'image/jpeg'});return navigator.share({files:[f],text:[phName(pc.sid),pc.cap].filter(Boolean).join(' - ')})}).catch(function(e){if(e&&e.name=='AbortError')return;console.error(e);window.toast&&window.toast('Could not share the photo')})};
 
 /* ---- next/previous photo (swipe or arrows) ---- */
 function phNavUI(){var i=pn?-1:pl.findIndex(function(x){return x.id==pc.id});$('#pvl').hidden=i<=0;$('#pvr').hidden=i<0||i>=pl.length-1;
  if(i>=0)$('#pvt').textContent=(pc.type=='s'?'Mark sheet ':'Memory ')+(i+1)+'/'+pl.length}
 function phGo(d){if(!pc||pn)return;var i=pl.findIndex(function(x){return x.id==pc.id}),t=pl[i+d];if(i<0||!t)return;
  var c=$('#pvc').value.trim(),s=pc.type=='s'?$('#pvs').value:'';
- if(c!==(pc.cap||'')||s!==(pc.sid||'')){pc.cap=c;pc.sid=s;pPut(pc).catch(function(){})}
+ if(c!==(pc.cap||'')||s!==(pc.sid||'')){pc.cap=c;pc.sid=s;pPut(pc).catch(function(e){console.error(e);window.toast&&window.toast('Photo details not saved')})}
  phView(t,false);var im=$('#pvi');im.className='';void im.offsetWidth;im.className=d>0?'sl':'sr2'}
 (function(){var w=$('#pvw'),x0=0,y0=0,ok=false;
  w.addEventListener('touchstart',function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY;ok=e.touches.length==1},{passive:true});
@@ -1362,7 +1362,7 @@ function listen(){
   Promise.all(chs.map(function(ch){return ch.type=='removed'?window.pTx('readwrite',function(s){return s.delete(ch.doc.id)}):window.pTx('readwrite',function(s){return s.put(ch.doc.data())})})).then(function(){
    if(chs.length){try{window.phRefresh();if(document.getElementById('phov').classList.contains('open'))window.phRender()}catch(e){}}
    if(pfirst&&!snap.metadata.fromCache){pfirst=false;window.pAll().then(function(a){a.forEach(function(o){if(!ids[o.id])upPhoto(o)})})}
-  }).catch(function(){})
+  }).catch(function(e){console.error(e);window.toast&&window.toast('Photo sync failed on this phone')})
  },function(err){if(my!=sess)return;setStatus('err');if(window.toast)window.toast(err.code=='permission-denied'?'Photos not syncing: allow "photos" in Firestore rules':'Photo sync error')}));
  setTimeout(function(){check(true)},7000)}
 async function fitPhoto(o){var d=o.img||'';if(d.length<=900000)return o;
@@ -1371,9 +1371,9 @@ async function fitPhoto(o){var d=o.img||'';if(d.length<=900000)return o;
  var x=Object.assign({},o);x.img=out;return x}
 function upPhoto(o){if(!uid)return;fitPhoto(o).then(function(x){return setDoc(doc(db,'users',uid,'photos',x.id),clean(x))}).catch(function(e){console.error(e);setStatus('err')})}
 window.cloudPhoto=upPhoto;
-window.cloudLog=function(e){if(!uid)return;setDoc(doc(db,'users',uid,'logs',e.id),e).catch(function(){})};
+window.cloudLog=function(e){if(!uid)return;setDoc(doc(db,'users',uid,'logs',e.id),e).catch(function(x){console.error(x)})};
 window.cloudLogsClear=function(){if(!uid)return;(window.LOGS||[]).forEach(function(x){deleteDoc(doc(db,'users',uid,'logs',x.id)).catch(function(){})})};
-window.cloudPhotoDel=function(id){if(!uid)return;deleteDoc(doc(db,'users',uid,'photos',id)).catch(function(){})};
+window.cloudPhotoDel=function(id){if(!uid)return;deleteDoc(doc(db,'users',uid,'photos',id)).catch(function(e){console.error(e);window.toast&&window.toast('Photo not deleted from cloud')})};
 /* ---- login / logout ---- */
 onAuthStateChanged(auth,function(u){
  if(u){uid=u.uid;showLoad('Loading your data…');listen()}
@@ -1389,8 +1389,8 @@ $('#lo').onclick=async function(){if(!confirm('Sign out? Your data stays safe in
   await Promise.race([Promise.all([sent,waitForPendingWrites(db)]).then(function(r){if(!r[0])throw 0}),new Promise(function(_,no){setTimeout(no,10000)})])}
  catch(e){stop();return}
  try{await signOut(auth)}catch(e){}
- try{await terminate(db);await clearIndexedDbPersistence(db)}catch(e){}
- try{localStorage.removeItem('gt_logo')}catch(e){}try{await window.pTx('readwrite',function(s){return s.clear()})}catch(e){}location.reload()};
+ var left=false;try{await terminate(db);await clearIndexedDbPersistence(db)}catch(e){console.error(e);left=true}
+ try{localStorage.removeItem('gt_logo')}catch(e){}try{await window.pTx('readwrite',function(s){return s.clear()})}catch(e){console.error(e);left=true}if(left)alert('Signed out, but some data may still be on this phone. Close other tabs of this app and clear the browser data for this site.');location.reload()};
 window.addEventListener('offline',function(){setStatus('off')});
 window.addEventListener('online',function(){if(ready)setStatus('ok')});
 </script>
