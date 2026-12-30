@@ -558,7 +558,71 @@ try{window.TNAME=localStorage.getItem('gt_name')||''}catch(e){window.TNAME=''}
 function cName(){return window.TNAME||window.DNAME}
 function nameUI(){var n=cName();document.title=n;document.querySelectorAll('.cnm').forEach(function(e){e.textContent=n});if(!window.LOGO)document.querySelectorAll('.logo').forEach(function(e){e.textContent=n.charAt(0).toUpperCase()})}
 </script>
-</head><body>
+<style id="soft-liquid">
+:root{--bg:#e6ecf5;--card:#e6ecf5;--ln:#d3dbe8;--sh:6px 6px 14px #bfc8d9,-6px -6px 14px #fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#152235;--card:#152235;--ln:#263a55;--sh:6px 6px 14px #0b1320,-6px -6px 14px #1f314b}}
+:root[data-theme="dark"]{--bg:#152235;--card:#152235;--ln:#263a55;--sh:6px 6px 14px #0b1320,-6px -6px 14px #1f314b}
+.row,.fm,.rp,.gw,.sr,.ii,.ib,.sh2,.btns button:not(.go):not(.pr):not(.dl){box-shadow:var(--sh)}
+.row{border-radius:26px;border-left:0;margin-bottom:14px}
+.row.p{box-shadow:var(--sh),inset 6px 0 0 var(--ok)}.row.a{box-shadow:var(--sh),inset 6px 0 0 var(--no)}.row.l{box-shadow:var(--sh),inset 6px 0 0 var(--lv)}
+.fm input[type=text],.fm input[type=tel],.fm input[type=number],.gn button{border:0;box-shadow:inset 4px 4px 9px rgba(100,116,150,.28),inset -4px -4px 9px rgba(255,255,255,.12)}
+.ib:active,.ii:active,.btns button:active{box-shadow:inset 3px 3px 7px rgba(80,100,130,.35)}
+.add,.pay,.btns .pr,.btns .go,.av{border-radius:999px}
+.hero{border-radius:36px;isolation:isolate;box-shadow:var(--sh),inset 0 2px 8px rgba(255,255,255,.35)}
+.hero>*{position:relative;z-index:1}
+.hero::before,.hero::after{content:"";position:absolute;z-index:0;left:-50%;right:auto;top:58%;width:200%;height:auto;aspect-ratio:1;border:0;border-radius:42%;background:rgba(94,234,212,.22);animation:liq 11s linear infinite;pointer-events:none}
+.hero::after{top:64%;border-radius:40%;background:rgba(255,255,255,.12);animation-duration:7s}
+@keyframes liq{to{transform:rotate(360deg)}}
+.bg i{border-radius:42% 58% 63% 37%/45% 40% 60% 55%}
+@media (prefers-reduced-motion:reduce){.hero::before,.hero::after,.bg i{animation:none}}
+</style><style id="video-fx">
+.wc{background:var(--card);border-radius:30px;box-shadow:var(--sh);padding:14px;margin-bottom:14px}
+.well,.tabs{border-radius:22px;box-shadow:inset 4px 4px 9px rgba(100,116,150,.28),inset -4px -4px 9px rgba(255,255,255,.14)}
+.wt{display:flex;position:relative;width:180px;padding:4px;margin-bottom:10px}
+.wt button,.wg button{position:relative;z-index:1;border:0;background:none;color:var(--tx);cursor:pointer;font:600 13px system-ui}
+.wt button{flex:1;padding:8px}
+.tabs{position:relative;padding:6px}
+.pill{position:absolute;left:0;top:0;border-radius:18px;background:var(--card);box-shadow:var(--sh);pointer-events:none;transition:transform .5s cubic-bezier(.3,1.35,.5,1),width .5s cubic-bezier(.3,1.35,.5,1),height .3s}
+.tabs>.pill{background:linear-gradient(135deg,var(--n),var(--t))}
+.tabs>button{position:relative;z-index:1}
+.tabs>button.on{background:none!important;box-shadow:none!important}
+.wg{position:relative;display:grid;grid-template-columns:repeat(7,1fr);padding:6px;overflow:hidden;transition:height .5s cubic-bezier(.3,1.15,.4,1)}
+.wg button{height:42px;padding:0}
+.wg .o{opacity:.35}.wg button:disabled{opacity:.25;cursor:default}.wg .s{color:var(--t);font-weight:800}
+.fadein{animation:fadein .45s ease}
+@keyframes fadein{from{opacity:0;filter:blur(4px);transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.pill,.wg{transition:none}.fadein{animation:none}}
+</style>
+<script id="video-fx-js">
+addEventListener('DOMContentLoaded',function(){
+var inp=document.getElementById('dpk'),db=document.querySelector('.db'),tabs=document.getElementById('tabs');
+function el(t,c,p){var e=document.createElement(t);e.className=c||'';if(p)p.appendChild(e);return e}
+function place(p,t){if(!t||!t.offsetWidth){p.style.opacity=0;return}p.style.opacity=1;p.style.width=t.offsetWidth+'px';p.style.height=t.offsetHeight+'px';p.style.transform='translate('+t.offsetLeft+'px,'+t.offsetTop+'px)'}
+var tp=tabs&&el('i','pill',tabs);
+function tabPill(){if(tp){if(!tp.isConnected)tabs.appendChild(tp);place(tp,tabs.querySelector(':scope>button.on'))}}
+if(tabs)new MutationObserver(function(m){if(m.some(function(x){return x.target!==tp}))tabPill()}).observe(tabs,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+addEventListener('resize',tabPill);setInterval(tabPill,800);
+if(!inp||!db)return;
+var card=el('div','wc');db.parentNode.insertBefore(card,db);
+var top=el('div','wt well',card),tg=el('i','pill',top),g=el('div','wg well',card),sg=el('i','pill',g);
+var month=false,cells=[],key='',seen='';
+var btn=['Week','Month'].map(function(n,i){var b=el('button','',top);b.type='button';b.textContent=n;b.onclick=function(){month=!!i;draw()};return b});
+function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function draw(){
+var v=inp.value||iso(new Date()),d=new Date(v+'T12:00'),a=new Date(d),n=7;
+if(month){a.setDate(1);n=Math.ceil(((a.getDay()+6)%7+new Date(d.getFullYear(),d.getMonth()+1,0).getDate())/7)*7}
+a.setDate(a.getDate()-(a.getDay()+6)%7);
+var k=iso(a)+n;
+if(k!==key){key=k;cells.forEach(function(c){c.remove()});cells=[];
+for(var i=0;i<n;i++){var c=el('button','fadein',g);c.type='button';var x=new Date(a);x.setDate(a.getDate()+i);c.textContent=x.getDate();c.dataset.d=iso(x);c.onclick=function(){inp.value=this.dataset.d;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}));draw()};cells.push(c)}}
+g.style.height=(n/7*42+12)+'px';
+var on;cells.forEach(function(c){var s=c.dataset.d===v;c.classList.toggle('s',s);c.disabled=!!inp.max&&c.dataset.d>inp.max;c.classList.toggle('o',month&&+c.dataset.d.slice(5,7)!==d.getMonth()+1);if(s)on=c});
+place(sg,on);place(tg,btn[+month]);
+if(seen!==v){seen=v;var l=document.getElementById('dl');if(l){l.classList.remove('fadein');void l.offsetWidth;l.classList.add('fadein')}}
+}
+draw();setInterval(draw,500);
+});
+</script></head><body>
 <div class="lg" id="lg"><div class="lgc"><div class="logo">G</div><h2 class="cnm">Gayathri Tuition Centre</h2><p id="lgp"></p>
 <form id="lgf" style="display:none"><input type="email" id="lge" placeholder="Email" autocomplete="username" required><div style="position:relative"><input type="password" id="lgw" placeholder="Password" autocomplete="current-password" required style="width:100%;box-sizing:border-box;padding-right:48px"><button type="button" aria-label="Show password" onclick="var i=document.getElementById('lgw'),v=i.type=='password';i.type=v?'text':'password';document.getElementById('lgsl').style.display=v?'':'none';this.setAttribute('aria-label',v?'Hide password':'Show password')" style="position:absolute;right:4px;top:0;bottom:0;margin:auto 0;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:inherit;opacity:.7;cursor:pointer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path id="lgsl" d="M4 4l16 16" style="display:none"/></svg></button></div><button class="lgb" type="submit">Sign in</button><button class="lgr" type="button" id="lgr">Forgot password?</button></form>
 <div class="lgm ok" id="lgm">Loading…</div></div></div>
