@@ -643,7 +643,36 @@ draw();setInterval(draw,500);
 .fm.cp .fgb .gn button{font-size:20px}
 .fm.cp .sibw{margin:0 0 8px}.fm.cp .sibw label{font-size:20px}.fm.cp .sibw select{padding:8px 10px}
 .fm.cp .fmore{padding:2px;margin-bottom:6px;font-size:13px}
-</style></head><body>
+</style><style id="studio-look">
+:root[data-look=studio]{--bg:#c6c2bf;--card:#dedbd8;--tx:#33302e;--mu:#625c58;--ln:#b3aeaa;--n:#4a4542;--t:#a35f00;--glow:#ffb43a;--hi:#fbfaf9;--lo:#bfbab6;
+--sh:inset 0 1px 0 var(--hi),0 3px 0 var(--glow),0 4px 10px rgba(255,170,40,.45),0 10px 18px rgba(60,45,30,.2)}
+:root[data-look=studio][data-theme=dark]{--bg:#242322;--card:#383634;--tx:#f1eeeb;--mu:#b5aea8;--ln:#4a4744;--t:#ffb43a;--hi:#55524f;--lo:#2c2a29;--sh:inset 0 1px 0 var(--hi),0 3px 0 var(--glow),0 4px 12px rgba(255,170,40,.4),0 10px 18px rgba(0,0,0,.45)}
+[data-look=studio] body{background:var(--bg) repeating-linear-gradient(45deg,transparent 0 95px,rgba(90,80,70,.16) 95px 96px) fixed}
+[data-look=studio] body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(-45deg,transparent 0 95px,rgba(90,80,70,.1) 95px 96px);z-index:-1}
+[data-look=studio] .bg{display:none}
+/* raised keys */
+[data-look=studio] :is(.ii,.ib,.add,.dbtn,.btns button,.flt button,.gn button,.chips div,.seg button,.cph button,.phf button,.pmr button,.tabs button,.lgc button.lgb,.sr){border:0;color:var(--tx);background:linear-gradient(160deg,var(--hi),var(--card) 45%,var(--lo));box-shadow:var(--sh);transition:transform .12s,box-shadow .12s}
+[data-look=studio] :is(.ii,.ib){border-radius:50%}
+[data-look=studio] :is(.add,.dbtn,.btns button,.flt button,.gn button,.seg button,.tabs button,.lgc button.lgb){border-radius:999px}
+[data-look=studio] :is(.ii,.ib,.add,.dbtn,.btns button,.flt button,.gn button,.seg button,.cph button,.phf button,.pmr button,.tabs button,.lgc button.lgb):active{transform:translateY(3px);box-shadow:inset 0 2px 6px rgba(0,0,0,.2),0 0 0 1px var(--glow),0 0 10px rgba(255,170,40,.6)}
+/* selected = pushed in and lit */
+[data-look=studio] :is(.tabs button.on,.flt button.on,.gn .on,.seg .on,.cph button.on,.dbtn.on,.add.x){background:var(--card);color:var(--t);box-shadow:inset 0 3px 7px rgba(0,0,0,.2),0 0 0 2px var(--glow),0 0 14px rgba(255,170,40,.65)}
+/* keep the meaning of coloured actions */
+[data-look=studio] .btns .go{background:#157f3b;color:#fff}
+[data-look=studio] .btns .pr{background:#1d4ed8;color:#fff}
+[data-look=studio] .btns .dl{background:#c42121;color:#fff}
+/* panels */
+[data-look=studio] :is(.row,.card2,.dm,.tl,.mini,.md,.sh2,.gsh,.lgc,.pop,.shc){background-color:var(--card);box-shadow:var(--sh)}
+[data-look=studio] :is(.hero,.dash){background:linear-gradient(160deg,var(--hi),var(--card) 40%,var(--lo));color:var(--tx);animation:none;box-shadow:var(--sh)}
+[data-look=studio] :is(.hero,.dash) *{color:inherit;text-shadow:none}
+[data-look=studio] :is(.hero,.dash)::before,[data-look=studio] :is(.hero,.dash)::after{display:none}
+[data-look=studio] .rg circle{stroke:var(--lo)}
+[data-look=studio] .rg .fg{stroke:var(--glow);filter:drop-shadow(0 0 4px var(--glow))}
+[data-look=studio] :is(input,select){background:var(--lo);color:var(--tx);box-shadow:inset 0 2px 5px rgba(0,0,0,.18);border-color:transparent}
+[data-look=studio] header .logo{background:var(--card);color:var(--t);border-radius:50%;box-shadow:var(--sh)}
+[data-look=studio] :focus-visible{outline:3px solid var(--t);outline-offset:2px}
+</style>
+</head><body>
 <div class="lg" id="lg"><div class="lgc"><div class="logo">G</div><h2 class="cnm">Gayathri Tuition Centre</h2><p id="lgp"></p>
 <form id="lgf" style="display:none"><input type="email" id="lge" placeholder="Email" autocomplete="username" required><div style="position:relative"><input type="password" id="lgw" placeholder="Password" autocomplete="current-password" required style="width:100%;box-sizing:border-box;padding-right:48px"><button type="button" aria-label="Show password" onclick="var i=document.getElementById('lgw'),v=i.type=='password';i.type=v?'text':'password';document.getElementById('lgsl').style.display=v?'':'none';this.setAttribute('aria-label',v?'Hide password':'Show password')" style="position:absolute;right:4px;top:0;bottom:0;margin:auto 0;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:inherit;opacity:.7;cursor:pointer"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path id="lgsl" d="M4 4l16 16" style="display:none"/></svg></button></div><button class="lgb" type="submit">Sign in</button><button class="lgr" type="button" id="lgr">Forgot password?</button></form>
 <div class="lgm ok" id="lgm">Loading…</div></div></div>
@@ -652,7 +681,7 @@ draw();setInterval(draw,500);
 <div class="gm" id="gm"><div class="gsh"><div class="ghd"><span class="gb">🎁</span><div class="gt"><b>Gift Box</b><span id="gtt"></span></div><button class="ib" id="gsa" aria-label="Share all reports"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button><button class="ib" id="gx">✕</button></div><div class="gn2 open" id="gn2"></div></div></div>
 <div class="sbar" id="sbar"><b id="sc">✔ 0 selected</b><button id="mP" style="background:#16a34a">P</button><button id="mA" style="background:#dc2626">A</button><button id="mH" style="background:#d99a1f">🏖️</button><button id="m1">→B1</button><button id="m2">→B2</button><button id="mx">✖</button></div>
 <div class="app">
-<header><div class="logo">G</div><h1 id="cren" role="button" tabindex="0" title="Change centre name" style="cursor:pointer;min-width:0;font-size:16px;overflow-wrap:break-word;white-space:normal"><span class="cnm">Gayathri Tuition Centre</span><small>✏️ Tap to rename · v10</small></h1><div class="hbar" id="hbar"><div class="hstrip" id="hstrip"><button class="ii" id="th" aria-label="Theme">🌓</button><button class="ii" id="inf" aria-label="Overview"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button></div><span class="cs" id="cs" title="Cloud sync">☁️</span><button class="ii" id="hmore" aria-label="More options" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div>
+<header><div class="logo">G</div><h1 id="cren" role="button" tabindex="0" title="Change centre name" style="cursor:pointer;min-width:0;font-size:16px;overflow-wrap:break-word;white-space:normal"><span class="cnm">Gayathri Tuition Centre</span><small>✏️ Tap to rename · v10</small></h1><div class="hbar" id="hbar"><div class="hstrip" id="hstrip"><button class="ii" id="lookb" type="button" aria-label="Switch style" title="Switch style">🎛️</button><button class="ii" id="th" aria-label="Theme">🌓</button><button class="ii" id="inf" aria-label="Overview"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button></div><span class="cs" id="cs" title="Cloud sync">☁️</span><button class="ii" id="hmore" aria-label="More options" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div>
 </header>
 
 <div class="fw" id="hw"><div><div class="dash"><div class="dh"><span id="dt"></span><div style="display:flex;gap:8px;align-items:center"><button class="dsb" id="deye" type="button" aria-label="Hide amounts" title="Hide amounts"></button></div></div><div class="dg" id="dg"></div><div class="dr"><div class="dm"><div class="ring"><svg viewBox="0 0 80 80"><circle class="bk" cx="40" cy="40" r="34"/><circle class="fg" id="r1" cx="40" cy="40" r="34"/></svg><b id="p1">0%</b></div><span>Attendance<small>this month</small></span></div><div class="dm"><div class="ring"><svg viewBox="0 0 80 80"><circle class="bk" cx="40" cy="40" r="34"/><circle class="fg" id="r2" cx="40" cy="40" r="34"/></svg><b id="p2">0%</b></div><div class="fc"><span id="l2">Fees this month</span><div class="cuw" id="cuw"></div></div></div></div><button type="button" id="unc" style="display:flex;justify-content:space-between;width:100%;margin-top:8px;padding:9px 12px;border:1px dashed rgba(255,255,255,.4);border-radius:14px;background:rgba(255,255,255,.1);color:#fff;font:600 13px system-ui,sans-serif;cursor:pointer"><span id="uncl"></span><b id="uncv"></b></button><div class="dt4"><div class="tl"><i style="background:rgba(94,234,212,.28)">👥</i><div><b id="c1">0</b><span>Students</span></div></div><div class="tl"><i style="background:rgba(248,113,113,.3)">⏳</i><div><b id="c4">0</b><span>Pending</span></div></div></div></div></div></div>
@@ -2116,4 +2145,11 @@ setTimeout(check,4000);setInterval(check,6e4);
 })();
 </script>
 
+<script>(function(){var r=document.documentElement,b=document.getElementById('lookb');
+function set(v){if(v=='studio')r.setAttribute('data-look',v);else r.removeAttribute('data-look');
+b.setAttribute('aria-pressed',v=='studio');try{localStorage.setItem('gt_look',v)}catch(e){}
+var m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(r).getPropertyValue('--bg').trim()}
+var v='default';try{v=localStorage.getItem('gt_look')||v}catch(e){}set(v);
+b.onclick=function(){v=r.hasAttribute('data-look')?'default':'studio';set(v);if(window.toast)toast(v=='studio'?'Studio style':'Default style')};
+document.getElementById('th').addEventListener('click',function(){set(v)})})();</script>
 </body></html>
