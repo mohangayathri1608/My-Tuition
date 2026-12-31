@@ -578,7 +578,12 @@ function nameUI(){var n=cName();document.title=n;document.querySelectorAll('.cnm
 </style><style id="video-fx">
 .wc{background:var(--card);border-radius:30px;box-shadow:var(--sh);padding:14px;margin-bottom:14px}
 .well,.tabs{border-radius:22px;box-shadow:inset 4px 4px 9px rgba(100,116,150,.28),inset -4px -4px 9px rgba(255,255,255,.14)}
-.wt{display:flex;position:relative;width:180px;padding:4px;margin-bottom:10px}
+.db{display:none!important}
+.wh{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:10px}
+.wn{display:flex;align-items:center;gap:4px;font:700 13px system-ui;color:var(--tx);white-space:nowrap}
+.wn button{width:36px;height:36px;border:0;border-radius:12px;background:var(--card);box-shadow:var(--sh);color:var(--t);font-size:20px;cursor:pointer}
+.wn button:disabled{opacity:.3}
+.wt{display:flex;position:relative;width:150px;padding:4px}
 .wt button,.wg button{position:relative;z-index:1;border:0;background:none;color:var(--tx);cursor:pointer;font:600 13px system-ui}
 .wt button{flex:1;padding:8px}
 .tabs{position:relative;padding:6px}
@@ -604,9 +609,13 @@ if(tabs)new MutationObserver(function(m){if(m.some(function(x){return x.target!=
 addEventListener('resize',tabPill);setInterval(tabPill,800);
 if(!inp||!db)return;
 var card=el('div','wc');db.parentNode.insertBefore(card,db);
-var top=el('div','wt well',card),tg=el('i','pill',top),g=el('div','wg well',card),sg=el('i','pill',g);
+var hd=el('div','wh',card),top=el('div','wt well',hd),tg=el('i','pill',top),g=el('div','wg well',card),sg=el('i','pill',g);
 var month=false,cells=[],key='',seen='';
 var btn=['Week','Month'].map(function(n,i){var b=el('button','',top);b.type='button';b.textContent=n;b.onclick=function(){month=!!i;draw()};return b});
+var nav=el('div','wn',hd),pv=el('button','',nav),ml=el('span','',nav),nx=el('button','',nav);
+pv.type=nx.type='button';pv.textContent='‹';nx.textContent='›';pv.setAttribute('aria-label','Earlier');nx.setAttribute('aria-label','Later');
+function step(n){var d=new Date((inp.value||iso(new Date()))+'T12:00');if(month){var day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}else d.setDate(d.getDate()+7*n);var v=iso(d);if(inp.max&&v>inp.max)v=inp.max;inp.value=v;inp.dispatchEvent(new Event('change',{bubbles:true}));draw()}
+pv.onclick=function(){step(-1)};nx.onclick=function(){step(1)};
 function iso(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
 function draw(){
 var v=inp.value||iso(new Date()),d=new Date(v+'T12:00'),a=new Date(d),n=7;
@@ -618,6 +627,8 @@ for(var i=0;i<n;i++){var c=el('button','fadein',g);c.type='button';var x=new Dat
 g.style.height=(n/7*42+12)+'px';
 var on;cells.forEach(function(c){var s=c.dataset.d===v;c.classList.toggle('s',s);c.disabled=!!inp.max&&c.dataset.d>inp.max;c.classList.toggle('o',month&&+c.dataset.d.slice(5,7)!==d.getMonth()+1);if(s)on=c});
 place(sg,on);place(tg,btn[+month]);
+ml.textContent=d.toLocaleDateString('en-IN',{month:'short',year:'numeric'});
+var m=inp.max;nx.disabled=!!m&&(month?v.slice(0,7)>=m.slice(0,7):cells.some(function(c){return c.dataset.d===m}));
 if(seen!==v){seen=v;var l=document.getElementById('dl');if(l){l.classList.remove('fadein');void l.offsetWidth;l.classList.add('fadein')}}
 }
 draw();setInterval(draw,500);
@@ -631,7 +642,7 @@ draw();setInterval(draw,500);
 <div class="gm" id="gm"><div class="gsh"><div class="ghd"><span class="gb">🎁</span><div class="gt"><b>Gift Box</b><span id="gtt"></span></div><button class="ib" id="gsa" aria-label="Share all reports"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button><button class="ib" id="gx">✕</button></div><div class="gn2 open" id="gn2"></div></div></div>
 <div class="sbar" id="sbar"><b id="sc">✔ 0 selected</b><button id="mP" style="background:#16a34a">P</button><button id="mA" style="background:#dc2626">A</button><button id="mH" style="background:#d99a1f">🏖️</button><button id="m1">→B1</button><button id="m2">→B2</button><button id="mx">✖</button></div>
 <div class="app">
-<header><div class="logo">G</div><h1 id="cren" role="button" tabindex="0" title="Change centre name" style="cursor:pointer;min-width:0;font-size:16px;overflow-wrap:break-word;white-space:normal"><span class="cnm">Gayathri Tuition Centre</span><small>✏️ Tap to rename · v7</small></h1><div class="hbar" id="hbar"><div class="hstrip" id="hstrip"><button class="ii" id="th" aria-label="Theme">🌓</button><button class="ii" id="inf" aria-label="Overview"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button></div><span class="cs" id="cs" title="Cloud sync">☁️</span><button class="ii" id="hmore" aria-label="More options" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div>
+<header><div class="logo">G</div><h1 id="cren" role="button" tabindex="0" title="Change centre name" style="cursor:pointer;min-width:0;font-size:16px;overflow-wrap:break-word;white-space:normal"><span class="cnm">Gayathri Tuition Centre</span><small>✏️ Tap to rename · v9</small></h1><div class="hbar" id="hbar"><div class="hstrip" id="hstrip"><button class="ii" id="th" aria-label="Theme">🌓</button><button class="ii" id="inf" aria-label="Overview"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button></div><span class="cs" id="cs" title="Cloud sync">☁️</span><button class="ii" id="hmore" aria-label="More options" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button></div>
 </header>
 
 <div class="fw" id="hw"><div><div class="dash"><div class="dh"><span id="dt"></span><div style="display:flex;gap:8px;align-items:center"><button class="dsb" id="deye" type="button" aria-label="Hide amounts" title="Hide amounts"></button></div></div><div class="dg" id="dg"></div><div class="dr"><div class="dm"><div class="ring"><svg viewBox="0 0 80 80"><circle class="bk" cx="40" cy="40" r="34"/><circle class="fg" id="r1" cx="40" cy="40" r="34"/></svg><b id="p1">0%</b></div><span>Attendance<small>this month</small></span></div><div class="dm"><div class="ring"><svg viewBox="0 0 80 80"><circle class="bk" cx="40" cy="40" r="34"/><circle class="fg" id="r2" cx="40" cy="40" r="34"/></svg><b id="p2">0%</b></div><div class="fc"><span id="l2">Fees this month</span><div class="cuw" id="cuw"></div></div></div></div><button type="button" id="unc" style="display:flex;justify-content:space-between;width:100%;margin-top:8px;padding:9px 12px;border:1px dashed rgba(255,255,255,.4);border-radius:14px;background:rgba(255,255,255,.1);color:#fff;font:600 13px system-ui,sans-serif;cursor:pointer"><span id="uncl"></span><b id="uncv"></b></button><div class="dt4"><div class="tl"><i style="background:rgba(94,234,212,.28)">👥</i><div><b id="c1">0</b><span>Students</span></div></div><div class="tl"><i style="background:rgba(248,113,113,.3)">⏳</i><div><b id="c4">0</b><span>Pending</span></div></div></div></div></div></div>
