@@ -2152,4 +2152,92 @@ var m=document.querySelector('meta[name=theme-color]');if(m)m.content=getCompute
 var v='default';try{v=localStorage.getItem('gt_look')||v}catch(e){}set(v);
 b.onclick=function(){v=r.hasAttribute('data-look')?'default':'studio';set(v);if(window.toast)toast(v=='studio'?'Studio style':'Default style')};
 document.getElementById('th').addEventListener('click',function(){set(v)})})();</script>
+<style>
+#dpk{pointer-events:none}
+.mc{position:fixed;inset:0;z-index:40;background:rgba(5,12,25,.55);display:grid;place-items:center;padding:10px}
+.mc[hidden]{display:none}
+.mc-box{--a:var(--t);--f:var(--bg);--i:var(--tx);--m:var(--mu);width:100%;max-width:420px;background:var(--f);color:var(--i);border-radius:28px;padding:14px 10px 14px 0;display:grid;grid-template-columns:82px 1fr;overflow:hidden}
+.mc button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.mc-dial{position:relative;touch-action:none;cursor:grab}
+.mc-dial::before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;right:68px;top:calc(50% - 180px);box-shadow:8px 0 18px rgba(0,0,0,.18)}
+.mc-dial::after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--a);box-shadow:0 0 10px var(--a);left:9px;top:calc(50% - 5px)}
+.mc .mc-n{position:absolute;left:24px;top:calc(50% - 22px);width:52px;height:44px;font-weight:800;font-size:34px;transition:transform .55s cubic-bezier(.25,1,.35,1),opacity .55s}
+.mc-card{background:var(--card);border-radius:22px;padding:12px 8px;box-shadow:0 12px 28px rgba(0,0,0,.18),0 -3px 14px rgba(255,255,255,.12)}
+.mc-hd{display:flex;align-items:center;gap:6px;margin:0 2px 8px}
+.mc-hd b{flex:1;font-size:15px}
+.mc .mc-hd button{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--n),var(--t));color:#fff;font-size:20px}
+.mc-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px 0;text-align:center}
+.mc-g span{font-size:11px;font-weight:700;padding:4px 0}
+.mc .mc-g button{height:34px;border-radius:9px;font-size:13px;animation:mcin .4s both}
+.mc .mc-g .o{color:var(--m)}
+.mc .mc-g .s{background:linear-gradient(135deg,var(--n),var(--t));color:#fff;font-weight:800}
+.mc .mc-g button:disabled{opacity:.3;cursor:default}
+@keyframes mcin{from{opacity:0;filter:blur(5px);transform:translateY(calc(var(--d)*16px))}}
+.mc-ft{grid-column:2;display:flex;justify-content:space-between;align-items:center;margin:14px 6px 0;font-size:13px}
+.mc .mc-ft button{color:var(--a);font-weight:800;padding:8px}
+.mc button:focus-visible{outline:2px solid var(--a)}
+@media (prefers-reduced-motion:reduce){.mc .mc-n{transition:none}.mc .mc-g button{animation:none}}
+</style>
+<div class="mc" hidden role="dialog" aria-modal="true" aria-label="Choose date"><div class="mc-box">
+<div class="mc-dial"></div>
+<div class="mc-card"><div class="mc-hd"><b aria-live="polite"></b><button type="button" data-s="-1" aria-label="Previous month">‹</button><button type="button" data-s="1" aria-label="Next month">›</button></div><div class="mc-g"></div></div>
+<div class="mc-ft"><span></span><div><button type="button" class="mc-t">Today</button><button type="button" class="mc-x">Close</button></div></div>
+</div></div>
+<script>
+(function(){
+var inp=document.getElementById('dpk'),lab=document.getElementById('dlb'),mc=document.querySelector('.mc');
+if(!inp||!lab||!mc)return;
+function q(s){return mc.querySelector(s)}
+var dial=q('.mc-dial'),grid=q('.mc-g'),nums={},cur=0;
+function two(n){return ('0'+n).slice(-2)}
+function iso(d){return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate())}
+function sel(){return inp.value||iso(new Date())}
+function idx(s){return +s.slice(0,4)*12+ +s.slice(5,7)-1}
+function maxI(){return idx(inp.max||'9999-12-31')}
+function drawDial(){
+ for(var k in nums)if(Math.abs(k-cur)>4){nums[k].remove();delete nums[k]}
+ var fresh=[];
+ for(var i=cur-4;i<=cur+4;i++)if(!nums[i]){var b=document.createElement('button');b.type='button';b.className='mc-n';b.textContent=two((i%12+12)%12+1);b.dataset.i=i;nums[i]=b;dial.appendChild(b);fresh.push(i)}
+ function put(i,at){var o=i-at,a=o*.36;nums[i].style.transform='translate('+(Math.cos(a)*170-170)+'px,'+(Math.sin(a)*170)+'px) rotate('+o*20+'deg) scale('+(o?.6:1)+')';nums[i].style.opacity=i>maxI()?.12:Math.max(0,1-Math.abs(o)*.3)}
+ fresh.forEach(function(i){put(i,drawDial.last===undefined?cur:drawDial.last)});
+ dial.offsetWidth;
+ for(var j in nums)put(+j,cur);
+ drawDial.last=cur;
+}
+function draw(dir){
+ var y=Math.floor(cur/12),m=cur-y*12,first=new Date(y,m,1,12),lead=(first.getDay()+6)%7,n=Math.ceil((lead+new Date(y,m+1,0).getDate())/7)*7,v=sel();
+ q('.mc-hd b').textContent=first.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+ grid.innerHTML='';
+ ['Mo','Tu','We','Th','Fr','Sa','Su'].forEach(function(t){var s=document.createElement('span');s.textContent=t;grid.appendChild(s)});
+ for(var i=0;i<n;i++){var d=new Date(y,m,1-lead+i,12),s=iso(d),b=document.createElement('button');b.type='button';b.textContent=d.getDate();b.dataset.d=s;
+  b.className=(d.getMonth()!==m?'o ':'')+(s===v?'s':'');b.disabled=!!inp.max&&s>inp.max;
+  b.style.setProperty('--d',dir||1);b.style.animationDelay=(Math.floor(i/7)*45+i%7*12)+'ms';grid.appendChild(b)}
+ q('[data-s="1"]').disabled=cur>=maxI();q('[data-s="1"]').style.opacity=cur>=maxI()?.35:1;
+ q('.mc-ft span').textContent=new Date(v+'T12:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+ drawDial();
+}
+function go(i){i=Math.min(i,maxI());if(i!==cur){var dir=i>cur?1:-1;cur=i;draw(dir)}}
+function pick(v){inp.value=v;inp.dispatchEvent(new Event('input',{bubbles:true}));inp.dispatchEvent(new Event('change',{bubbles:true}))}
+function open(){cur=idx(sel());for(var k in nums){nums[k].remove();delete nums[k]}drawDial.last=undefined;mc.hidden=false;draw(1);q('.mc-x').focus()}
+function close(){mc.hidden=true}
+lab.addEventListener('click',function(e){e.preventDefault();open()});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.wc .wn span'))open()});
+var st=document.createElement('style');st.textContent='.wc .wn span{cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px;padding:8px 0}';document.head.appendChild(st);
+lab.tabIndex=0;lab.setAttribute('role','button');
+lab.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+var y0=null,moved=false;
+dial.addEventListener('pointerdown',function(e){y0=e.clientY;moved=false;dial.setPointerCapture(e.pointerId)});
+dial.addEventListener('pointermove',function(e){if(y0===null)return;var s=Math.trunc((y0-e.clientY)/45);if(s){moved=true;y0=e.clientY;go(cur+s)}});
+dial.addEventListener('pointerup',function(e){y0=null;if(moved)return;var t=document.elementFromPoint(e.clientX,e.clientY);if(t&&t.dataset.i)go(+t.dataset.i)});
+dial.addEventListener('pointercancel',function(){y0=null});
+dial.addEventListener('click',function(e){if(e.detail===0&&e.target.dataset.i)go(+e.target.dataset.i)});
+dial.addEventListener('wheel',function(e){e.preventDefault();go(cur+Math.sign(e.deltaY))},{passive:false});
+mc.addEventListener('click',function(e){var t=e.target;
+ if(t===mc||t.classList.contains('mc-x'))close();
+ else if(t.dataset.s)go(cur+ +t.dataset.s);
+ else if(t.classList.contains('mc-t')){pick(inp.max||iso(new Date()));close()}
+ else if(t.dataset.d){pick(t.dataset.d);cur=idx(t.dataset.d);draw(1);setTimeout(close,250)}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+</script>
 </body></html>
