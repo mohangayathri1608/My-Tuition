@@ -351,6 +351,7 @@ header h1{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;t
 .phsb button{border:0;border-radius:14px;padding:12px 16px;font-weight:700;font-size:14px;cursor:pointer;background:var(--bg);color:var(--tx)}.phsb .go{background:#25d366;color:#fff}
 #blv{position:fixed;inset:0;z-index:9998;display:none;background:rgba(120,120,130,.35);-webkit-backdrop-filter:blur(26px) saturate(.6);backdrop-filter:blur(26px) saturate(.6)}
 #blv.on{display:block}
+#blv #bl1{left:50%;top:50%;transform:translate(-50%,-50%);width:auto;height:auto;display:flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;background:#fff;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 #blv button{position:fixed;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.55);color:#222;display:grid;place-items:center;cursor:pointer;padding:0}
 #blv button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #md{z-index:55}.gi{cursor:pointer}.gi:active{transform:scale(.95)}.gh{font-size:11px;color:var(--mu);text-align:center;width:100%;margin:-2px 0 2px}
@@ -1567,12 +1568,12 @@ document.getElementById('tabs').addEventListener('click',function(e){
  try{if(localStorage.getItem(K)=='1')set(true)}catch(e){}
 })();
 </script>
-<div id="blv" class="blk"><button id="bl1" class="blk" aria-label="Show screen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+<div id="blv" class="blk"><button id="bl1" class="blk" aria-label="Show screen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Tap to show</span></button></div>
 <script>
 /* Quick privacy blur: tap the eye in the top bar to blur everything; tap the eye again to show. */
 (function(){
  var v=document.getElementById('blv'),b0=document.getElementById('bl0'),b1=document.getElementById('bl1');
- function show(){var r=b0.getBoundingClientRect();b1.style.left=r.left+'px';b1.style.top=r.top+'px';v.classList.add('on');try{var a=document.activeElement;if(a&&a.blur)a.blur()}catch(e){}}
+ function show(){v.classList.add('on');try{var a=document.activeElement;if(a&&a.blur)a.blur()}catch(e){}}
  function hide(){v.classList.remove('on')}
  b0.onclick=show;b1.onclick=hide;
  document.addEventListener('visibilitychange',function(){});
